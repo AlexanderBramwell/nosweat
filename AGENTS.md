@@ -1,0 +1,56 @@
+# Rules for cloud agents
+
+These rules apply to every cloud agent working in this repository.
+
+Alex works in the cloud only. He never runs the app, the database, or the tests on his own machine. Do the work here. Do not ask him to install anything, start a server, or run a command locally.
+
+## The three layers
+
+NoSweat has three layers. Keep each change in the layer it belongs to.
+
+1. **NoSweat marketing site.** This is for gym owners, before they sign up. It is the platform site: home, guide, docs, roadmap, payments, terms, sign-up and onboarding.
+2. **Each gym's website.** Visitors and members of that gym use it. It is served on `/gym/:slug`, or on the gym's custom domain. Links and redirects on a gym site stay on that gym.
+3. **The signed-in area.** Members, coaches and owners use this inside the gym site: the member dashboard, the coach view, and the owner tools. A person signs in on their gym, then lands in the area for their role.
+
+## Simplicity first
+
+Favour cutting and merging screens over adding one. If two screens do the same job, merge them. If a screen does nothing useful, remove it. Do not add a page, tab or modal when an existing one can carry the change.
+
+## Reuse what is already there
+
+Use the components in `src/components`, especially `src/components/common` (buttons, cards, modals and layout). Style with the design tokens in `src/styles/_variables.scss`: `--color-*`, the matching `*-rgb` channels, `--font-*` and `--border-radius`. Gym colours are applied through `src/hooks/useTenantTheme.ts`.
+
+No one-off styles. Do not add a new colour, font or component for a single screen when a token or an existing component will do.
+
+## British English
+
+Copy that a person reads is British English. Use British spelling and UK formats for phone numbers, currency (£) and dates.
+
+## Small pull requests
+
+Each pull request does one thing. Open it against `develop`. Keep the diff to that purpose, and do not start the next piece of work in the same change.
+
+## Previews
+
+Once preview deployments exist, every user-facing pull request includes:
+
+- the preview URL
+- a short "what to click" list: a handful of clicks that show the change, and which role to sign in as when that matters
+
+A change with no screen does not need that list.
+
+## Stripe
+
+No live Stripe keys. Payment work uses Stripe test keys only. Never commit a key, and never put a live key in a pull request or a preview. If a test key is missing, show a clear error instead of calling Stripe.
+
+## Checks that must pass
+
+A pull request to `develop` or `main` is not finished until CI is green. `.github/workflows/ci.yml` requires all of the following:
+
+- `npm run lint` passes with no errors
+- `npm run build` passes (`tsc -b`, then the Vite build)
+- no `console.log` or `console.debug` under `src/`
+- `api/` and `server/` do not import from `src/`
+- no `import.meta.env` in `api/` or `server/` (use `process.env`)
+
+Do not weaken these checks to make a change pass.
