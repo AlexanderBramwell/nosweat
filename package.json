@@ -46,7 +46,7 @@
     "node-quickbooks": "^2.0.47",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.10.1",
+    "react-router-dom": "^7.18.7",
     "resend": "^6.9.3",
     "stripe": "^20.1.0"
   },
