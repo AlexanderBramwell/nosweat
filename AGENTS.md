@@ -32,12 +32,14 @@ Each pull request does one thing. Open it against `develop`. Keep the diff to th
 
 ## Previews
 
-Once preview deployments exist, every user-facing pull request includes:
+Once preview deployments exist, every pull request that changes a screen includes:
 
-- the preview URL
-- a short "what to click" list: a handful of clicks that show the change, and which role to sign in as when that matters
+- the preview URL, when one exists
+- a "What to click" section: a handful of clicks that show the change. Each check names the seeded test role to sign in as, for example "Sign in as: owner"
 
-A change with no screen does not need that list.
+The seeded roles are owner, coach, staff and member. A change with no screen does not need that list.
+
+The "Sign in as" panel on the login page is for Preview and development only. It is included when `VITE_ENABLE_DEV_LOGINS` is set for a Vercel Preview or for development. A production build fails if that flag is set, and the panel is left out of the production bundle.
 
 ## Stripe
 
@@ -52,6 +54,7 @@ A pull request to `develop` or `main` is not finished until CI is green. `.githu
 - no `console.log` or `console.debug` under `src/`
 - `api/` and `server/` do not import from `src/`
 - no `import.meta.env` in `api/` or `server/` (use `process.env`)
+- a production build does not contain the Sign in as panel, and fails if `VITE_ENABLE_DEV_LOGINS` is set
 
 Do not weaken these checks to make a change pass.
 

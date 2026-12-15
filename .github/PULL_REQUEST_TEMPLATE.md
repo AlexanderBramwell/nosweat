@@ -50,7 +50,7 @@ Closes #
 
 - [ ] Plan step ID and issues closed are filled in above
 - [ ] Preview URL:
-- [ ] What to click (3–6 clicks, with demo logins for the roles involved):
+- [ ] What to click (a screen change needs this; name the seeded role for each check, for example "Sign in as: owner"):
 - [ ] Journey impact (owner, member, coach, visitor, all journeys, or none):
 - [ ] Components or tokens reused (no one-off styles):
 - [ ] Tests added:

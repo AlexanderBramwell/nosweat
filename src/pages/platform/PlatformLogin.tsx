@@ -1,8 +1,14 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
 import { Button, CloseButton, modalStyles as m } from '../../components/common';
 import styles from './PlatformAuth.module.scss';
+
+// Preview and development only. A production build replaces the flag with
+// false and drops this import, so the panel is not in the production bundle.
+const DevRoleLogins = import.meta.env.VITE_ENABLE_DEV_LOGINS === 'true'
+  ? lazy(() => import('./DevRoleLogins'))
+  : null;
 
 const PlatformLogin = () => {
   const navigate = useNavigate();
@@ -110,6 +116,12 @@ const PlatformLogin = () => {
               Sign up
             </Link>
           </div>
+
+          {DevRoleLogins ? (
+            <Suspense fallback={null}>
+              <DevRoleLogins />
+            </Suspense>
+          ) : null}
         </div>
       </div>
     </div>
