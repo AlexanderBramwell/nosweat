@@ -69,9 +69,13 @@ const PlatformSubscribe = lazy(() => import('./pages/platform/PlatformSubscribe'
 const SubscribeComplete = lazy(() =>
   import('./pages/platform/PlatformSubscribe').then((m) => ({ default: m.SubscribeComplete }))
 );
-const TestReset = lazy(() => import('./pages/platform/TestReset'));
 const TermsOfService = lazy(() => import('./pages/platform/TermsOfService'));
 const PlatformDashboard = lazy(() => import('./pages/platform/PlatformDashboard'));
+
+// QA reset page. Left out of production builds so /test-reset is not a route.
+const DevTestReset = import.meta.env.DEV
+  ? lazy(() => import('./pages/platform/TestReset'))
+  : null;
 
 // Supabase sends password recovery links with tokens in the URL hash fragment.
 // This component intercepts those tokens on any page and redirects to the
@@ -313,7 +317,9 @@ function PlatformShell() {
         <Route path="/subscribe" element={<PlatformSubscribe />} />
         <Route path="/subscribe/complete" element={<SubscribeComplete />} />
         <Route path="/terms" element={<TermsOfService />} />
-        <Route path="/test-reset" element={<TestReset />} />
+        {DevTestReset ? (
+          <Route path="/test-reset" element={<DevTestReset />} />
+        ) : null}
       </Routes>
       </Suspense>
     </PlatformLayout>

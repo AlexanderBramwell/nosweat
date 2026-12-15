@@ -25,36 +25,12 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-
-  # Disposable Postgres, same shape as the logged-out RLS pull request.
-  # scripts/run-rls-tests.sh is not on develop until that pull request merges,
-  # so this job fails until then. It does not copy that pull request's migration.
-  rls:
-    name: RLS tests
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:15
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_USER: postgres
-          POSTGRES_DB: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Apply migrations and run RLS tests
-        env:
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      - name: Production build does not ship /test-reset
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
-          bash scripts/run-rls-tests.sh
+          if grep -R "test-reset" dist; then
+            echo "::error::/test-reset is still present in the production build."
+            exit 1
+          fi
 
   guardrails:
     name: Anti-tech-debt guardrails
@@ -85,3 +61,30 @@ jobs:
             echo "::error::import.meta.env is Vite-only; use process.env in api/ and server/."
             exit 1
           fi
+
+  rls:
+    name: Logged-out RLS tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and run RLS tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          bash scripts/run-rls-tests.sh

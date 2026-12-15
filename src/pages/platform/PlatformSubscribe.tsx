@@ -1,28 +1,40 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   EmbeddedCheckoutProvider,
   EmbeddedCheckout,
 } from '@stripe/react-stripe-js';
 import { stripePromise } from '../../lib/stripe';
+import { supabase } from '../../lib/supabase';
+import { getAccessToken } from '../../lib/auth';
 import { getLocalizedPrice } from '../../utils/pricing';
 import styles from './PlatformSubscribe.module.scss';
 
 const PlatformSubscribe = () => {
-  const [searchParams] = useSearchParams();
-  const email = searchParams.get('email') || '';
-  const userId = searchParams.get('uid') || '';
   const price = useMemo(() => getLocalizedPrice(), []);
   const [error, setError] = useState('');
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled) setSignedIn(Boolean(data.session));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const fetchClientSecret = useCallback(async () => {
+    const token = await getAccessToken();
     const res = await fetch('/api/subscriptions/create-checkout-session', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify({
         priceId: price.stripePriceId,
-        email,
-        userId,
       }),
     });
 
@@ -33,7 +45,7 @@ const PlatformSubscribe = () => {
 
     const data = await res.json();
     return data.clientSecret;
-  }, [price.stripePriceId, email, userId]);
+  }, [price.stripePriceId]);
 
   if (!stripePromise) {
     return (
@@ -60,17 +72,26 @@ const PlatformSubscribe = () => {
 
         {error && <div className={styles.subscribeErrorBanner}>{error}</div>}
 
-        <div className={styles.checkoutWrapper}>
-          <EmbeddedCheckoutProvider
-            stripe={stripePromise}
-            options={{
-              fetchClientSecret,
-              onComplete: () => setError(''),
-            }}
-          >
-            <EmbeddedCheckout />
-          </EmbeddedCheckoutProvider>
-        </div>
+        {signedIn === false && (
+          <div className={styles.subscribeResultCard}>
+            <p className={styles.subscribeTagline}>Sign in to start a subscription.</p>
+            <Link to="/login" className={styles.ctaButton}>Sign in</Link>
+          </div>
+        )}
+
+        {signedIn && (
+          <div className={styles.checkoutWrapper}>
+            <EmbeddedCheckoutProvider
+              stripe={stripePromise}
+              options={{
+                fetchClientSecret,
+                onComplete: () => setError(''),
+              }}
+            >
+              <EmbeddedCheckout />
+            </EmbeddedCheckoutProvider>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -88,10 +109,15 @@ const SubscribeComplete = () => {
       return;
     }
 
-    fetch(`/api/subscriptions/session-status?session_id=${sessionId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.status === 'complete') {
+    getAccessToken()
+      .then((token) =>
+        fetch(`/api/subscriptions/session-status?session_id=${encodeURIComponent(sessionId)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+      )
+      .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+      .then(({ ok, data }) => {
+        if (ok && data.status === 'complete') {
           setStatus('success');
           setCustomerEmail(data.customerEmail || '');
         } else {

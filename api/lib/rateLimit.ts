@@ -1,12 +1,19 @@
 import type { VercelRequest } from '@vercel/node';
 import { supabase } from './supabase.js';
 
+/** True only when the limiter explicitly allows the call. Errors fail closed. */
+export function rateLimitAllowed(
+  error: { message?: string } | null,
+  data: unknown
+): boolean {
+  return !error && data === true;
+}
+
 /**
  * Sliding-window rate limit backed by Postgres (no external service).
  * Returns true if the action is allowed, false if the limit is exceeded.
  *
- * Fails OPEN (returns true) if the limiter itself errors, so a limiter problem
- * never blocks legitimate traffic - the trade-off is intentional for a throttle.
+ * Fails closed: if the limiter itself errors, the request is refused.
  */
 export async function checkRateLimit(
   key: string,
@@ -19,10 +26,9 @@ export async function checkRateLimit(
     p_window_seconds: windowSeconds,
   });
   if (error) {
-    console.error('[rateLimit] check failed, allowing request:', error.message);
-    return true;
+    console.error('[rateLimit] check failed, refusing request:', error.message);
   }
-  return data === true;
+  return rateLimitAllowed(error, data);
 }
 
 /** Best-effort client IP from proxy headers, for unauthenticated endpoints. */
