@@ -50,7 +50,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  signup: (email: string, password: string, name: string) => Promise<void>;
+  signup: (email: string, password: string, name: string, gymSlug?: string) => Promise<void>;
   logout: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   changePassword: (newPassword: string) => Promise<void>;
@@ -65,6 +65,20 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 // without standing up the real Supabase-backed AuthProvider.
 export { AuthContext };
 export type { AuthContextType };
+
+const JOIN_GYM_KEY = 'nosweat_join_gym';
+
+async function joinPendingGym(): Promise<void> {
+  const slug = sessionStorage.getItem(JOIN_GYM_KEY);
+  if (!slug) return;
+
+  const { error } = await supabase.rpc('join_gym', { gym_slug: slug });
+  if (!error || /already belong|new member/i.test(error.message)) {
+    sessionStorage.removeItem(JOIN_GYM_KEY);
+  } else {
+    console.error('Could not join gym:', error);
+  }
+}
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
@@ -202,6 +216,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (_event, session) => {
         if (session?.user) {
+          await joinPendingGym();
           const profile = await fetchUserProfile(session.user.id);
           setUser(profile);
         } else {
@@ -236,8 +251,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
-  const signup = async (email: string, password: string, name: string) => {
-    
+  const signup = async (email: string, password: string, name: string, gymSlug?: string) => {
+    if (gymSlug) {
+      sessionStorage.setItem(JOIN_GYM_KEY, gymSlug);
+    }
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -278,8 +296,8 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     }
 
     if (data.user && data.session) {
-      // Profile is created automatically via database trigger
-      // Wait a moment for the trigger to complete
+      // The profile is created as a member. Join the gym from the page slug.
+      await joinPendingGym();
       await new Promise(resolve => setTimeout(resolve, 500));
       const profile = await fetchUserProfile(data.user.id);
       setUser(profile);
