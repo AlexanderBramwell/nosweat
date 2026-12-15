@@ -270,9 +270,10 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
       setIsLoading(true);
       setError(null);
 
-      // 1. Fetch the gym by slug
+      // 1. Fetch the gym by slug from the public view. That view omits
+      // Stripe, owner and domain columns, which anon must not be able to read.
       const { data: gymData, error: gymError } = await supabase
-        .from('gyms')
+        .from('gyms_public')
         .select('*')
         .eq('slug', tenantSlug)
         .eq('status', 'active')
@@ -284,11 +285,26 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
         return;
       }
 
+      let gymRecord = gymData as Gym;
+      const { data: sessionData } = await supabase.auth.getSession();
+      if (sessionData.session) {
+        const { data: privateData } = await supabase
+          .from('gyms')
+          .select(
+            'owner_id, stripe_account_id, stripe_account_status, stripe_onboarding_complete, platform_fee_percent, stripe_subscription_id, stripe_price_id, subscription_status, subscription_cancel_at_period_end, subscription_current_period_end, custom_domain, custom_domain_status, custom_domain_verified_at'
+          )
+          .eq('id', gymData.id)
+          .maybeSingle();
+        if (privateData) {
+          gymRecord = { ...gymRecord, ...privateData };
+        }
+      }
+
       const isDemo = tenantSlug === DEMO_GYM_SLUG;
       setGym(
-        (isDemo
-          ? { ...gymData, name: DEMO_NAME, contact_email: 'hello@mynewgym.com' }
-          : gymData) as Gym
+        isDemo
+          ? { ...gymRecord, name: DEMO_NAME, contact_email: 'hello@mynewgym.com' }
+          : gymRecord
       );
       const gymId = gymData.id;
 
