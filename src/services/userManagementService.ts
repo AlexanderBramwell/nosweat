@@ -1,4 +1,13 @@
 import { supabase } from '../lib/supabase';
+import { type AssignableRole } from './assignableRoles';
+
+export type { AssignableRole } from './assignableRoles';
+export {
+  ASSIGNABLE_ROLES,
+  ASSIGNABLE_ROLE_OPTIONS,
+  isAssignableRole,
+  roleChangeErrorMessage,
+} from './assignableRoles';
 
 export type UserRole = 'member' | 'staff' | 'coach' | 'admin';
 
@@ -18,14 +27,14 @@ export interface UserProfile {
 export interface InviteUserData {
   email: string;
   name: string;
-  role: UserRole;
+  role: AssignableRole;
   coachId?: string;
   sendEmail?: boolean;
 }
 
 export interface UpdateUserRoleData {
   userId: string;
-  role: UserRole;
+  role: AssignableRole;
   coachId?: string;
 }
 

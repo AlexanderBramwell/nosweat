@@ -3,7 +3,8 @@ import { Card, Button, Select } from '../common';
 import { DeleteIcon } from '../common/Icons';
 import Modal from '../common/Modal/Modal';
 import { usePermissions } from '../../hooks/usePermissions';
-import { userManagementService, type UserProfile, type InviteUserData, type UserRole } from '../../services/userManagementService';
+import { useMessage } from '../../hooks/useMessage';
+import { userManagementService, isAssignableRole, roleChangeErrorMessage, ASSIGNABLE_ROLE_OPTIONS, type UserProfile, type InviteUserData, type AssignableRole } from '../../services/userManagementService';
 import { coachServicesService, type ServiceType, type CoachService, SERVICE_LABELS } from '../../services/coachServicesService';
 import styles from './UserManagement.module.scss';
 
@@ -22,6 +23,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   hideInvite = false
 }) => {
   const permissions = usePermissions();
+  const { message, showError } = useMessage();
   const [users, setUsers] = useState<UserProfile[]>([]);
   const [filteredUsers, setFilteredUsers] = useState<UserProfile[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -154,7 +156,12 @@ export const UserManagement: React.FC<UserManagementProps> = ({
     }
   };
 
-  const handleUpdateRole = async (userId: string, newRole: UserRole, coachId?: string) => {
+  const handleUpdateRole = async (userId: string, newRole: string, coachId?: string) => {
+    if (!isAssignableRole(newRole)) {
+      showError(roleChangeErrorMessage());
+      return;
+    }
+
     try {
       await userManagementService.updateUserRole({
         userId,
@@ -163,7 +170,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({
       });
       await loadUsers();
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to update user role');
+      console.error('Failed to update user role:', err);
+      showError(roleChangeErrorMessage());
     }
   };
 
@@ -254,15 +262,15 @@ export const UserManagement: React.FC<UserManagementProps> = ({
     );
   }
 
-  const availableRoles: { value: UserRole; label: string }[] = [
-    { value: 'member', label: 'Member' },
-    { value: 'staff', label: 'Staff' },
-    { value: 'coach', label: 'Coach' },
-    { value: 'admin', label: 'Admin' },
-  ];
+  const availableRoles = ASSIGNABLE_ROLE_OPTIONS;
 
   return (
     <div className={styles.userManagement}>
+      {message && (
+        <div className={styles.userMgmtError} role="alert">
+          {message.text}
+        </div>
+      )}
       <div className={styles.userMgmtHeader}>
         <h2>{title}</h2>
         {!hideInvite && (
@@ -308,7 +316,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
               <select
                 id="role"
                 value={inviteData.role}
-                onChange={(e) => setInviteData({ ...inviteData, role: e.target.value as UserRole })}
+                onChange={(e) => setInviteData({ ...inviteData, role: e.target.value as AssignableRole })}
                 required
               >
                 {availableRoles.map(role => (
@@ -478,14 +486,10 @@ export const UserManagement: React.FC<UserManagementProps> = ({
 
               <div className={styles.userActions}>
                 <Select
-                  options={[
-                    { value: 'member', label: 'Member' },
-                    { value: 'staff', label: 'Staff' },
-                    { value: 'coach', label: 'Coach' },
-                    { value: 'admin', label: 'Admin' },
-                  ]}
+                  options={ASSIGNABLE_ROLE_OPTIONS}
                   value={user.role}
-                  onChange={(value) => handleUpdateRole(user.id, value as UserRole, user.coachId)}
+                  placeholder={user.role === 'staff' ? 'Staff' : 'Choose a role'}
+                  onChange={(value) => handleUpdateRole(user.id, value, user.coachId)}
                   className={styles.roleSelect}
                 />
 
