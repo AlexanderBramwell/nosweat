@@ -18,7 +18,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npm run build
+      - name: Production build does not ship /test-reset
+        run: |
+          if grep -R "test-reset" dist; then
+            echo "::error::/test-reset is still present in the production build."
+            exit 1
+          fi
 
   guardrails:
     name: Anti-tech-debt guardrails
@@ -49,3 +56,30 @@ jobs:
             echo "::error::import.meta.env is Vite-only; use process.env in api/ and server/."
             exit 1
           fi
+
+  rls:
+    name: Logged-out RLS tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations and run RLS tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          bash scripts/run-rls-tests.sh

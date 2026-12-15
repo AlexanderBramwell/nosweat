@@ -11,6 +11,8 @@
     "server:prod": "tsx server/index.ts",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "node --import tsx --test tests/api/*.test.ts",
+    "test:rls": "bash scripts/run-rls-tests.sh",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build",
