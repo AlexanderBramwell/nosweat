@@ -507,6 +507,21 @@ Set these in Vercel Dashboard > Project Settings > Environment Variables:
 | `STRIPE_SECRET_KEY` | Server only |
 | `STRIPE_WEBHOOK_SECRET` | Server only |
 
+### Preview sign-in
+
+The login page can show a "Sign in as" panel for the seeded roles: owner, coach, staff and member. Set `VITE_ENABLE_DEV_LOGINS` for development or a Vercel Preview only. Do not set it for production. A production build fails if it is set, and the panel is left out of the production bundle.
+
+Each button uses a pair of variables that must match the role seed, and that must not be committed:
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Owner | `VITE_DEV_LOGIN_OWNER_EMAIL` | `VITE_DEV_LOGIN_OWNER_PASSWORD` |
+| Coach | `VITE_DEV_LOGIN_COACH_EMAIL` | `VITE_DEV_LOGIN_COACH_PASSWORD` |
+| Staff | `VITE_DEV_LOGIN_STAFF_EMAIL` | `VITE_DEV_LOGIN_STAFF_PASSWORD` |
+| Member | `VITE_DEV_LOGIN_MEMBER_EMAIL` | `VITE_DEV_LOGIN_MEMBER_PASSWORD` |
+
+Owner opens the platform dashboard. Coach opens the coach view on the `role-demo` gym. Staff and member open that gym's dashboard. Signing in for real needs a staging database, which is not set up yet.
+
 ---
 
 ## Payment Setup

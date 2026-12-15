@@ -31,6 +31,27 @@ jobs:
             echo "::error::/test-reset is still present in the production build."
             exit 1
           fi
+      - name: Production build does not ship the Sign in as panel
+        run: |
+          if grep -R "data-dev-role-logins" dist || grep -R "Sign in as" dist; then
+            echo "::error::The Sign in as panel is still present in the production build."
+            exit 1
+          fi
+      - name: Production build refuses the dev login flag
+        run: |
+          set +e
+          output=$(VITE_ENABLE_DEV_LOGINS=true npx vite build 2>&1)
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "::error::A production build must fail when VITE_ENABLE_DEV_LOGINS is set."
+            exit 1
+          fi
+          if ! printf '%s\n' "$output" | grep -q "VITE_ENABLE_DEV_LOGINS must not be set"; then
+            echo "::error::The production build failed for a different reason."
+            printf '%s\n' "$output"
+            exit 1
+          fi
 
   guardrails:
     name: Anti-tech-debt guardrails

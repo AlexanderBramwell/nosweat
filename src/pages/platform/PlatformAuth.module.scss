@@ -124,6 +124,35 @@ $platform-text-muted: #8b8b9e;
   font-size: 0.95rem;
 }
 
+.devRoleLogins {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $platform-border;
+}
+
+.devRoleLoginsTitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.devRoleLoginsNote {
+  margin: 0 0 0.75rem;
+  color: $platform-text-muted;
+  font-size: 0.85rem;
+}
+
+.devRoleLoginsMissing {
+  margin: 0.75rem 0 0;
+}
+
+.devRoleLoginsActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
 .authInlineLink {
   color: $platform-accent;
   font-weight: 600;
