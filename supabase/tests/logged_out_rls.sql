@@ -205,7 +205,12 @@ BEGIN
 END $$;
 
 -- An admin can still change a role in their gym. This is the signed-in path
--- the owner tools use.
+-- the owner tools use. The member has to belong to that gym first: signup
+-- no longer copies a gym id from metadata.
+UPDATE public.profiles
+SET gym_id = 'a0000000-0000-0000-0000-00000000000a'
+WHERE id = '00000000-0000-0000-0000-0000000000c1';
+
 DO $$
 DECLARE
   changed boolean;
