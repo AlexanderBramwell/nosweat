@@ -84,7 +84,7 @@ jobs:
           fi
 
   rls:
-    name: Logged-out RLS tests
+    name: RLS tests T1 to T8
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -102,7 +102,7 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
-      - name: Apply migrations and run RLS tests
+      - name: Apply migrations and run RLS tests T1 to T8
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
         run: |
