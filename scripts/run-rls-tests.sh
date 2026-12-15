@@ -39,4 +39,7 @@ done
 echo "Running logged-out RLS tests"
 run_sql -f "$root/supabase/tests/logged_out_rls.sql"
 
+echo "Running gym-scoped profile tests"
+run_sql -f "$root/supabase/tests/gym_scoped_profiles.sql"
+
 echo "RLS tests passed"
