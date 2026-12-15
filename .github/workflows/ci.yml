@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    name: Typecheck + build
+    name: Typecheck, lint, unit tests and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,9 +17,14 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
       - name: Production build does not ship /test-reset
         run: |
           if grep -R "test-reset" dist; then
