@@ -11,7 +11,7 @@ import styles from './Coaches.module.scss';
 const Coaches = () => {
   const location = useLocation();
   const gymPath = useGymPath();
-  const { isDemoGym } = useTenant();
+  const { isDemoGym, gym } = useTenant();
   const isBuilder = useIsBuilder();
   const coachRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
   const [coaches, setCoaches] = useState<CoachProfile[]>([]);
@@ -19,10 +19,15 @@ const Coaches = () => {
 
   // Load coaches from database
   useEffect(() => {
+    if (!gym?.id) {
+      setIsLoading(false);
+      return;
+    }
+
     const loadCoaches = async () => {
       setIsLoading(true);
       try {
-        const dbCoaches = await coachProfileService.getAllCoachProfiles();
+        const dbCoaches = await coachProfileService.getAllCoachProfiles(gym.id);
         setCoaches(dbCoaches);
       } catch (error) {
         console.error('Error loading coaches:', error);
@@ -33,7 +38,7 @@ const Coaches = () => {
     };
 
     loadCoaches();
-  }, []);
+  }, [gym?.id]);
 
   // Generate initials for avatar
   const getInitials = (name: string) => {
