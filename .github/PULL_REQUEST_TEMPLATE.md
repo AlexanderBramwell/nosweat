@@ -19,25 +19,46 @@
 
 Closes #
 
+## Plan
+<!-- Name the plan step this PR completes, and the audit issues it closes. Write "none" when there is no issue. -->
+
+- **Step:**
+- **Issues closed:**
+
 ## Changes Made
 <!-- List the specific changes made in this PR -->
 
-- 
-- 
-- 
+-
+-
+-
 
 ## Testing
-<!-- Verify as much as possible BEFORE requesting review. See README -> Deployment -> Shipping process. -->
+<!-- Confirm these from GitHub CI and the cloud run. Nothing in this list is run on a local machine. -->
 
-**Local (before opening the PR):**
-- [ ] `npm run lint` passes (0 errors) and `npm run build` succeeds
-- [ ] Affected `/api/*` endpoints smoke-tested locally (expected status codes)
-- [ ] DB migrations applied locally (`npx supabase migration up`) if schema changed
+**Cloud and CI (before requesting review):**
+- [ ] GitHub CI is green: lint (0 errors), typecheck and build, and the anti-tech-debt guardrails
+- [ ] Affected `/api/*` endpoints were smoke-tested in the cloud run or on the preview (expected status codes)
+- [ ] If the schema changed, migrations applied cleanly in the cloud agent's disposable database
 
 **On the Vercel preview (this PR):**
 - [ ] No CSP / console errors loading a gym site
 - [ ] Stripe **test-mode** checkout works end-to-end (if payments/CSP touched)
 - [ ] Fonts, images, and auth behave as expected
+
+## Guardrails
+<!-- Tick each line, or write n/a and a one-line reason. Fill in the blank beside any line that asks for a result. -->
+
+- [ ] Plan step ID and issues closed are filled in above
+- [ ] Preview URL:
+- [ ] What to click (3–6 clicks, with demo logins for the roles involved):
+- [ ] Journey impact (owner, member, coach, visitor, all journeys, or none):
+- [ ] Components or tokens reused (no one-off styles):
+- [ ] Tests added:
+- [ ] Storybook stories added:
+- [ ] axe results:
+- [ ] Visual diff results:
+- [ ] Bundle size (main chunk, against the budget):
+- [ ] Only Stripe test keys are used. No live Stripe key is added or referenced
 
 ## Screenshots (if applicable)
 <!-- Add screenshots to demonstrate visual changes -->
@@ -51,7 +72,7 @@ Closes #
 - [ ] I have made corresponding changes to the documentation
 - [ ] My changes generate no new warnings or errors
 - [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+- [ ] New and existing tests pass in CI
 - [ ] Any dependent changes have been merged and published
 
 ## Additional Notes
