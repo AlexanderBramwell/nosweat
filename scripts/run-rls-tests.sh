@@ -51,4 +51,7 @@ run_sql -f "$root/supabase/tests/pin_role_and_gym.sql"
 echo "Running public gym column tests"
 run_sql -f "$root/supabase/tests/gym_public_columns.sql"
 
+echo "Running owner and coach helper tests"
+run_sql -f "$root/supabase/tests/owner_coach_helpers.sql"
+
 echo "RLS tests passed"

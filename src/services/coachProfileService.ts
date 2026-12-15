@@ -67,7 +67,7 @@ export const coachProfileService = {
   /**
    * Get all coach profiles for the public coaches page
    */
-  async getAllCoachProfiles(): Promise<CoachProfile[]> {
+  async getAllCoachProfiles(gymId: string): Promise<CoachProfile[]> {
     const { data, error } = await supabase
       .from('profiles')
       .select(`
@@ -86,6 +86,7 @@ export const coachProfileService = {
         )
       `)
       .eq('role', 'coach')
+      .eq('gym_id', gymId)
       .order('full_name');
 
     if (error) {
@@ -137,7 +138,7 @@ export const coachProfileService = {
   /**
    * Get coaches with active services (for member booking)
    */
-  async getCoachesWithServices(): Promise<CoachProfile[]> {
+  async getCoachesWithServices(gymId: string): Promise<CoachProfile[]> {
     const { data, error } = await supabase
       .from('profiles')
       .select(`
@@ -156,6 +157,7 @@ export const coachProfileService = {
         )
       `)
       .eq('role', 'coach')
+      .eq('gym_id', gymId)
       .eq('coach_services.is_active', true)
       .order('full_name');
 
