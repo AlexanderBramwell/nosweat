@@ -6,23 +6,37 @@
 // no automatic charge is taken. Members are prompted to subscribe manually.
 //
 // SCHEDULE: Runs daily via vercel.json `crons`. Vercel invokes cron endpoints
-// with a GET request and, when CRON_SECRET is configured in the project env,
-// an `Authorization: Bearer <CRON_SECRET>` header. We verify that header so the
-// endpoint can't be triggered by arbitrary callers.
+// with a GET request and an `Authorization: Bearer <CRON_SECRET>` header.
+// The job does not run when CRON_SECRET is unset, or when the header does not
+// match, so the endpoint can't be triggered by arbitrary callers.
 // =============================================================================
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { supabase } from '../lib/supabase.js';
+
+/** Null when the caller may run the job. Otherwise the response to send. */
+export function cronRejection(
+  secret: string | undefined,
+  authorization: string | string[] | undefined
+): { status: number; error: string } | null {
+  if (!secret) {
+    return { status: 500, error: 'CRON_SECRET is not configured' };
+  }
+  const header = Array.isArray(authorization) ? authorization[0] : authorization;
+  if (header !== `Bearer ${secret}`) {
+    return { status: 401, error: 'Unauthorized' };
+  }
+  return null;
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  // Verify the request came from Vercel Cron (or an authorised caller).
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret && req.headers.authorization !== `Bearer ${cronSecret}`) {
-    return res.status(401).json({ error: 'Unauthorized' });
+  const rejection = cronRejection(process.env.CRON_SECRET, req.headers.authorization);
+  if (rejection) {
+    return res.status(rejection.status).json({ error: rejection.error });
   }
 
   try {

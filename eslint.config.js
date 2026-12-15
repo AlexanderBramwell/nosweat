@@ -63,6 +63,13 @@ export default defineConfig([
     },
   },
 
+  {
+    files: ['tests/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+
   // Backend (Vercel functions + the Express adapter): Node environment. Must not
   // import frontend code or use Vite-only import.meta.env (undefined in Node).
   {

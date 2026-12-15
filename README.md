@@ -695,16 +695,9 @@ npm run preview  # Preview locally
 
 ## Testing
 
-### Test Account
+### Test account (local only)
 
-A shared test account is available for QA on both local and production environments:
-
-| Field | Value |
-|-------|-------|
-| **Email** | `test@nosweattest.com` |
-| **Password** | `testtest123` |
-
-Use the `/test-reset` page to wipe the test account's gym data and re-run the onboarding flow.
+`supabase/seed.sql` creates `test@nosweattest.com` with password `testtest123` when you reset a local database. That file is not applied when migrations are pushed, and no migration creates the account. The `/test-reset` page is omitted from production builds; it is only registered while running the dev server.
 
 ### Checklist
 

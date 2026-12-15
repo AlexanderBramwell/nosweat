@@ -1,22 +1,23 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { stripe } from '../lib/stripe.js';
-import { assertMethod } from '../lib/auth.js';
+import { assertMethod, verifyAuth } from '../lib/auth.js';
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
 
-  try {
-    const { priceId, email, userId } = req.body;
+  const user = await verifyAuth(req, res);
+  if (!user) return;
 
-    if (!priceId || !email) {
-      return res.status(400).json({ error: 'Missing required fields: priceId, email' });
+  try {
+    const { priceId } = req.body ?? {};
+
+    if (!priceId || !user.email) {
+      return res.status(400).json({ error: 'Missing required fields: priceId' });
     }
 
-    // No auth on this endpoint (pre-signup checkout), so throttle by the caller's
-    // identity to limit abuse.
-    if (!(await checkRateLimit(`checkout-session:${userId || email}`, 10, 60))) {
+    if (!(await checkRateLimit(`checkout-session:${user.id}`, 10, 60))) {
       return res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
     }
 
@@ -26,9 +27,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ui_mode: 'embedded',
       mode: 'subscription',
       line_items: [{ price: priceId, quantity: 1 }],
-      customer_email: email,
+      customer_email: user.email,
       metadata: {
-        user_id: userId || '',
+        user_id: user.id,
       },
       return_url: `${origin}/subscribe/complete?session_id={CHECKOUT_SESSION_ID}`,
     });
