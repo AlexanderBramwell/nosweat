@@ -16,8 +16,8 @@
 // EDGE CASES HANDLED:
 //   - Duplicate account detection on signup (Supabase returns fake user with
 //     empty identities for existing emails - anti-enumeration protection)
-//   - Session fallback: if profile fetch fails, constructs a minimal user
-//     from the Supabase session metadata (graceful degradation)
+//   - Session fallback: if profile fetch fails, the person is a member.
+//     The role is never taken from signup metadata.
 //   - Logout cleanup: clears registration intents from sessionStorage to
 //     prevent stale payment flows on re-login
 //   - OAuth redirect flow (Google/Facebook)
@@ -26,6 +26,7 @@
 // =============================================================================
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { roleFromProfile } from '../lib/roleFromProfile';
 import { supabase } from '../lib/supabase';
 
 export interface User {
@@ -131,7 +132,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         name: profile.full_name,
         firstName: profile.first_name || undefined,
         lastName: profile.last_name || undefined,
-        role: profile.role || 'member',
+        role: roleFromProfile(profile.role),
         membershipType: profile.membership_type,
         joinDate: profile.join_date,
         avatarUrl: profile.avatar_url || undefined,
@@ -169,13 +170,14 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
               console.error('AuthContext: Profile fetch failed:', e);
             }
             
-            // If profile fetch fails, create user from session data
+            // If the profile cannot be read, keep them as a member.
+            // Signup metadata must not choose the role.
             if (!profile && session.user) {
               profile = {
                 id: session.user.id,
                 email: session.user.email || '',
                 name: session.user.user_metadata?.name || session.user.email?.split('@')[0] || 'User',
-                role: session.user.user_metadata?.role || 'member',
+                role: roleFromProfile(null),
                 membershipType: 'trial',
                 joinDate: session.user.created_at || new Date().toISOString(),
                 coachId: session.user.user_metadata?.coach_id,
