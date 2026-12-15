@@ -1,0 +1,413 @@
+{
+  "note": "Ceiling for ESLint findings already in the tree. Counts may go down. Do not add entries or raise a count. The audit recorded 40 warnings. Turning on eslint-plugin-jsx-a11y recorded a further 56 findings in code that was already there.",
+  "entries": [
+    {
+      "file": "src/components/CoachAnalytics/Charts/ModalityChart.tsx",
+      "rule": "react-hooks/immutability",
+      "message": "Error: Cannot reassign variable after render completes",
+      "count": 1
+    },
+    {
+      "file": "src/components/CoachAnalytics/CoachAnalytics.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 4
+    },
+    {
+      "file": "src/components/CoachAnalytics/CoachAnalytics.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 4
+    },
+    {
+      "file": "src/components/CoachAnalytics/CoachAnalytics.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'loadAnalytics'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/CoachProfileEditor/CoachProfileEditor.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'loadProfile'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/AnimatedSection/AnimatedSection.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/CardFields/CardFields.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must be associated with a control.",
+      "count": 3
+    },
+    {
+      "file": "src/components/common/DurationInput/DurationInput.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/InfoTooltip/InfoTooltip.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/InfoTooltip/InfoTooltip.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/InfoTooltip/InfoTooltip.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/Modal/Modal.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 2
+    },
+    {
+      "file": "src/components/common/Modal/Modal.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 2
+    },
+    {
+      "file": "src/components/common/SectionNav/SectionNav.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/SectionNav/SectionNav.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/components/common/StatCard/StatCard.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/components/DayPassPaymentModal/DayPassPaymentModal.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'createPaymentIntent'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/GymAdmin/BrandingEditor.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must be associated with a control.",
+      "count": 2
+    },
+    {
+      "file": "src/components/GymAdmin/BrandingEditor.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must have accessible text.",
+      "count": 1
+    },
+    {
+      "file": "src/components/GymAdmin/FeatureTogglePanel.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must have accessible text.",
+      "count": 1
+    },
+    {
+      "file": "src/components/GymAdmin/MembershipsPanel.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must be associated with a control.",
+      "count": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'gymPath', 'searchParams', and 'setSearchParams'. Either include them or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 2
+    },
+    {
+      "file": "src/components/ProfileSettings/ProfileSettings.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must be associated with a control.",
+      "count": 1
+    },
+    {
+      "file": "src/components/sections/Gallery/Gallery.tsx",
+      "rule": "jsx-a11y/media-has-caption",
+      "message": "Media elements such as <audio> and <video> must have a <track> for captions.",
+      "count": 1
+    },
+    {
+      "file": "src/components/sections/WOD/WOD.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'loadBookingInfo'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/ServiceBookingModal/ServiceBookingModal.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 2
+    },
+    {
+      "file": "src/components/ServiceBookingModal/ServiceBookingModal.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 2
+    },
+    {
+      "file": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'createSetupIntent'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/UserManagement/UserManagement.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'filterUsers'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/UserManagement/UserManagement.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'loadUsers'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/components/WODEditor/MovementBuilder.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/components/WODEditor/MovementBuilder.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/components/WODEditor/WorkoutViewDrawer.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/contexts/AuthContext.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 1
+    },
+    {
+      "file": "src/contexts/BrandingOverrideContext.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 3
+    },
+    {
+      "file": "src/contexts/RegistrationContext.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/contexts/RegistrationContext.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 1
+    },
+    {
+      "file": "src/contexts/TenantContext.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'fetchTenantData'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/contexts/TenantContext.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 4
+    },
+    {
+      "file": "src/contexts/ViewAsContext.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 1
+    },
+    {
+      "file": "src/data/aboutValues.tsx",
+      "rule": "react-refresh/only-export-components",
+      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
+      "count": 2
+    },
+    {
+      "file": "src/hooks/useSessionTimeout.ts",
+      "rule": "react-hooks/purity",
+      "message": "Error: Cannot call impure function during render",
+      "count": 1
+    },
+    {
+      "file": "src/pages/BookingConfirmation.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'fetchBooking'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/CoachDashboard.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 3
+    },
+    {
+      "file": "src/pages/CoachDashboard.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 3
+    },
+    {
+      "file": "src/pages/CoachView.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 2
+    },
+    {
+      "file": "src/pages/CoachView.tsx",
+      "rule": "jsx-a11y/no-autofocus",
+      "message": "The autoFocus prop should not be used, as it can reduce usability and accessibility for users.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/CoachView.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 2
+    },
+    {
+      "file": "src/pages/CoachView.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'loadMyServices' and 'loadServiceBookings'. Either include them or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Dashboard.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Dashboard.tsx",
+      "rule": "jsx-a11y/label-has-associated-control",
+      "message": "A form label must have accessible text.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Dashboard.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Dashboard.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has a missing dependency: 'loadMyBookings'. Either include it or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/GymAdminBuilder.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "React Hook useEffect has missing dependencies: 'previewPage' and 'previewPages'. Either include them or remove the dependency array.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/GymAdminBuilder.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/Docs.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/Docs.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/Payments.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/Payments.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/PlatformLayout.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/PlatformLayout.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/PlatformLayout.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/pages/platform/PlatformSubscribe.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Schedule.tsx",
+      "rule": "jsx-a11y/click-events-have-key-events",
+      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
+      "count": 2
+    },
+    {
+      "file": "src/pages/Schedule.tsx",
+      "rule": "jsx-a11y/no-static-element-interactions",
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "count": 2
+    },
+    {
+      "file": "src/pages/Schedule.tsx",
+      "rule": "react-hooks/exhaustive-deps",
+      "message": "The 'displaySchedule' conditional could make the dependencies of useMemo Hook (at line 36) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'displaySchedule' in its own useMemo() Hook.",
+      "count": 1
+    },
+    {
+      "file": "src/pages/Schedule.tsx",
+      "rule": "react-hooks/set-state-in-effect",
+      "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
+      "count": 1
+    }
+  ]
+}
