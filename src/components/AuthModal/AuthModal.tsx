@@ -257,7 +257,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           );
         }
 
-        await signup(sanitizedEmail, password, sanitizedName);
+        await signup(sanitizedEmail, password, sanitizedName, gym?.slug);
 
         // Check if there's a registration intent
         if (intent && intent.type === 'trial' && !embedded) {
