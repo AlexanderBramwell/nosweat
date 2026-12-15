@@ -699,6 +699,26 @@ npm run preview  # Preview locally
 
 `supabase/seed.sql` creates `test@nosweattest.com` with password `testtest123` when you reset a local database. That file is not applied when migrations are pushed, and no migration creates the account. The `/test-reset` page is omitted from production builds; it is only registered while running the dev server.
 
+### Role seed
+
+The app has four profile roles: `member`, `staff`, `coach` and `admin`. There is no separate owner role and no platform super-admin. The owner of a gym is the admin whose id is `gyms.owner_id`.
+
+`npm run db:seed-roles` creates a demo gym with slug `role-demo` and one account for each role. The owner account is the admin who owns that gym. Emails and passwords are read from the environment and are never committed:
+
+| Variable | Account |
+| --- | --- |
+| `SEED_OWNER_EMAIL` / `SEED_OWNER_PASSWORD` | Owner (admin, owns `role-demo`) |
+| `SEED_COACH_EMAIL` / `SEED_COACH_PASSWORD` | Coach |
+| `SEED_STAFF_EMAIL` / `SEED_STAFF_PASSWORD` | Staff |
+| `SEED_MEMBER_EMAIL` / `SEED_MEMBER_PASSWORD` | Member |
+
+The script also needs `DATABASE_URL` and `NOSWEAT_SEED_TARGET`:
+
+- `local` only connects when the host is localhost, `127.0.0.1`, `::1` or `host.docker.internal`.
+- `staging` only connects when the URL matches `NOSWEAT_STAGING_PROJECT_REF` and that ref is different from `SUPABASE_PROD_PROJECT_REF`.
+
+Any other target, including production, is refused before a connection is opened. CI generates throwaway credentials and runs the seed against disposable Postgres (`scripts/run-role-seed-tests.sh`). Signing in with these accounts through the app needs a staging database, which is not set up yet.
+
 ### Checklist
 
 - [ ] Marketing site: homepage, guide page, login, signup load correctly
