@@ -1,4 +1,4 @@
--- T1, T7 and T8 from the 15 Dec audit. These must fail closed.
+-- T1, T6, T7 and T8 from the 15 Dec audit. These must fail closed.
 -- Also checks the member/owner read policies and that an admin can still
 -- change a role, and that every public SECURITY DEFINER function pins search_path.
 
@@ -221,6 +221,67 @@ BEGIN
   SELECT role INTO member_role FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000c1';
   IF member_role IS DISTINCT FROM 'coach' THEN
     RAISE EXCEPTION 'admin update left role as %', member_role;
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    RESET ROLE;
+    RAISE;
+END $$;
+
+-- T6: signing up with {role:'admin', gym_id} creates a plain member.
+-- The name is still stored. A gym id that is not a uuid does not abort signup.
+DO $$
+DECLARE
+  new_role text;
+  new_gym uuid;
+  new_name text;
+  seen integer;
+BEGIN
+  INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES (
+    '00000000-0000-0000-0000-0000000000d6',
+    'attacker@example.com',
+    '{"name":"Attacker","role":"admin","gym_id":"a0000000-0000-0000-0000-00000000000a"}'
+  );
+
+  SELECT role, gym_id, full_name
+  INTO new_role, new_gym, new_name
+  FROM public.profiles
+  WHERE id = '00000000-0000-0000-0000-0000000000d6';
+
+  IF new_role IS DISTINCT FROM 'member' THEN
+    RAISE EXCEPTION 'T6: signup role is %, expected member', new_role;
+  END IF;
+  IF new_gym IS NOT NULL THEN
+    RAISE EXCEPTION 'T6: signup gym_id is %, expected null', new_gym;
+  END IF;
+  IF new_name IS DISTINCT FROM 'Attacker' THEN
+    RAISE EXCEPTION 'T6: signup name is %, expected Attacker', new_name;
+  END IF;
+
+  INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES (
+    '00000000-0000-0000-0000-0000000000d7',
+    'bad-gym@example.com',
+    '{"role":"owner","gym_id":"not-a-uuid","first_name":"Bad","last_name":"Gym"}'
+  );
+
+  SELECT role, gym_id, full_name
+  INTO new_role, new_gym, new_name
+  FROM public.profiles
+  WHERE id = '00000000-0000-0000-0000-0000000000d7';
+
+  IF new_role IS DISTINCT FROM 'member' OR new_gym IS NOT NULL OR new_name IS DISTINCT FROM 'Bad Gym' THEN
+    RAISE EXCEPTION 'T6: bad metadata produced role %, gym %, name %', new_role, new_gym, new_name;
+  END IF;
+
+  PERFORM set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000d6', true);
+  SET ROLE authenticated;
+  SELECT count(*) INTO seen
+  FROM public.profiles
+  WHERE id = '00000000-0000-0000-0000-0000000000a1';
+  RESET ROLE;
+
+  IF seen <> 0 THEN
+    RAISE EXCEPTION 'T6: claimed admin could read gym A owner profile';
   END IF;
 EXCEPTION
   WHEN OTHERS THEN
