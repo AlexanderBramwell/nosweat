@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Apply every migration to a disposable database and run the logged-out RLS tests.
-# Uses DATABASE_URL when set (CI). Otherwise creates a local database with the
-# Postgres superuser. Never points at a hosted NoSweat project.
+# Apply every migration to a disposable database and run the RLS tests.
+# T1, T7 and T8 are the logged-out checks. T2 to T6 are the signed-in
+# gym checks. Uses DATABASE_URL when set (CI). Otherwise creates a local
+# database with the Postgres superuser. Never points at a hosted NoSweat project.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -36,22 +37,38 @@ for migration in "$root"/supabase/migrations/*.sql; do
   run_sql -f "$migration"
 done
 
-echo "Running logged-out RLS tests"
+# T2 to T6 have to stay in this run. Each marker is the assertion label in the file.
+require_marker() {
+  local marker="$1"
+  local file="$2"
+  if ! grep -q "$marker" "$file"; then
+    echo "Missing ${marker} in ${file}" >&2
+    exit 1
+  fi
+}
+
+require_marker "T2:" "$root/supabase/tests/gym_public_columns.sql"
+require_marker "T3:" "$root/supabase/tests/gym_scoped_profiles.sql"
+require_marker "T4:" "$root/supabase/tests/gym_billing_columns.sql"
+require_marker "T5:" "$root/supabase/tests/pin_role_and_gym.sql"
+require_marker "T6:" "$root/supabase/tests/logged_out_rls.sql"
+
+echo "Running logged-out RLS tests (T1, T6, T7, T8)"
 run_sql -f "$root/supabase/tests/logged_out_rls.sql"
 
-echo "Running gym-scoped profile tests"
+echo "Running T2: public gym columns"
+run_sql -f "$root/supabase/tests/gym_public_columns.sql"
+
+echo "Running T3: gym-scoped profiles"
 run_sql -f "$root/supabase/tests/gym_scoped_profiles.sql"
 
-echo "Running gym billing column tests"
+echo "Running T4: gym billing columns"
 run_sql -f "$root/supabase/tests/gym_billing_columns.sql"
 
-echo "Running profile role and gym tests"
+echo "Running T5: profile role and gym"
 run_sql -f "$root/supabase/tests/pin_role_and_gym.sql"
-
-echo "Running public gym column tests"
-run_sql -f "$root/supabase/tests/gym_public_columns.sql"
 
 echo "Running owner and coach helper tests"
 run_sql -f "$root/supabase/tests/owner_coach_helpers.sql"
 
-echo "RLS tests passed"
+echo "RLS tests T1 to T8 passed"
