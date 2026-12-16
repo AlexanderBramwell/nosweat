@@ -33,10 +33,13 @@ export SEED_OWNER_EMAIL="owner.axe@example.com"
 export SEED_COACH_EMAIL="coach.axe@example.com"
 export SEED_STAFF_EMAIL="staff.axe@example.com"
 export SEED_MEMBER_EMAIL="member.axe@example.com"
-export SEED_OWNER_PASSWORD="$(openssl rand -base64 18)"
-export SEED_COACH_PASSWORD="$(openssl rand -base64 18)"
-export SEED_STAFF_PASSWORD="$(openssl rand -base64 18)"
-export SEED_MEMBER_PASSWORD="$(openssl rand -base64 18)"
+# Local stack only. Must satisfy the auth password rules: 12 characters, upper,
+# lower, a number and a symbol. A raw base64 string does not.
+stamp="$(openssl rand -hex 4)"
+export SEED_OWNER_PASSWORD="AxeOwner!${stamp}Aa1"
+export SEED_COACH_PASSWORD="AxeCoach!${stamp}Aa1"
+export SEED_STAFF_PASSWORD="AxeStaff!${stamp}Aa1"
+export SEED_MEMBER_PASSWORD="AxeMember!${stamp}Aa1"
 
 node scripts/seed-role-accounts.js
 npx playwright test e2e/axe-app-pages.spec.ts

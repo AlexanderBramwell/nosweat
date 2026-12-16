@@ -118,7 +118,12 @@ async function signIn(page: Page, role: 'member' | 'coach' | 'owner'): Promise<v
   await page.getByLabel('Email').fill(email);
   await page.locator('#password').fill(password);
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page).not.toHaveURL(/\/login$/);
+  const formError = page.locator('form [class*="modalError"]');
+  const leftLogin = page.waitForURL((url) => !url.pathname.endsWith('/login'), { timeout: 20_000 }).then(() => 'left' as const);
+  const showedError = formError.waitFor({ state: 'visible', timeout: 20_000 }).then(() => 'error' as const);
+  if (await Promise.race([leftLogin, showedError]) === 'error') {
+    throw new Error((await formError.innerText()).trim() || 'Log in stayed on the login page.');
+  }
 }
 
 test('axe on the 11 app pages', async ({ browser }) => {
