@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTenant } from '../../contexts/TenantContext';
-import { Button, Card } from '../common';
+import { Button } from '../common';
 import { checkPasswordCompromised, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import styles from './ProfileSettings.module.scss';
 
@@ -119,11 +119,9 @@ const ProfileSettings: React.FC = () => {
   };
 
   const getMembershipTypeName = (type: string) => {
-    if (!type) return 'Unknown';
-    // Look up display name from the gym's membership types
+    if (!type) return 'No membership yet';
     const membership = memberships.find(m => m.slug === type);
     if (membership) return membership.display_name;
-    // Fallback: capitalize and clean up the slug
     return type.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
   };
 
@@ -137,56 +135,6 @@ const ProfileSettings: React.FC = () => {
         <h2 className={styles.profileSettingsTitle}>Profile Settings</h2>
         <p className={styles.profileSettingsSubtitle}>Manage your membership, personal information and security</p>
       </div>
-
-      <div className={styles.profileSection}>
-        <h3 className={styles.profileSectionTitle}>Membership Overview</h3>
-
-        <div className={styles.membershipActions}>
-          <h4 className={styles.profileFormActionsTitle}>Membership Actions</h4>
-          <div className={styles.actionButtons}>
-            <Button variant="primary">Upgrade Membership</Button>
-            <Button variant="secondary">Update Payment Method</Button>
-            <Button variant="secondary">Freeze Membership</Button>
-          </div>
-        </div>
-
-        <div className={styles.membershipGrid}>
-          <Card variant="raised">
-            <div className={styles.infoCard}>
-              <div className={styles.infoLabel}>Membership Type</div>
-              <div className={styles.infoValue}>{getMembershipTypeName(user.membershipType)}</div>
-            </div>
-          </Card>
-
-          <Card variant="raised">
-            <div className={styles.infoCard}>
-              <div className={styles.infoLabel}>Member Since</div>
-              <div className={styles.infoValue}>
-                {new Date(user.joinDate).toLocaleDateString('en-US', {
-                  month: 'long',
-                  year: 'numeric'
-                })}
-              </div>
-            </div>
-          </Card>
-
-          <Card variant="raised">
-            <div className={styles.infoCard}>
-              <div className={styles.infoLabel}>Email</div>
-              <div className={styles.infoValue}>{user.email}</div>
-            </div>
-          </Card>
-
-          <Card variant="raised">
-            <div className={styles.infoCard}>
-              <div className={styles.infoLabel}>Status</div>
-              <div className={styles.infoValueActive}>Active</div>
-            </div>
-          </Card>
-        </div>
-      </div>
-
-      {/* Divider removed above personal info section */}
 
       <form onSubmit={handleSubmit} className={styles.profileForm}>
         <div className={styles.profileSection}>
@@ -234,7 +182,7 @@ const ProfileSettings: React.FC = () => {
           <div className={styles.profileFieldGroup}>
             <label className={styles.profileFieldLabel}>Membership Type</label>
             <div className={styles.badge}>
-              {(user.membershipType ? user.membershipType.replace('-', ' ').toUpperCase() : 'Unknown')}
+              {getMembershipTypeName(user.membershipType)}
             </div>
             <p className={styles.helpText}>Contact us to change your membership</p>
           </div>
