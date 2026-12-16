@@ -280,10 +280,10 @@ const Navbar: React.FC = () => {
               <button
                 className={`${styles.userMenuButton} ${(location.pathname === gymPath('/dashboard') || location.pathname === gymPath('/coach-dashboard')) ? styles.userMenuButtonActive : ''}`}
                 onClick={toggleUserDropdown}
-                aria-label="User menu"
+                aria-label={`${getDisplayName()} menu`}
               >
                 <span className={styles.userDisplayName}>{getDisplayName()}</span>
-                <svg className={styles.userMenuIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg className={styles.userMenuIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
