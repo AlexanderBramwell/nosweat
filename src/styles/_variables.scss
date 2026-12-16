@@ -11,9 +11,10 @@
   --color-accent2: #333333;
   --color-secondary: #555555;
   --color-secondary2: #444444;
-  --color-specialty: #777777;
+  --color-specialty: #4d4d4d;
   --color-text: #111111;
-  --color-muted: #888888;
+  // Muted text is #595959 so it clears 4.5:1 on white. #888888 was only 3.5:1.
+  --color-muted: #595959;
   --color-header: #000000;
   --color-footer: #111111;
 
@@ -27,9 +28,9 @@
   --color-accent2-rgb: 51, 51, 51;
   --color-secondary-rgb: 85, 85, 85;
   --color-secondary2-rgb: 68, 68, 68;
-  --color-specialty-rgb: 119, 119, 119;
+  --color-specialty-rgb: 77, 77, 77;
   --color-text-rgb: 17, 17, 17;
-  --color-muted-rgb: 136, 136, 136;
+  --color-muted-rgb: 89, 89, 89;
   --color-header-rgb: 0, 0, 0;
   --color-footer-rgb: 17, 17, 17;
 
