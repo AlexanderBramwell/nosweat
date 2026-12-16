@@ -1,3 +1,5 @@
+@use "sass:color";
+
 $platform-bg: #0a0a0f;
 $platform-accent: #2563eb;
 $platform-accent-rgb: 37, 99, 235;
@@ -104,6 +106,6 @@ $platform-text-muted: #8b8b9e;
   transition: color 0.2s ease;
 
   &:hover {
-    color: lighten($platform-accent, 15%);
+    color: color.adjust($platform-accent, $lightness: 15%);
   }
 }

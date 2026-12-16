@@ -1,3 +1,4 @@
+@use "sass:color";
 @use '../../styles/mixins' as *;
 
 // ── Platform Design Tokens ──
@@ -477,7 +478,7 @@ $callout-warning-color: #facc15;
   &:hover {
     background: $platform-glass-bg-elevated;
     border-color: $platform-border-bright;
-    color: lighten($platform-accent, 10%);
+    color: color.adjust($platform-accent, $lightness: 10%);
   }
 
   svg {
@@ -517,6 +518,6 @@ $callout-warning-color: #facc15;
   &:hover {
     background: $platform-glass-bg-elevated;
     border-color: $platform-border-bright;
-    color: lighten($platform-accent, 10%);
+    color: color.adjust($platform-accent, $lightness: 10%);
   }
 }
