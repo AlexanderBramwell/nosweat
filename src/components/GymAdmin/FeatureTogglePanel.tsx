@@ -188,7 +188,7 @@ const FeatureTogglePanel: React.FC = () => {
                   <div className={styles.featureHeader}>
                     <div className={styles.featureIcon}>{FEATURE_ICONS[feature.key]}</div>
                     <div className={styles.featureInfo}>
-                      <h3 className={styles.featureName}>{feature.name}</h3>
+                      <h3 id={`feature-${feature.key}`} className={styles.featureName}>{feature.name}</h3>
                     </div>
                     <label className={styles.toggle}>
                       <input
@@ -196,6 +196,7 @@ const FeatureTogglePanel: React.FC = () => {
                         checked={isEnabled}
                         disabled={isDisabled}
                         onChange={() => handleToggle(feature.key, isEnabled)}
+                        aria-labelledby={`feature-${feature.key}`}
                       />
                       <span className={styles.toggleSlider}></span>
                     </label>

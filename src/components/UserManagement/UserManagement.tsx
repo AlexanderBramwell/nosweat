@@ -574,7 +574,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                     return (
                       <div key={serviceType} className={styles.serviceItem}>
                         <div className={styles.serviceInfo}>
-                          <span className={styles.serviceLabel}>{SERVICE_LABELS[serviceType]}</span>
+                          <span id={`service-${servicesModalCoach.id}-${serviceType}`} className={styles.serviceLabel}>{SERVICE_LABELS[serviceType]}</span>
                         </div>
                         <button
                           type="button"
@@ -585,6 +585,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                             isActive
                           )}
                           aria-pressed={isActive}
+                          aria-labelledby={`service-${servicesModalCoach.id}-${serviceType}`}
                         >
                           <span className={styles.toggleTrack}>
                             <span className={styles.toggleThumb} />
