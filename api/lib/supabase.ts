@@ -1,10 +1,11 @@
 import { createClient } from '@supabase/supabase-js';
+import { serverSupabaseKey } from './supabaseKeys.js';
 
 /**
- * Shared Supabase service client for all API endpoints.
- * Uses the service key for full admin access (server-side only).
+ * Shared Supabase client for API routes.
+ * Uses the secret key. The browser never receives it.
  */
 export const supabase = createClient(
   process.env.VITE_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_KEY!
+  serverSupabaseKey(process.env.SUPABASE_SECRET_KEY, process.env.SUPABASE_SERVICE_KEY),
 );

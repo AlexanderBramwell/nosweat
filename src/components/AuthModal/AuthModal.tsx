@@ -5,6 +5,7 @@ import { useRegistrationIntent } from '../../contexts/RegistrationContext';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
 import { supabase } from '../../lib/supabase';
 import { defaultAuthStorageKey } from '../../lib/authStorageKey';
+import { browserSupabaseKey } from '../../../api/lib/supabaseKeys';
 import { Modal, Button, modalStyles as m } from '../common';
 import { checkPasswordCompromised, sanitizeInput, isValidEmail, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import PasswordVisibilityToggle from './PasswordVisibilityToggle';
@@ -276,7 +277,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
         
         // Use direct API call to avoid SDK hanging
         const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-        const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+        const supabaseKey = browserSupabaseKey(
+          import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+          import.meta.env.VITE_SUPABASE_ANON_KEY,
+        );
 
 
         const response = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
@@ -370,7 +374,10 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
             `${supabaseUrlForProfile}/rest/v1/profiles?id=eq.${result.user.id}&select=role`,
             {
               headers: {
-                'apikey': import.meta.env.VITE_SUPABASE_ANON_KEY,
+                'apikey': browserSupabaseKey(
+                  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+                  import.meta.env.VITE_SUPABASE_ANON_KEY,
+                ),
                 'Authorization': `Bearer ${result.access_token}`,
               },
             }

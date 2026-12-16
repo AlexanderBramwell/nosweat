@@ -90,7 +90,7 @@ async function main() {
       fromUrl: prodUrl(),
       fromKey: process.env.SUPABASE_PROD_SERVICE_KEY,
       toUrl: 'http://127.0.0.1:54321',
-      toKey: process.env.SUPABASE_SERVICE_KEY,
+      toKey: process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY,
     });
   }
 
