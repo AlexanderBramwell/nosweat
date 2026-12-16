@@ -44,10 +44,16 @@ site_url = "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev"
 additional_redirect_urls = [
   "http://localhost:5173",
   "http://localhost:5173/**",
+  "http://127.0.0.1:5173/**",
+  "https://nosweat.fitness/**",
+  "https://www.nosweat.fitness/**",
+  "https://*.nosweat.fitness/**",
+  "https://*.vercel.app/**",
   "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev",
   "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev/**",
   "https://*.app.github.dev/**"
 ]
+# Custom domains are not listed. Those entries belong to the business route.
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
