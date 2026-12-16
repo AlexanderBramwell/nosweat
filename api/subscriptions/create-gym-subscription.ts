@@ -5,6 +5,7 @@ import { assertMethod, verifyAuth } from '../lib/auth.js';
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
 import { CONNECT_NOT_READY, destinationCharge } from '../lib/connectCharge.js';
+import { membershipReturnUrls } from '../lib/membershipReturn.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -31,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Get gym with Connect account
     const { data: gym, error: gymError } = await supabase
       .from('gyms')
-      .select('id, name, slug, stripe_account_id, stripe_onboarding_complete, platform_fee_percent')
+      .select('id, name, slug, stripe_account_id, stripe_onboarding_complete, platform_fee_percent, custom_domain, custom_domain_status')
       .eq('id', gymId)
       .single();
 
@@ -159,7 +160,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // A stored 0% stays 0%. The gym still receives the transfer.
     const charge = destinationCharge(gym, membership.price_pence);
 
-    const origin = req.headers.origin || 'https://nosweat.fitness';
+    const returnUrls = membershipReturnUrls(
+      typeof req.headers.origin === 'string' ? req.headers.origin : undefined,
+      gym,
+    );
 
     // Create the subscription Checkout Session on the platform account, routing
     // funds to the gym with an application fee retained by the platform.
@@ -189,8 +193,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         user_id: userId,
         payment_type: 'gym-membership',
       },
-      success_url: `${origin}/gym/${gym.slug}/dashboard?subscription=success`,
-      cancel_url: `${origin}/gym/${gym.slug}/dashboard?subscription=cancelled`,
+      success_url: returnUrls.successUrl,
+      cancel_url: returnUrls.cancelUrl,
     });
 
     return res.status(200).json({
