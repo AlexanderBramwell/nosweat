@@ -78,7 +78,7 @@ async function upsertUser(client, account) {
        gen_random_uuid(),
        'authenticated',
        'authenticated',
-       $1,
+       $1::text,
        extensions.crypt($2, extensions.gen_salt('bf')),
        now(),
        '{"provider":"email","providers":["email"]}'::jsonb,
@@ -89,7 +89,9 @@ async function upsertUser(client, account) {
        '',
        '',
        ''
-     WHERE NOT EXISTS (SELECT 1 FROM auth.users WHERE lower(email) = lower($1))
+     -- email is varchar on the local Supabase stack and text in the disposable
+     -- role-seed database. Cast both uses, or Postgres cannot type $1.
+     WHERE NOT EXISTS (SELECT 1 FROM auth.users WHERE lower(email::text) = lower($1::text))
      RETURNING id`,
     [account.email, account.password, account.fullName],
   );
@@ -101,7 +103,7 @@ async function upsertUser(client, account) {
      SET encrypted_password = extensions.crypt($2, extensions.gen_salt('bf')),
          email_confirmed_at = COALESCE(email_confirmed_at, now()),
          updated_at = now()
-     WHERE lower(email) = lower($1)
+     WHERE lower(email::text) = lower($1::text)
      RETURNING id`,
     [account.email, account.password],
   );
