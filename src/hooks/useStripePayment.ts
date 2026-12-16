@@ -43,10 +43,14 @@ export function useStripePayment({ mode, clientSecret, onSuccess, onError }: Use
         return;
       }
 
+      const confirmation = {
+        payment_method: { card: cardNumber },
+        return_url: window.location.href,
+      };
       const result =
         mode === 'setup'
-          ? await stripe.confirmCardSetup(clientSecret, { payment_method: { card: cardNumber } })
-          : await stripe.confirmCardPayment(clientSecret, { payment_method: { card: cardNumber } });
+          ? await stripe.confirmCardSetup(clientSecret, confirmation)
+          : await stripe.confirmCardPayment(clientSecret, confirmation);
 
       const { error, paymentIntent, setupIntent } = result as {
         error?: StripeError;
@@ -60,6 +64,9 @@ export function useStripePayment({ mode, clientSecret, onSuccess, onError }: Use
         setIsProcessing(false);
       } else if (intent && intent.status === 'succeeded') {
         await onSuccess(intent);
+      } else {
+        onError('The bank did not confirm this payment.');
+        setIsProcessing(false);
       }
     } catch (err) {
       onError(handlePaymentError(err));

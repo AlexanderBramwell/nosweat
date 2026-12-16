@@ -32,6 +32,7 @@ import { sanitizeMetadata, getOrCreateStripeCustomer } from '../lib/stripe-helpe
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
 import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../lib/connectCharge.js';
+import { cardAuthentication } from '../lib/cardAuthentication.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -101,9 +102,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         payment_type: 'day-pass',
         gym_id: sanitizeMetadata(gymId || ''),
       },
-      automatic_payment_methods: {
-        enabled: true,
-      },
+      automatic_payment_methods: cardAuthentication.automatic_payment_methods,
+      payment_method_options: cardAuthentication.payment_method_options,
     };
 
     Object.assign(paymentIntentParams, paymentIntentShare(charge));

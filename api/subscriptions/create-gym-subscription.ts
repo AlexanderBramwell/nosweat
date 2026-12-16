@@ -6,6 +6,7 @@ import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
 import { CONNECT_NOT_READY, destinationCharge } from '../lib/connectCharge.js';
 import { membershipReturnUrls } from '../lib/membershipReturn.js';
+import { cardAuthentication } from '../lib/cardAuthentication.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -193,6 +194,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         user_id: userId,
         payment_type: 'gym-membership',
       },
+      payment_method_options: cardAuthentication.payment_method_options,
       success_url: returnUrls.successUrl,
       cancel_url: returnUrls.cancelUrl,
     });
