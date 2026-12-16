@@ -74,4 +74,7 @@ run_sql -f "$root/supabase/tests/owner_coach_helpers.sql"
 echo "Running gym join tests"
 run_sql -f "$root/supabase/tests/join_gym.sql"
 
+echo "Running null gym fallback tests"
+run_sql -f "$root/supabase/tests/null_gym_fallbacks.sql"
+
 echo "RLS tests T1 to T8 passed"
