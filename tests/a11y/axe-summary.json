@@ -1,0 +1,535 @@
+{
+  "ranAt": "2026-12-16T17:50:27.803Z",
+  "method": "axe-core, WCAG 2.0 and 2.1 A and AA, desktop 1280x720. Stories scoped to #storybook-root.",
+  "baseline": {
+    "failingStories": 50,
+    "stories": 150,
+    "loadFailures": 1
+  },
+  "stories": {
+    "checked": 150,
+    "failing": 49,
+    "loadFailures": 0,
+    "failures": [
+      {
+        "id": "modals-authmodal--login",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "id": "modals-authmodal--signup",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "modals-authmodal--reset-password",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "id": "modals-authmodal--coach-login",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "auth-passwordvisibilitytoggle--default",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-coachanalytics--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-coachprofileeditor--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          }
+        ]
+      },
+      {
+        "id": "modals-daypassmodal--sign-in-step",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ]
+      },
+      {
+        "id": "modals-daypassmodal--class-selection",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ]
+      },
+      {
+        "id": "modals-daypasspaymentmodal--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-featuredisablemodal--with-dependents",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 4
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-featuredisablemodal--no-dependents",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-featuredisablemodal--loading",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-featuretogglepanel--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-imageupload--empty",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-lockedsectionplaceholder--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-membershipspanel--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "gym-admin-platformbillingpanel--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 5
+          }
+        ]
+      },
+      {
+        "id": "modals-servicebookingmodal--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 15
+          }
+        ]
+      },
+      {
+        "id": "modals-servicepaymentform--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ]
+      },
+      {
+        "id": "modals-sessionwarning--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          }
+        ]
+      },
+      {
+        "id": "modals-trialmodal--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 6
+          }
+        ]
+      },
+      {
+        "id": "coach-movementbuilder--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-wodeditor--new-workout",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 7
+          }
+        ]
+      },
+      {
+        "id": "coach-wodeditor--editing-workout",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 7
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-workoutsummarydrawer--default",
+        "violations": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-workoutviewdrawer--with-bookings",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-workoutviewdrawer--no-bookings",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "coach-workoutviewdrawer--read-only",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 3
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-button--outline",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-button--all-variants",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-detailgrid--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 9
+          }
+        ]
+      },
+      {
+        "id": "common-featuregate--disabled-with-fallback",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-featurenotenabled--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-infobox--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-modal--compact",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-modal--wide",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-modal--fullscreen",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-numberinput--default",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-numberinput--weight",
+        "violations": [
+          {
+            "id": "label",
+            "impact": "critical",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-section--surface",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-section--generous",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-sectionnav--inline",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "id": "common-selectablecard--default",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-selectablecard--no-icon",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-selectablecard--pair",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      },
+      {
+        "id": "common-statusbadge--success",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-statusbadge--error-state",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 1
+          }
+        ]
+      },
+      {
+        "id": "common-statusbadge--all-variants",
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodes": 2
+          }
+        ]
+      }
+    ],
+    "loadFailureDetails": [],
+    "byRule": {
+      "color-contrast": 45,
+      "label": 3,
+      "label-content-name-mismatch": 5
+    }
+  },
+  "pages": {
+    "where": "e2e/axe-app-pages.spec.ts runs the same axe tags on the 11 audit pages in CI, against that job's Supabase."
+  }
+}

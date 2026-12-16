@@ -66,7 +66,62 @@ function accountsFromEnv(env) {
   return accounts;
 }
 
+// A row written straight into auth.users is not a user GoTrue will sign in.
+// When this runs against the local stack, ask GoTrue to create the account so
+// the password, audience and identity match what the login page expects.
+async function upsertUserViaGotrue(client, account) {
+  const base = String(process.env.SUPABASE_URL || '').replace(/\/$/, '');
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!base || !key) return null;
+
+  const headers = {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+    'Content-Type': 'application/json',
+  };
+  const created = await fetch(`${base}/auth/v1/admin/users`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      email: account.email,
+      password: account.password,
+      email_confirm: true,
+      user_metadata: { name: account.fullName },
+    }),
+  });
+  if (created.ok) {
+    const body = await created.json();
+    if (!body.id) throw new Error(`Auth did not return an id for the ${account.role} account.`);
+    return body.id;
+  }
+
+  const failure = await created.text();
+  const existing = await client.query(
+    `SELECT id FROM auth.users WHERE lower(email::text) = lower($1::text)`,
+    [account.email],
+  );
+  if (!existing.rows[0]) {
+    throw new Error(`Could not create the ${account.role} account. ${failure}`);
+  }
+  const updated = await fetch(`${base}/auth/v1/admin/users/${existing.rows[0].id}`, {
+    method: 'PUT',
+    headers,
+    body: JSON.stringify({
+      password: account.password,
+      email_confirm: true,
+      user_metadata: { name: account.fullName },
+    }),
+  });
+  if (!updated.ok) {
+    throw new Error(`Could not update the ${account.role} account. ${await updated.text()}`);
+  }
+  return existing.rows[0].id;
+}
+
 async function upsertUser(client, account) {
+  const viaGotrue = await upsertUserViaGotrue(client, account);
+  if (viaGotrue) return viaGotrue;
+
   const inserted = await client.query(
     `INSERT INTO auth.users (
        instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
@@ -78,7 +133,7 @@ async function upsertUser(client, account) {
        gen_random_uuid(),
        'authenticated',
        'authenticated',
-       $1,
+       $1::text,
        extensions.crypt($2, extensions.gen_salt('bf')),
        now(),
        '{"provider":"email","providers":["email"]}'::jsonb,
@@ -89,7 +144,9 @@ async function upsertUser(client, account) {
        '',
        '',
        ''
-     WHERE NOT EXISTS (SELECT 1 FROM auth.users WHERE lower(email) = lower($1))
+     -- email is varchar on the local Supabase stack and text in the disposable
+     -- role-seed database. Cast both uses, or Postgres cannot type $1.
+     WHERE NOT EXISTS (SELECT 1 FROM auth.users WHERE lower(email::text) = lower($1::text))
      RETURNING id`,
     [account.email, account.password, account.fullName],
   );
@@ -101,7 +158,7 @@ async function upsertUser(client, account) {
      SET encrypted_password = extensions.crypt($2, extensions.gen_salt('bf')),
          email_confirmed_at = COALESCE(email_confirmed_at, now()),
          updated_at = now()
-     WHERE lower(email) = lower($1)
+     WHERE lower(email::text) = lower($1::text)
      RETURNING id`,
     [account.email, account.password],
   );
