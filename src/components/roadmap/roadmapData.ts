@@ -10,12 +10,6 @@ export interface RoadmapFeature {
   status: FeatureStatus;
 }
 
-export interface FeatureVoteSummary {
-  featureId: string;
-  voteCount: number;
-  userHasVoted: boolean;
-}
-
 export const STATUS_CONFIG: Record<
   FeatureStatus,
   { label: string; order: number; color: string }
