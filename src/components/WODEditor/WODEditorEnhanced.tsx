@@ -222,7 +222,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
                     onClick={() => handleMoveUp(section, index)}
                     disabled={index === 0}
                     className={styles.iconButton}
-                    title="Move up"
+                    aria-label={`Move ${selection.movement.name} up`}
                   >
                     <ArrowUpIcon size={16} />
                   </button>
@@ -231,7 +231,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
                     onClick={() => handleMoveDown(section, index)}
                     disabled={index === movements.length - 1}
                     className={styles.iconButton}
-                    title="Move down"
+                    aria-label={`Move ${selection.movement.name} down`}
                   >
                     <ArrowDownIcon size={16} />
                   </button>
@@ -250,7 +250,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
                   type="button"
                   onClick={() => handleRemoveMovement(section, index)}
                   className={styles.removeButton}
-                  title="Remove movement"
+                  aria-label={`Remove ${selection.movement.name}`}
                 >
                   <CloseIcon size={18} />
                 </button>
@@ -350,7 +350,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
 
         <div className={styles.wodEditorFieldGroup}>
           <div className={styles.toggleRow}>
-            <span className={styles.toggleText}>Add workout description</span>
+            <span id="toggle-description" className={styles.toggleText}>Add workout description</span>
             <button
               type="button"
               onClick={() => {
@@ -359,6 +359,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
               }}
               className={`${styles.toggleButton} ${showDescription ? styles.active : ''}`}
               aria-pressed={showDescription}
+              aria-labelledby="toggle-description"
             >
               <span className={styles.toggleTrack}>
                 <span className={styles.toggleThumb} />
@@ -426,7 +427,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
       <div className={styles.wodEditorNotes}>
         <div className={styles.wodEditorFieldGroup}>
           <div className={styles.toggleRow}>
-            <span className={styles.toggleText}>Add coach's notes</span>
+            <span id="toggle-coach-notes" className={styles.toggleText}>Add coach's notes</span>
             <button
               type="button"
               onClick={() => {
@@ -435,6 +436,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
               }}
               className={`${styles.toggleButton} ${showCoachNotes ? styles.active : ''}`}
               aria-pressed={showCoachNotes}
+              aria-labelledby="toggle-coach-notes"
             >
               <span className={styles.toggleTrack}>
                 <span className={styles.toggleThumb} />
@@ -455,7 +457,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
 
         <div className={styles.wodEditorFieldGroup}>
           <div className={styles.toggleRow}>
-            <span className={styles.toggleText}>Add scaling notes</span>
+            <span id="toggle-scaling-notes" className={styles.toggleText}>Add scaling notes</span>
             <button
               type="button"
               onClick={() => {
@@ -464,6 +466,7 @@ export const WODEditorEnhanced: React.FC<WODEditorEnhancedProps> = ({
               }}
               className={`${styles.toggleButton} ${showScalingNotes ? styles.active : ''}`}
               aria-pressed={showScalingNotes}
+              aria-labelledby="toggle-scaling-notes"
             >
               <span className={styles.toggleTrack}>
                 <span className={styles.toggleThumb} />

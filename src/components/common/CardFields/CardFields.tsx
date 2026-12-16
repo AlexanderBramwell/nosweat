@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   CardNumberElement,
   CardExpiryElement,
@@ -15,7 +15,33 @@ import styles from './CardFields.module.scss';
  * stripe.confirmCardPayment/confirmCardSetup using
  * elements.getElement(CardNumberElement).
  */
+const FOCUSABLE = 'iframe, button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
+
+function releaseFocusableContent(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('[aria-hidden="true"]').forEach((hidden) => {
+    const containsFocusable = hidden.querySelector(FOCUSABLE);
+    const isFocusable = hidden.matches(FOCUSABLE);
+    if (containsFocusable || isFocusable) hidden.removeAttribute('aria-hidden');
+  });
+}
+
 export const CardFields: React.FC = () => {
+  const fieldsRef = useRef<HTMLDivElement>(null);
+
+  // Stripe marks its frame wrapper as hidden while the card frame stays focusable.
+  useEffect(() => {
+    const root = fieldsRef.current;
+    if (!root) return;
+    releaseFocusableContent(root);
+    const observer = new MutationObserver(() => releaseFocusableContent(root));
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['aria-hidden'],
+    });
+    return () => observer.disconnect();
+  }, []);
   // Stripe Element text renders inside an iframe and can't read CSS variables,
   // so resolve the current theme's concrete values once at mount.
   const elementOptions = useMemo(() => {
@@ -36,7 +62,7 @@ export const CardFields: React.FC = () => {
   }, []);
 
   return (
-    <div className={styles.cardFields}>
+    <div className={styles.cardFields} ref={fieldsRef}>
       <label className={styles.field}>
         <span className={styles.fieldLabel}>Card number</span>
         <div className={styles.fieldInput}>
