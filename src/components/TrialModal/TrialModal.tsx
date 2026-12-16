@@ -6,6 +6,7 @@ import { StripeCardSetupForm } from '../StripeCardSetupForm';
 import { useAuth } from '../../contexts/AuthContext';
 import { useRegistrationIntent } from '../../contexts/RegistrationContext';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
+import { nextTrialStep } from './trialStep';
 import styles from './TrialModal.module.scss';
 
 interface TrialModalProps {
@@ -23,8 +24,12 @@ const TrialModal: React.FC<TrialModalProps> = ({ isOpen, onClose }) => {
   // Removed unused: authMode
   const [setupError, setSetupError] = useState<string | null>(null);
 
-  const handleCreateAccount = () => {
-    setStep(2);
+  const handleContinue = () => {
+    const signedIn = isAuthenticated && !!user;
+    if (signedIn) {
+      updateStep('payment');
+    }
+    setStep(nextTrialStep(signedIn));
   };
 
   // Removed unused: handleSignIn
@@ -134,9 +139,9 @@ const TrialModal: React.FC<TrialModalProps> = ({ isOpen, onClose }) => {
               variant="primary"
               size="prominent"
               fullWidth
-              onClick={handleCreateAccount}
+              onClick={handleContinue}
             >
-              Continue to Create Account
+              {isAuthenticated ? 'Continue to Card Setup' : 'Continue to Create Account'}
             </Button>
           </div>
         </div>
