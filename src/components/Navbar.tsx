@@ -24,7 +24,7 @@ const NavBrand: React.FC<{ className: string; onClick: () => void }> = ({ classN
       ) : (
         <>
           <div className={styles.navBrandName}>{gym?.name || 'Gym'}</div>
-          <div className={styles.navBrandSubtitle}>Affiliate</div>
+          <div className={styles.navBrandSubtitle}>Fitness</div>
         </>
       )}
     </Link>

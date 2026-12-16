@@ -40,7 +40,7 @@ export interface User {
   firstName?: string;
   lastName?: string;
   role: 'member' | 'staff' | 'coach' | 'admin';
-  membershipType: string;  // dynamic per-gym (e.g. 'trial', 'crossfit', 'premium', etc.)
+  membershipType: string;  // dynamic per-gym (e.g. 'trial', 'unlimited', 'premium')
   joinDate: string;
   avatarUrl?: string;
   phone?: string;

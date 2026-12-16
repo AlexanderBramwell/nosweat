@@ -269,9 +269,9 @@ const Onboarding = () => {
       // 4. Seed starter programs
       const { error: programsError } = await supabase.from('gym_programs').insert([
         {
-          gym_id: createdGymId, slug: 'crossfit', title: 'CrossFit',
-          description: 'High-intensity functional fitness for all levels. Build strength, endurance, and community.',
-          tagline: 'Forge Elite Fitness Through Functional Movement',
+          gym_id: createdGymId, slug: 'group-training', title: 'Group Training',
+          description: 'High-intensity functional fitness for all levels. Build strength, endurance and community.',
+          tagline: 'Functional fitness for every level',
           level: 'all', price_pence: 7000, price_unit: 'per month',
           schedule_info: 'Multiple daily sessions Mon-Fri, weekends available', sort_order: 0,
         },
@@ -287,14 +287,14 @@ const Onboarding = () => {
       // 5. Seed starter schedule (Mon-Sat template)
       const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
       const scheduleEntries = days.flatMap((day) => [
-        { gym_id: createdGymId, day_of_week: day, start_time: '06:00', class_name: 'CrossFit', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '07:00', class_name: 'CrossFit', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '09:30', class_name: 'CrossFit', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '16:30', class_name: 'CrossFit', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: day, start_time: '06:00', class_name: 'Group Training', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: day, start_time: '07:00', class_name: 'Group Training', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: day, start_time: '09:30', class_name: 'Group Training', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: day, start_time: '16:30', class_name: 'Group Training', max_capacity: 16 },
       ]);
       scheduleEntries.push(
-        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '08:00', class_name: 'CrossFit', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '09:00', class_name: 'CrossFit', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '08:00', class_name: 'Group Training', max_capacity: 16 },
+        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '09:00', class_name: 'Group Training', max_capacity: 16 },
         { gym_id: createdGymId, day_of_week: 'saturday', start_time: '10:00', class_name: 'Open Gym', max_capacity: 16 },
       );
       const { error: scheduleError } = await supabase.from('gym_schedule').insert(scheduleEntries);
@@ -310,7 +310,7 @@ const Onboarding = () => {
       // 7. Seed starter memberships
       const { error: membershipsError } = await supabase.from('gym_memberships').insert([
         { gym_id: createdGymId, slug: 'trial', display_name: 'Free Trial', description: 'Try a class with no commitment', price_pence: 0, billing_period: 'one-time', sort_order: 0 },
-        { gym_id: createdGymId, slug: 'crossfit', display_name: 'CrossFit', description: 'Full access to all classes', price_pence: 7000, billing_period: 'monthly', sort_order: 1 },
+        { gym_id: createdGymId, slug: 'unlimited', display_name: 'Unlimited', description: 'Full access to every class', price_pence: 7000, billing_period: 'monthly', sort_order: 1 },
         { gym_id: createdGymId, slug: 'open-gym', display_name: 'Open Gym', description: 'Access during open gym hours', price_pence: 4000, billing_period: 'monthly', sort_order: 2 },
       ]);
       if (membershipsError) console.error('Memberships seed error:', membershipsError);
