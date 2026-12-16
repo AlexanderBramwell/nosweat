@@ -31,6 +31,47 @@ export function formatCurrency(amount: number, currency: string = 'gbp'): string
   return formatter.format(mainAmount);
 }
 
+export type PaymentFailure = 'join' | 'connect' | 'day-pass';
+
+const PAYMENT_NEXT_STEP: Record<PaymentFailure, string> = {
+  join: 'We could not start checkout. Ask the gym to connect Stripe, then try Join again.',
+  connect: 'We could not connect Stripe. Try Connect Stripe again in a moment.',
+  'day-pass': 'We could not take payment for this day pass. Go back, choose the class again, and try once more.',
+};
+
+function rawPaymentMessage(error: unknown): string {
+  if (typeof error === 'string') return error.trim();
+  if (error instanceof Error) return error.message.trim();
+  return '';
+}
+
+/** A readable payment error with a next step. Opaque server text is replaced. */
+export function friendlyPaymentError(error: unknown, action: PaymentFailure): string {
+  const raw = rawPaymentMessage(error);
+  const lower = raw.toLowerCase();
+
+  if (lower === 'gym has not completed payment setup') {
+    return action === 'connect'
+      ? 'Stripe is not ready yet. Finish Connect Stripe, then try again.'
+      : 'This gym has not finished payment setup. Ask the gym to connect Stripe, then try again.';
+  }
+
+  if (lower === 'not authenticated' || lower === 'unauthorized') {
+    return 'Sign in again, then try once more.';
+  }
+
+  const opaque = !raw
+    || lower === 'internal server error'
+    || lower === 'unknown error'
+    || lower === 'an unknown error occurred'
+    || lower === 'an unexpected error occurred'
+    || lower === 'something went wrong'
+    || lower.startsWith('request failed')
+    || lower.startsWith('missing ');
+
+  return opaque ? PAYMENT_NEXT_STEP[action] : raw;
+}
+
 export function handlePaymentError(error: StripeError | Error | unknown): string {
   if (!error) {
     return 'An unknown error occurred';

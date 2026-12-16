@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant } from '../contexts/TenantContext';
-import { formatPriceShort } from '../utils/payment';
+import { formatPriceShort, friendlyPaymentError } from '../utils/payment';
 import { Section, Container, Card, Button, EmptyStatePreview } from '../components/common';
 import { ProfileSettings } from '../components/ProfileSettings';
 import { WeeklyVolume } from '../components/WeeklyVolume';
@@ -64,6 +64,7 @@ const Dashboard = () => {
   const [canBookClasses, setCanBookClasses] = useState<boolean | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
   const [isOpeningPortal, setIsOpeningPortal] = useState(false);
+  const [joinError, setJoinError] = useState<string | null>(null);
 
   // Build bookable class instances for the next 7 days from the gym's real
   // schedule. Each schedule slot becomes a dated instance with a stable id.
@@ -360,7 +361,11 @@ const Dashboard = () => {
   };
 
   const handleSubscribe = async (membershipId: string) => {
-    if (!gym || !user) return;
+    setJoinError(null);
+    if (!gym || !user) {
+      setJoinError(friendlyPaymentError(new Error('Not authenticated'), 'join'));
+      return;
+    }
     setSubscribingId(membershipId);
     try {
       // Redirect to Stripe Checkout; the member returns to ?subscription=success.
@@ -368,7 +373,7 @@ const Dashboard = () => {
       window.location.href = url;
     } catch (error) {
       console.error('Error starting checkout:', error);
-      showError(error instanceof Error ? error.message : 'Could not start checkout. Please try again.');
+      setJoinError(friendlyPaymentError(error, 'join'));
       setSubscribingId(null);
     }
   };
@@ -920,6 +925,9 @@ const Dashboard = () => {
                     ) : (
                       <>
                         <h3 className={styles.sectionTitle}>Choose a membership</h3>
+                        {joinError && (
+                          <p className={styles.bookingNote} role="alert">{joinError}</p>
+                        )}
                         <div className={styles.planChoiceGrid}>
                           {activeMemberships.map((plan) => (
                             <Card
