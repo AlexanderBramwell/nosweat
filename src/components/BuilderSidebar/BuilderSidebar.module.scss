@@ -1,3 +1,5 @@
+@use "sass:color";
+
 // ── Builder Sidebar ──
 // Shared retractable branding panel used in Layout + Site Builder
 
@@ -78,7 +80,7 @@ $chrome-accent: #2563eb;
 
   &:hover {
     color: $chrome-text;
-    background: lighten($chrome-bg-light, 8%);
+    background: color.adjust($chrome-bg-light, $lightness: 8%);
     border-color: $chrome-accent;
     box-shadow: 0 0 8px rgba($chrome-accent, 0.3);
   }
