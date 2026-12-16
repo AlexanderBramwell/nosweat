@@ -40,15 +40,6 @@ export default defineConfig([
     },
   },
 
-  // node-quickbooks and intuit-oauth ship no type declarations; this file is the
-  // untyped boundary to them, so `any` accurately reflects those external shapes.
-  {
-    files: ['api/services/quickbooksService.ts'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'off',
-    },
-  },
-
   // Storybook stories + config: files intentionally export a default meta plus
   // named stories (and the .storybook helpers export decorators/mock data), which
   // the Fast-Refresh rule flags. That rule is irrelevant to non-app files.
