@@ -19,6 +19,7 @@ const Footer: React.FC = () => {
       <a href={gymPath('/coaches')}>Coaches</a>
       <a href={`${gymPath('/')}#wod`}>WOD</a>
       <Link to={gymPath('/schedule')}>Schedule</Link>
+      <Link to={gymPath('/privacy')}>Privacy</Link>
     </div>
 
     {hasSocials && (

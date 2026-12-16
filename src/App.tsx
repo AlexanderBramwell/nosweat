@@ -70,6 +70,7 @@ const SubscribeComplete = lazy(() =>
   import('./pages/platform/PlatformSubscribe').then((m) => ({ default: m.SubscribeComplete }))
 );
 const TermsOfService = lazy(() => import('./pages/platform/TermsOfService'));
+const PrivacyNotice = lazy(() => import('./pages/platform/PrivacyNotice'));
 const PlatformDashboard = lazy(() => import('./pages/platform/PlatformDashboard'));
 
 // QA reset page. Left out of production builds so /test-reset is not a route.
@@ -241,6 +242,7 @@ function GymShell() {
                     }
                   />
                   <Route path="/about" element={<About />} />
+                  <Route path="/privacy" element={<PrivacyNotice />} />
                   <Route path="/email-verified" element={<EmailVerified />} />
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/booking-confirmation" element={<BookingConfirmation />} />
@@ -317,6 +319,7 @@ function PlatformShell() {
         <Route path="/subscribe" element={<PlatformSubscribe />} />
         <Route path="/subscribe/complete" element={<SubscribeComplete />} />
         <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/privacy" element={<PrivacyNotice />} />
         {DevTestReset ? (
           <Route path="/test-reset" element={<DevTestReset />} />
         ) : null}
