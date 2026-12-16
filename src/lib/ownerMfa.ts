@@ -1,5 +1,5 @@
-// MFA is optional until an owner enrols an authenticator app.
-// Requiring it for every owner is Alex's decision before the trial.
+// MFA stays optional. Alex decided on 16 December 2026 that an authenticator
+// app is never required for every owner. Do not add a step that forces it.
 
 export interface TotpFactor {
   id: string;
