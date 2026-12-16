@@ -37,7 +37,7 @@ const ROLE_TABS: { id: RoleTab; label: string; subtitle: string }[] = [
 
 const ROLE_FEATURES: Record<RoleTab, RoleFeature[]> = {
   owners: [
-    { key: 'class_booking', name: 'Class Scheduling', description: 'Build your timetable, set capacity limits, and manage waitlists. Members book online so you never have to chase sign-ups again.' },
+    { key: 'class_booking', name: 'Class Scheduling', description: 'Build your timetable and set capacity limits. Members book online so you never have to chase sign-ups again.' },
     { key: 'day_passes', name: 'Day Pass Sales', description: 'Sell drop-in passes online with Stripe. Visitors pay, pick a class, and show up. Zero admin on your end.' },
     { key: 'trial_memberships', name: 'Free Trial Funnels', description: 'Offer trial classes with card authorisation. Convert walk-ins to paying members with a seamless sign-up flow.' },
     { key: 'member_management', name: 'Member Management', description: 'View and manage your entire member base. Assign roles, invite coaches, and keep your community organised.' },
@@ -50,7 +50,7 @@ const ROLE_FEATURES: Record<RoleTab, RoleFeature[]> = {
     { key: 'coach_analytics', name: 'Programming Analytics', description: 'Track volume, movement frequency, and balance across your programming. Spot gaps and keep your athletes progressing.' },
   ],
   members: [
-    { key: 'class_booking', name: 'Class Booking', description: 'Browse the schedule, reserve your spot, and manage your bookings. Get notified if a waitlisted class opens up.' },
+    { key: 'class_booking', name: 'Class Booking', description: 'Browse the schedule, reserve your spot, and manage your bookings.' },
     { key: 'wod_programming', name: 'Daily Workouts', description: 'See today\'s workout before you arrive. Know what\'s coming so you can prepare and show up ready to train.' },
     { key: 'day_passes', name: 'Drop-in Passes', description: 'Visiting a new gym? Buy a day pass online, pick a class, and you\'re in. No awkward front-desk conversations.' },
     { key: 'service_booking', name: 'Book a Coach', description: 'Find a coach, view their specialties, and book a session online. Pay up front and skip the back-and-forth.' },

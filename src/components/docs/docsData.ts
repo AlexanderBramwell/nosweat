@@ -138,7 +138,7 @@ export const DOCS_SECTIONS: DocsSection[] = [
         id: 'scheduling',
         title: 'Class Scheduling',
         summary:
-          'Build a weekly timetable with class types, coaches, capacity limits, and automatic waitlists.',
+          'Build a weekly timetable with class types, coaches, and capacity limits.',
         illustrationKey: 'schedule',
         steps: [
           { text: 'Navigate to "Schedule" in the Admin panel.' },
@@ -147,10 +147,6 @@ export const DOCS_SECTIONS: DocsSection[] = [
             detail: 'Set the class name, day, time, duration, and assign a coach.',
           },
           { text: 'Set the maximum capacity for the class.' },
-          {
-            text: 'Enable or disable the waitlist for when classes are full.',
-            detail: 'When a spot opens, the next person on the waitlist is notified automatically.',
-          },
           { text: 'Click "Save". The class appears on your public timetable immediately.' },
           { text: 'Repeat for each class in your weekly schedule.' },
         ],

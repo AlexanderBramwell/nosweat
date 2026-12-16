@@ -57,8 +57,8 @@ export const GUIDE_SECTIONS: GuideSectionGroup[] = [
         id: 'scheduling',
         title: 'A schedule your members will actually use',
         description:
-          'Build a weekly timetable with class types, coaches, capacity limits, and automatic waitlists. Members book in one tap. Coaches see who is coming. You see it all from your admin panel.',
-        bullets: ['Weekly recurring timetable', 'Capacity limits with waitlists', 'One-tap mobile booking'],
+          'Build a weekly timetable with class types, coaches, and capacity limits. Members book in one tap. Coaches see who is coming. You see it all from your admin panel.',
+        bullets: ['Weekly recurring timetable', 'Capacity limits', 'One-tap mobile booking'],
         illustrationKey: 'schedule',
       },
       {

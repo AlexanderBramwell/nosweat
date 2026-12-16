@@ -62,7 +62,7 @@ nosweat.fitness/gym/comet/dashboard   → Member dashboard
 - **Geo-localised Pricing** — Automatically shows USD, GBP, or EUR based on user location
 
 ### Tenant Features (Per-Gym)
-- **Class Booking** — Weekly timetable with capacity limits, waitlists, and one-tap booking
+- **Class Booking** — Weekly timetable with capacity limits and one-tap booking
 - **WOD Programming** — Daily workout builder with movement database, structured blocks
 - **Coach Profiles** — Dedicated pages with bios, certifications, specialties, and bookable services
 - **Day Passes** — Stripe-powered one-time purchases for drop-in visitors
