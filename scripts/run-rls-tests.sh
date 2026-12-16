@@ -77,4 +77,7 @@ run_sql -f "$root/supabase/tests/join_gym.sql"
 echo "Running null gym fallback tests"
 run_sql -f "$root/supabase/tests/null_gym_fallbacks.sql"
 
+echo "Running signup books a class"
+run_sql -f "$root/supabase/tests/signup_books_class.sql"
+
 echo "RLS tests T1 to T8 passed"
