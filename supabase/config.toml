@@ -59,6 +59,10 @@ enable_refresh_token_rotation = true
 refresh_token_reuse_interval = 10
 enable_signup = true
 enable_anonymous_sign_ins = false
+# Same rules as the sign-up form: 12 characters, upper, lower, a number, and a symbol.
+minimum_password_length = 12
+password_requirements = "lower_upper_letters_digits_symbols"
+# Leaked-password checks need the hosted Pro plan (step 0.7). Not enabled here.
 
 [auth.email]
 enable_signup = true
