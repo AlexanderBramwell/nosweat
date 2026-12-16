@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, hasClassBookingAccess } from './classAccess';
 
 export interface ClassBookingInput {
   classId: string;
@@ -43,14 +44,51 @@ export const classBookingService = {
   },
 
   /**
+   * True when this member has an active membership or a trial that has not ended
+   * at this gym. A class booking is refused without one.
+   */
+  async memberCanBookClasses(userId: string, gymId: string): Promise<boolean> {
+    const { data: subscriptions, error: subscriptionError } = await supabase
+      .from('member_subscriptions')
+      .select('status')
+      .eq('user_id', userId)
+      .eq('gym_id', gymId)
+      .in('status', ['active', 'trialing'])
+      .limit(1);
+
+    if (subscriptionError) throw subscriptionError;
+
+    const { data: trials, error: trialError } = await supabase
+      .from('trial_memberships')
+      .select('status, trial_end_date')
+      .eq('user_id', userId)
+      .eq('gym_id', gymId)
+      .eq('status', 'active')
+      .limit(1);
+
+    if (trialError) throw trialError;
+
+    return hasClassBookingAccess({
+      subscriptionStatus: subscriptions?.[0]?.status ?? null,
+      trialStatus: trials?.[0]?.status ?? null,
+      trialEndsAt: trials?.[0]?.trial_end_date ?? null,
+    });
+  },
+
+  /**
    * Book one or more class instances for a member. Classes are included with
    * membership, so these are written directly as confirmed bookings with no
    * payment. Inserted as booking_type 'membership'. gymId is required - the
    * bookings table has a NOT NULL gym_id and RLS scopes inserts to the
-   * member's gym.
+   * member's gym. A member without an active membership or trial is refused.
    */
   async bookClasses(userId: string, gymId: string, inputs: ClassBookingInput[]): Promise<void> {
     if (inputs.length === 0) return;
+
+    const allowed = await this.memberCanBookClasses(userId, gymId);
+    if (!allowed) {
+      throw new Error(CLASS_BOOKING_REQUIRES_MEMBERSHIP);
+    }
 
     const rows = inputs.map((i) => ({
       user_id: userId,
