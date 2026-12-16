@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { authReturnUrl } from '../lib/authRedirect';
+import { authFetch } from '../lib/auth';
 import { type AssignableRole } from './assignableRoles';
 
 export type { AssignableRole } from './assignableRoles';
@@ -29,6 +29,7 @@ export interface InviteUserData {
   email: string;
   name: string;
   role: AssignableRole;
+  gymId?: string;
   coachId?: string;
   sendEmail?: boolean;
 }
@@ -98,77 +99,24 @@ class UserManagementService {
   }
 
   /**
-   * Invite a new user and create their account (admin only)
-   * This uses Supabase Admin API to create the user
+   * Invite a coach to the owner's gym. The server holds the service key.
    */
-  async inviteUser(userData: InviteUserData): Promise<{ success: boolean; userId?: string; error?: string }> {
+  async inviteUser(userData: InviteUserData): Promise<{ success: boolean; userId?: string; emailSent?: boolean; error?: string }> {
     try {
-      // Generate a temporary password (user will be prompted to reset)
-      const tempPassword = this.generateTempPassword();
-
-      // Create the auth user using Supabase Admin API
-      // Note: This requires the anon key to have admin privileges or use a service role key
-      const { data: authData, error: authError } = await supabase.auth.admin.createUser({
+      const data = await authFetch<{ userId: string; emailSent: boolean }>('/api/users/invite', {
         email: userData.email,
-        password: tempPassword,
-        email_confirm: true, // Auto-confirm email for invited users
-        user_metadata: {
-          name: userData.name,
-          role: userData.role,
-          coach_id: userData.coachId,
-        },
+        name: userData.name,
+        role: userData.role,
+        gymId: userData.gymId,
+        coachId: userData.coachId || undefined,
+        sendEmail: userData.sendEmail !== false,
+        pageUrl: window.location.href,
       });
-
-      if (authError) {
-        console.error('Error creating auth user:', authError);
-        return {
-          success: false,
-          error: authError.message,
-        };
-      }
-
-      if (!authData.user) {
-        return {
-          success: false,
-          error: 'Failed to create user',
-        };
-      }
-
-      // Update the profile with role and coach_id
-      // The profile is created automatically by the trigger, we just need to update it
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .update({
-          role: userData.role,
-          coach_id: userData.coachId,
-        })
-        .eq('id', authData.user.id);
-
-      if (profileError) {
-        console.error('Error updating profile:', profileError);
-        // User is created but profile update failed
-        // We could delete the user here, but leaving it for now
-      }
-
-      // Send password reset email if requested
-      if (userData.sendEmail) {
-        await supabase.auth.resetPasswordForEmail(userData.email, {
-          redirectTo: authReturnUrl({
-            page: 'reset-password',
-            href: window.location.href,
-          }),
-        });
-      }
-
-      return {
-        success: true,
-        userId: authData.user.id,
-      };
+      return { success: true, userId: data.userId, emailSent: data.emailSent };
     } catch (error) {
-      console.error('Error inviting user:', error);
       return {
         success: false,
-        error: error instanceof Error ? error.message : 'Unknown error',
+        error: error instanceof Error ? error.message : 'Failed to invite coach',
       };
     }
   }
@@ -203,19 +151,6 @@ class UserManagementService {
       console.error('Error deleting user:', error);
       throw new Error(`Database error deleting user: ${error.message}`);
     }
-  }
-
-  /**
-   * Generate a temporary password for new users
-   */
-  private generateTempPassword(): string {
-    const length = 16;
-    const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
-    let password = '';
-    for (let i = 0; i < length; i++) {
-      password += charset.charAt(Math.floor(Math.random() * charset.length));
-    }
-    return password;
   }
 
   /**

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Card, Button, Select } from '../common';
 import { DeleteIcon } from '../common/Icons';
 import Modal from '../common/Modal/Modal';
+import { useTenant } from '../../contexts/TenantContext';
 import { usePermissions } from '../../hooks/usePermissions';
 import { useMessage } from '../../hooks/useMessage';
 import { userManagementService, isAssignableRole, roleChangeErrorMessage, ASSIGNABLE_ROLE_OPTIONS, type UserProfile, type InviteUserData, type AssignableRole } from '../../services/userManagementService';
@@ -22,6 +23,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   title = 'User Management',
   hideInvite = false
 }) => {
+  const { gym } = useTenant();
   const permissions = usePermissions();
   const { message, showError } = useMessage();
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -38,13 +40,14 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   const [inviteData, setInviteData] = useState<InviteUserData>({
     email: '',
     name: '',
-    role: 'member',
+    role: 'coach',
     coachId: '',
     sendEmail: true,
   });
   const [inviteLoading, setInviteLoading] = useState(false);
   const [inviteError, setInviteError] = useState<string | null>(null);
   const [inviteSuccess, setInviteSuccess] = useState(false);
+  const [inviteEmailSent, setInviteEmailSent] = useState(false);
 
   // Delete confirmation modal state
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
@@ -126,14 +129,18 @@ export const UserManagement: React.FC<UserManagementProps> = ({
     setInviteSuccess(false);
 
     try {
-      const result = await userManagementService.inviteUser(inviteData);
+      const result = await userManagementService.inviteUser({
+        ...inviteData,
+        gymId: gym?.id,
+      });
 
       if (result.success) {
         setInviteSuccess(true);
+        setInviteEmailSent(Boolean(result.emailSent));
         setInviteData({
           email: '',
           name: '',
-          role: 'member',
+          role: 'coach',
           coachId: '',
           sendEmail: true,
         });
@@ -361,7 +368,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
 
             {inviteSuccess && (
               <div className={styles.userMgmtSuccess}>
-                User invited successfully! {inviteData.sendEmail && 'Password reset email sent.'}
+                Coach invited to your gym. {inviteEmailSent ? 'They can set a password from the reset email.' : 'The reset email was not sent.'}
               </div>
             )}
 
