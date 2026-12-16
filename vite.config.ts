@@ -27,6 +27,13 @@ export default defineConfig(({ mode }) => {
         '/api': {
           target: process.env.VITE_PROXY_TARGET || 'http://localhost:3001',
           changeOrigin: true,
+          // The app imports api/lib from the browser. Those module URLs start
+          // with /api, so the proxy must leave source files for Vite to serve.
+          bypass(req) {
+            const url = req.url ?? ''
+            const path = url.split('?')[0]
+            if (/\.(ts|tsx|js|mjs)$/.test(path)) return url
+          },
         },
       },
     },
