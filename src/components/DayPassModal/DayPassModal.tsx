@@ -11,6 +11,7 @@ import type { User } from '@supabase/supabase-js';
 import type { ClassSchedule } from '../../types';
 import { createDayPassPaymentIntent, pollForBooking } from '../../services/dayPassService';
 import { isPrimaryClass, getClassTypes, classifyClass } from '../../utils/classType';
+import { formatDayPassTime, isPastClassToday } from './dayPassTimes';
 import styles from './DayPassModal.module.scss';
 
 interface DayPassModalProps {
@@ -74,7 +75,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
     schedule.map(entry => ({
       id: entry.id,
       day: entry.day_of_week,
-      time: entry.start_time,
+      time: formatDayPassTime(entry.start_time),
       className: entry.class_name,
       coach: undefined,
       capacity: entry.max_capacity,
@@ -246,8 +247,8 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
 
   const next7Days = getNext7Days();
 
-  const getClassesByDay = (dayName: string) => {
-    return weeklySchedule.filter(cls => cls.day === dayName);
+  const getClassesByDay = (dayName: string, day: Date) => {
+    return weeklySchedule.filter(cls => cls.day === dayName && !isPastClassToday(day, cls.time));
   };
 
   // Map the shared class-type classification to this modal's card styles.
@@ -396,8 +397,8 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
             )}
 
             <div className={styles.classSchedule}>
-              {next7Days.map(({ dayName, date }) => {
-                const classes = getClassesByDay(dayName);
+              {next7Days.map(({ dayName, date, dateObj }) => {
+                const classes = getClassesByDay(dayName, dateObj);
                 if (classes.length === 0) return null;
 
                 const dayLabel = dayName.charAt(0).toUpperCase() + dayName.slice(1);
