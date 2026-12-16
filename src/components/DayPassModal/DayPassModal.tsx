@@ -5,7 +5,7 @@ import { Modal, Button, CardFields } from '../common';
 import { useStripePayment } from '../../hooks/useStripePayment';
 import { stripePromise } from '../../lib/stripe';
 import { supabase } from '../../lib/supabase';
-import { formatCurrency, formatPriceShort, handlePaymentError, DAY_PASS_PRICE_PENCE } from '../../utils/payment';
+import { formatCurrency, formatPriceShort, friendlyPaymentError, DAY_PASS_PRICE_PENCE } from '../../utils/payment';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
 import type { User } from '@supabase/supabase-js';
 import type { ClassSchedule } from '../../types';
@@ -191,7 +191,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
       });
       setClientSecret(clientSecret);
     } catch (err) {
-      setError(handlePaymentError(err));
+      setError(friendlyPaymentError(err, 'day-pass'));
     } finally {
       setIsLoading(false);
     }
@@ -206,7 +206,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
   };
 
   const handleError = (errorMessage: string) => {
-    setError(errorMessage);
+    setError(friendlyPaymentError(errorMessage, 'day-pass'));
   };
 
   const handleBack = () => {

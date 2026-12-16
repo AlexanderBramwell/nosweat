@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTenant } from '../../contexts/TenantContext';
 import { authFetch } from '../../lib/auth';
+import { friendlyPaymentError } from '../../utils/payment';
 import { Button, Card, StatusBadge, DetailGrid } from '../common';
 import type { BadgeVariant, DetailGridItem } from '../common';
 import styles from './StripeConnectPanel.module.scss';
@@ -58,8 +59,9 @@ const StripeConnectPanel: React.FC = () => {
       try {
         const data = await authFetch('/api/connect/account-status', { gymId: gym.id });
         setAccountStatus(data as { chargesEnabled?: boolean; payoutsEnabled?: boolean; detailsSubmitted?: boolean });
-      } catch {
-        // Silently fail - DB status is still shown
+      } catch (err) {
+        setConnectError('We could not refresh the Stripe status. The saved status is still shown. Try again in a moment.');
+        console.error('Error refreshing Stripe status:', err);
       }
     };
     fetchStatus();
@@ -81,7 +83,7 @@ const StripeConnectPanel: React.FC = () => {
       const { url } = await authFetch<{ url: string }>('/api/connect/onboarding-link', { gymId: gym.id });
       window.location.href = url;
     } catch (err) {
-      setConnectError(err instanceof Error ? err.message : 'Something went wrong');
+      setConnectError(friendlyPaymentError(err, 'connect'));
     } finally {
       setConnectLoading(false);
     }
@@ -96,7 +98,7 @@ const StripeConnectPanel: React.FC = () => {
       const { url } = await authFetch<{ url: string }>('/api/connect/dashboard-link', { gymId: gym.id });
       window.open(url, '_blank');
     } catch (err) {
-      setConnectError(err instanceof Error ? err.message : 'Something went wrong');
+      setConnectError(friendlyPaymentError(err, 'connect'));
     } finally {
       setConnectLoading(false);
     }
