@@ -10,20 +10,24 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
   requiredRole?: 'member' | 'staff' | 'coach' | 'admin';
   redirectTo?: string;
+  /** Ask an enrolled gym owner for their authenticator code. Never required for other roles. */
+  ownerMfa?: boolean;
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   children,
   requiredRole,
-  redirectTo = '/'
+  redirectTo = '/',
+  ownerMfa = false,
 }) => {
   const { isAuthenticated, isLoading, user } = useAuth();
   const gymPath = useGymPath();
+  const mfaGate = requiredRole === 'admin' || ownerMfa;
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
-  const [mfaChecked, setMfaChecked] = useState(requiredRole !== 'admin');
+  const [mfaChecked, setMfaChecked] = useState(!mfaGate);
 
   useEffect(() => {
-    if (requiredRole !== 'admin' || !isAuthenticated) return;
+    if (!mfaGate || !isAuthenticated || user?.role !== 'admin') return;
     let cancel = false;
     (async () => {
       try {
@@ -45,9 +49,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return () => {
       cancel = true;
     };
-  }, [isAuthenticated, requiredRole]);
+  }, [isAuthenticated, mfaGate, user?.role]);
 
-  if (isLoading || (requiredRole === 'admin' && isAuthenticated && !mfaChecked)) {
+  if (isLoading || (mfaGate && isAuthenticated && user?.role === 'admin' && !mfaChecked)) {
     return (
       <div style={{
         display: 'flex',
@@ -73,15 +77,13 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     const requiredRoleLevel = roleHierarchy[requiredRole];
 
     if (userRoleLevel < requiredRoleLevel) {
-      // Redirect based on user's role
-      if (user?.role === 'coach' || user?.role === 'staff') {
-        return <Navigate to={gymPath('/coach-dashboard')} replace />;
-      }
-      return <Navigate to={gymPath('/dashboard')} replace />;
+      // Stay on this gym. A coach goes to their own page; everyone else to the gym dashboard.
+      const fallback = user?.role === 'coach' ? '/coach-view' : '/dashboard';
+      return <Navigate to={gymPath(fallback)} replace />;
     }
   }
 
-  if (requiredRole === 'admin' && mfaFactorId) {
+  if (mfaGate && user?.role === 'admin' && mfaFactorId) {
     return (
       <OwnerMfaChallenge
         factorId={mfaFactorId}

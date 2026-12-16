@@ -9,8 +9,8 @@ const TrialBanner: React.FC = () => {
   const [memberCount, setMemberCount] = useState(0);
   const [resetting, setResetting] = useState(false);
 
-  // Only platform owner (gym.owner_id) can reset trials — not regular gym admins
-  const isPlatformOwner = gym && user?.id === gym.owner_id;
+  // Only the gym owner can reset the trial, not another admin at the gym.
+  const isGymOwner = gym && user?.id === gym.owner_id;
 
   useEffect(() => {
     if (!gym || gym.trial_status !== 'active') return;
@@ -96,7 +96,7 @@ const TrialBanner: React.FC = () => {
       <div style={bannerStyle}>
         <span>Your free trial has ended.</span>
         <a href="/subscribe" style={linkStyle}>Upgrade now</a>
-        {isPlatformOwner && (
+        {isGymOwner && (
           <button style={resetBtnStyle} onClick={handleResetTrial} disabled={resetting}>
             {resetting ? 'Resetting...' : 'Reset trial'}
           </button>
@@ -113,7 +113,7 @@ const TrialBanner: React.FC = () => {
         <strong>{memberCount}/{gym.trial_member_limit}</strong> members
       </span>
       <a href="/subscribe" style={linkStyle}>Upgrade</a>
-      {isPlatformOwner && (
+      {isGymOwner && (
         <button style={resetBtnStyle} onClick={handleResetTrial} disabled={resetting}>
           {resetting ? 'Resetting...' : 'Reset trial'}
         </button>

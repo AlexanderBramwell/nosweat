@@ -263,7 +263,7 @@ function GymShell() {
                   <Route
                     path="/coach-dashboard"
                     element={
-                      <ProtectedRoute requiredRole="admin">
+                      <ProtectedRoute requiredRole="coach" ownerMfa>
                         <CoachDashboard />
                       </ProtectedRoute>
                     }
