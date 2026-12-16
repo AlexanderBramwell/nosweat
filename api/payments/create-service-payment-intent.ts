@@ -6,6 +6,7 @@ import { verifyAuth, assertMethod } from '../lib/auth.js';
 import { sanitizeMetadata, getOrCreateStripeCustomer } from '../lib/stripe-helpers.js';
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
+import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../lib/connectCharge.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -69,22 +70,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const bookingDateTime = new Date(`${bookingDate}T${startTime}`);
     const refundEligibleUntil = new Date(bookingDateTime.getTime() - 24 * 60 * 60 * 1000);
 
-    // Look up gym's Connect account via the coach's gym_id
-    let connectAccountId: string | undefined;
-    let applicationFeeAmount: number | undefined;
+    // Look up the gym's Connect account via the coach's gym. A missing gym,
+    // or one that has not finished Connect, cannot be charged.
+    const { data: gym } = service.gym_id
+      ? await supabase
+          .from('gyms')
+          .select('stripe_account_id, stripe_onboarding_complete, platform_fee_percent')
+          .eq('id', service.gym_id)
+          .single()
+      : { data: null };
 
-    if (service.gym_id) {
-      const { data: gym } = await supabase
-        .from('gyms')
-        .select('stripe_account_id, stripe_onboarding_complete, platform_fee_percent')
-        .eq('id', service.gym_id)
-        .single();
-
-      if (gym?.stripe_account_id && gym.stripe_onboarding_complete) {
-        connectAccountId = gym.stripe_account_id;
-        const feePercent = gym.platform_fee_percent || 10;
-        applicationFeeAmount = Math.round(amountInPence * (feePercent / 100));
+    let charge;
+    try {
+      charge = destinationCharge(gym, amountInPence);
+    } catch (error) {
+      if (error instanceof ConnectNotReadyError) {
+        return res.status(400).json({ error: error.message });
       }
+      throw error;
     }
 
     // Create payment intent
@@ -108,11 +111,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     };
 
-    // Route payment through Connect if gym has an account
-    if (connectAccountId && applicationFeeAmount) {
-      paymentIntentParams.transfer_data = { destination: connectAccountId };
-      paymentIntentParams.application_fee_amount = applicationFeeAmount;
-    }
+    Object.assign(paymentIntentParams, paymentIntentShare(charge));
 
     const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
 
