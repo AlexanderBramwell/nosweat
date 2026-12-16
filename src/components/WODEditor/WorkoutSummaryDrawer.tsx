@@ -82,7 +82,7 @@ export const WorkoutSummaryDrawer: React.FC<WorkoutSummaryDrawerProps> = ({
         className={styles.handle}
         onClick={() => setIsExpanded(!isExpanded)}
         aria-expanded={isExpanded}
-        aria-label={isExpanded ? 'Collapse workout summary' : 'Expand workout summary'}
+        aria-label={`Workout Summary ${totalMovements}, ${isExpanded ? 'collapse' : 'expand'}`}
       >
         <div className={styles.handleContent}>
           <span className={styles.handleIcon}>
