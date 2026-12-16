@@ -11,7 +11,7 @@
 //   - 13 color tokens + their RGB variants (for rgba() without a preprocessor)
 //   - Typography (header + body font families, dynamically loading Google Fonts)
 //   - Border radius, theme mode (light/dark), favicon, page title
-//   - Arbitrary custom CSS the gym admin can inject via the site builder
+//   - Owner custom CSS from the site builder, with @import and url() removed
 //
 // WHY CSS CUSTOM PROPERTIES:
 //   - All component SCSS uses var(--color-accent) etc., so changing the
@@ -28,6 +28,7 @@
 import { useEffect } from 'react';
 import { useTenant } from '../contexts/TenantContext';
 import type { GymBranding } from '../types/tenant';
+import { ownerCustomCss } from './ownerCustomCss';
 
 /**
  * Converts a hex color to its RGB components string (e.g. "255, 79, 31").
@@ -203,7 +204,8 @@ export function useTenantTheme() {
         customStyle.id = customStyleId;
         document.head.appendChild(customStyle);
       }
-      customStyle.textContent = branding.custom_css;
+      // url() and @import are removed here. See ownerCustomCss.
+      customStyle.textContent = ownerCustomCss(branding.custom_css);
     } else if (customStyle) {
       customStyle.remove();
     }
