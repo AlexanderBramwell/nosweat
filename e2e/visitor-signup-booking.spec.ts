@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-// Seeded gym from supabase/migrations/060_seed_crossfit_comet.sql.
-const GYM_SLUG = 'comet';
+// Seeded gym. Migration 086 renamed slug comet to my-new-gym, and the demo
+// pages show that name instead of CrossFit Comet.
+const GYM_SLUG = 'my-new-gym';
 const GYM_ID = 'a0000000-0000-0000-0000-000000000001';
 
 async function grantActiveTrial(email: string): Promise<void> {
@@ -55,7 +56,7 @@ test('a visitor signs up and books a class', async ({ page }) => {
   const password = `Ns${stamp}!Aa1`;
 
   await page.goto(`/gym/${GYM_SLUG}`);
-  await expect(page.getByRole('heading', { name: 'Welcome to CrossFit Comet' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome to My New Gym' })).toBeVisible();
   const signIn = page.locator('nav').getByRole('button', { name: 'Sign In' });
   await expect(signIn).toBeVisible();
 
