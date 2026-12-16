@@ -60,13 +60,13 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   const [servicesLoading, setServicesLoading] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    // Only admins can see the full user list
+    // Only admins can see this gym's people
     if (permissions.canManageUsers) {
       loadUsers();
     } else {
       setIsLoading(false);
     }
-  }, [permissions.canManageUsers]);
+  }, [permissions.canManageUsers, gym?.id]);
 
   useEffect(() => {
     filterUsers();
@@ -76,7 +76,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
     setIsLoading(true);
     setError(null);
     try {
-      const allUsers = await userManagementService.getAllUsers();
+      const allUsers = await userManagementService.getAllUsers(gym?.id);
       setUsers(allUsers);
 
       // Load services for all coaches
@@ -197,7 +197,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
 
     setDeleteLoading(true);
     try {
-      await userManagementService.deleteUser(userToDelete.id);
+      await userManagementService.deleteUser(userToDelete.id, gym?.id);
       await loadUsers();
       closeDeleteModal();
     } catch (err) {
@@ -533,7 +533,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
             Are you sure you want to delete <strong>{userToDelete?.name}</strong>?
           </p>
           <p className={styles.warningText}>
-            This action cannot be undone. All user data and bookings will be permanently removed.
+            This cannot be undone. Their account is removed, including their data and bookings.
           </p>
           <div className={styles.modalActions}>
             <Button

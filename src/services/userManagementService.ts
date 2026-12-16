@@ -44,10 +44,12 @@ class UserManagementService {
   /**
    * Get all users (admin only)
    */
-  async getAllUsers(): Promise<UserProfile[]> {
+  async getAllUsers(gymId?: string): Promise<UserProfile[]> {
+    if (!gymId) return [];
     const { data, error } = await supabase
       .from('profiles')
       .select('*')
+      .eq('gym_id', gymId)
       .order('created_at', { ascending: false });
 
     if (error) {
@@ -72,10 +74,12 @@ class UserManagementService {
   /**
    * Get users by role (admin only)
    */
-  async getUsersByRole(role: 'member' | 'coach' | 'admin'): Promise<UserProfile[]> {
+  async getUsersByRole(role: 'member' | 'coach' | 'admin', gymId?: string): Promise<UserProfile[]> {
+    if (!gymId) return [];
     const { data, error } = await supabase
       .from('profiles')
       .select('*')
+      .eq('gym_id', gymId)
       .eq('role', role)
       .order('full_name', { ascending: true });
 
@@ -141,16 +145,11 @@ class UserManagementService {
    * Delete a user (admin only)
    * This uses the database function which handles the deletion with proper RLS
    */
-  async deleteUser(userId: string): Promise<void> {
-    // Use the RPC function to delete the user
-    const { error } = await supabase.rpc('delete_user', {
-      target_user_id: userId,
-    });
-
-    if (error) {
-      console.error('Error deleting user:', error);
-      throw new Error(`Database error deleting user: ${error.message}`);
+  async deleteUser(userId: string, gymId?: string): Promise<void> {
+    if (!gymId) {
+      throw new Error('You can only delete people in your own gym.');
     }
+    await authFetch('/api/users/delete', { userId, gymId });
   }
 
   /**
