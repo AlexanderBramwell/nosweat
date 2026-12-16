@@ -9,6 +9,7 @@ import { WeeklyVolume } from '../components/WeeklyVolume';
 import { ServiceBookingModal } from '../components/ServiceBookingModal';
 import { workoutService } from '../services/workoutService';
 import { classBookingService } from '../services/classBookingService';
+import { CLASS_BOOKING_REQUIRES_MEMBERSHIP } from '../services/classAccess';
 import { subscriptionService, type MemberSubscription } from '../services/subscriptionService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import { useMessage } from '../hooks/useMessage';
@@ -60,6 +61,7 @@ const Dashboard = () => {
   const [myBookings, setMyBookings] = useState<ServiceBooking[]>([]);
   const [bookingsLoading, setBookingsLoading] = useState(false);
   const [subscription, setSubscription] = useState<MemberSubscription | null>(null);
+  const [canBookClasses, setCanBookClasses] = useState<boolean | null>(null);
   const [isCancelling, setIsCancelling] = useState(false);
   const [isOpeningPortal, setIsOpeningPortal] = useState(false);
 
@@ -162,12 +164,23 @@ const Dashboard = () => {
     loadAvailableServices();
   }, []);
 
+  const loadClassAccess = useCallback(async () => {
+    if (!user?.id || !gym?.id) return;
+    try {
+      setCanBookClasses(await classBookingService.memberCanBookClasses(user.id, gym.id));
+    } catch (error) {
+      console.error('Error checking class access:', error);
+      setCanBookClasses(false);
+    }
+  }, [user?.id, gym?.id]);
+
   useEffect(() => {
     if (user?.id) {
       loadMyBookings();
       loadSubscription();
+      loadClassAccess();
     }
-  }, [user?.id, loadSubscription]);
+  }, [user?.id, loadSubscription, loadClassAccess]);
 
   // Handle returns from the membership flow: a "Join" link from the public site
   // (?plan=) lands on the Membership panel; a Stripe Checkout return (?subscription=)
@@ -298,6 +311,13 @@ const Dashboard = () => {
 
     setIsBooking(true);
     try {
+      const allowed = await classBookingService.memberCanBookClasses(user.id, gym.id);
+      if (!allowed) {
+        setCanBookClasses(false);
+        showError(CLASS_BOOKING_REQUIRES_MEMBERSHIP);
+        return;
+      }
+
       await classBookingService.bookClasses(
         user.id,
         gym.id,
@@ -314,7 +334,11 @@ const Dashboard = () => {
       await loadClassBookings();
     } catch (error) {
       console.error('Error booking classes:', error);
-      showError('Failed to book classes. Please try again.');
+      showError(
+        error instanceof Error && error.message === CLASS_BOOKING_REQUIRES_MEMBERSHIP
+          ? error.message
+          : 'Failed to book classes. Please try again.',
+      );
     } finally {
       setIsBooking(false);
     }
@@ -573,7 +597,7 @@ const Dashboard = () => {
                 <div className={styles.bookingTopBar}>
                   <div className={styles.bookingHeader}>
                     <h2 className={styles.sectionTitle}>Book Your Classes</h2>
-                    {selectedClasses.size > 0 && (
+                    {canBookClasses !== false && selectedClasses.size > 0 && (
                       <div className={styles.blockBookActions}>
                         <span className={styles.selectedCount}>
                           {selectedClasses.size} class{selectedClasses.size !== 1 ? 'es' : ''} selected
@@ -587,6 +611,9 @@ const Dashboard = () => {
                       </div>
                     )}
                   </div>
+                  {canBookClasses === false && (
+                    <p className={styles.bookingNote}>{CLASS_BOOKING_REQUIRES_MEMBERSHIP}</p>
+                  )}
                 </div>
 
                 <div className={styles.bookingSection}>
