@@ -64,7 +64,7 @@ test('a visitor signs up and books a class', async ({ page }) => {
   await page.getByRole('button', { name: 'Create an Account' }).click();
   await page.getByLabel('Full Name').fill('Smoke Member');
   await page.getByLabel('Email').fill(email);
-  await page.getByLabel('Password').fill(password);
+  await page.getByRole('textbox', { name: 'Password' }).fill(password);
   await page.getByRole('button', { name: 'Create Account' }).click();
 
   await expect(page.getByRole('heading', { name: 'Account Created Successfully!' })).toBeVisible();
