@@ -72,6 +72,9 @@ verify_enabled = true
 enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
+# Security notification emails stay off until a hosted project exists and auth mail can be sent.
+# They would cover a password change, an email change, and authenticator enrolment.
+# See docs/security-notification-emails.md. Authenticator-app MFA stays optional and is never required.
 
 [auth.sms]
 enable_signup = false
