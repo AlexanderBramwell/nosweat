@@ -4,7 +4,7 @@ import { WeeklyVolume } from '../../WeeklyVolume';
 import { workoutService } from '../../../services/workoutService';
 import { wodBookingService, MAX_WORKOUT_CAPACITY } from '../../../services/wodBookingService';
 import { useAuth } from '../../../contexts/AuthContext';
-import { useTenant } from '../../../contexts/TenantContext';
+import { useGymPath, useTenant } from '../../../contexts/TenantContext';
 import { useIsBuilder } from '../../../contexts/BrandingOverrideContext';
 import { SAMPLE_WORKOUT, SAMPLE_STATS } from '../../../data/sampleContent';
 import type { WorkoutDB } from '../../../types';
@@ -13,6 +13,7 @@ import styles from './WOD.module.scss';
 const WOD = () => {
   const { user } = useAuth();
   const { gym, stats, isDemoGym } = useTenant();
+  const gymPath = useGymPath();
   const isBuilder = useIsBuilder();
   const [workout, setWorkout] = useState<WorkoutDB | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -272,7 +273,7 @@ const WOD = () => {
                     </div>
                     <div className={styles.statLabel}>{displayStats[0].label}</div>
                   </div>
-                  <Button variant="outline" as="a" href="/schedule" className={styles.wodStatAction}>
+                  <Button variant="outline" as="a" href={gymPath('/schedule')} className={styles.wodStatAction}>
                     View Full Schedule
                   </Button>
                 </>
