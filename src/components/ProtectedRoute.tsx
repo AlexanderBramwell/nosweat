@@ -1,5 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { supabase } from '../lib/supabase';
+import { secondFactorRequired } from '../lib/ownerMfa';
+import OwnerMfaChallenge from './OwnerMfa/OwnerMfaChallenge';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -13,8 +17,35 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   redirectTo = '/'
 }) => {
   const { isAuthenticated, isLoading, user } = useAuth();
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
+  const [mfaChecked, setMfaChecked] = useState(requiredRole !== 'admin');
 
-  if (isLoading) {
+  useEffect(() => {
+    if (requiredRole !== 'admin' || !isAuthenticated) return;
+    let cancel = false;
+    (async () => {
+      try {
+        const factors = await supabase.auth.mfa.listFactors();
+        const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (cancel) return;
+        const decision = secondFactorRequired({
+          factors: factors.error ? null : factors.data,
+          currentLevel: assurance.data?.currentLevel ?? null,
+          listFailed: Boolean(factors.error),
+        });
+        setMfaFactorId(decision.required ? decision.factorId : null);
+      } catch {
+        if (!cancel) setMfaFactorId(null);
+      } finally {
+        if (!cancel) setMfaChecked(true);
+      }
+    })();
+    return () => {
+      cancel = true;
+    };
+  }, [isAuthenticated, requiredRole]);
+
+  if (isLoading || (requiredRole === 'admin' && isAuthenticated && !mfaChecked)) {
     return (
       <div style={{
         display: 'flex',
@@ -46,6 +77,15 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       }
       return <Navigate to="/dashboard" replace />;
     }
+  }
+
+  if (requiredRole === 'admin' && mfaFactorId) {
+    return (
+      <OwnerMfaChallenge
+        factorId={mfaFactorId}
+        onSuccess={() => setMfaFactorId(null)}
+      />
+    );
   }
 
   return <>{children}</>;

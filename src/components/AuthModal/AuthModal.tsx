@@ -5,6 +5,8 @@ import { useRegistrationIntent } from '../../contexts/RegistrationContext';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
 import { supabase } from '../../lib/supabase';
 import { defaultAuthStorageKey } from '../../lib/authStorageKey';
+import { secondFactorRequired } from '../../lib/ownerMfa';
+import OwnerMfaChallenge from '../OwnerMfa/OwnerMfaChallenge';
 import { browserSupabaseKey } from '../../../api/lib/supabaseKeys';
 import { Modal, Button, modalStyles as m } from '../common';
 import { checkPasswordCompromised, sanitizeInput, isValidEmail, validatePassword, calculatePasswordStrength } from '../../utils/security';
@@ -48,6 +50,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
   const [showResetCompletion, setShowResetCompletion] = useState(false);
   const [changePasswordStep, setChangePasswordStep] = useState(1);
   const [isSessionReady, setIsSessionReady] = useState(false);
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
 
   // Password strength validation
   // Sync mode state with initialMode prop when it changes or modal opens
@@ -386,8 +389,25 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           const role = profileInfo?.[0]?.role;
 
           if (role === 'admin') {
+            await supabase.auth.setSession({
+              access_token: result.access_token,
+              refresh_token: result.refresh_token,
+            });
+            const factors = await supabase.auth.mfa.listFactors();
+            const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+            const decision = secondFactorRequired({
+              factors: factors.error ? null : factors.data,
+              currentLevel: assurance.data?.currentLevel ?? null,
+              listFailed: Boolean(factors.error),
+            });
+            if (decision.required && decision.factorId) {
+              setMfaFactorId(decision.factorId);
+              return;
+            }
             window.location.href = gymPath('/gym-admin');
-          } else if (role === 'coach') {
+            return;
+          }
+          if (role === 'coach') {
             window.location.href = gymPath('/coach-view');
           } else {
             window.location.href = gymPath('/dashboard');
@@ -732,7 +752,16 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
     );
   }
 
-  const content = (
+  const content = mfaFactorId ? (
+    <div className={m.modalBody}>
+      <OwnerMfaChallenge
+        factorId={mfaFactorId}
+        onSuccess={() => {
+          window.location.href = gymPath('/gym-admin');
+        }}
+      />
+    </div>
+  ) : (
     <div className={m.modalBody}>
         <div className={m.modalHeader}>
           <h2 className={m.modalTitle}>
