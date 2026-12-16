@@ -21,10 +21,10 @@
 // loading auth/registration infrastructure on the platform marketing site.
 // =============================================================================
 
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { TenantProvider, useTenant } from './contexts/TenantContext';
-import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { TenantProvider, useGymPath, useTenant } from './contexts/TenantContext';
+import { AUTH_RETURN_GYM_KEY, AuthProvider, useAuth } from './contexts/AuthContext';
 import { RegistrationProvider } from './contexts/RegistrationContext';
 import { useSessionTimeout } from './hooks/useSessionTimeout';
 import { useTenantTheme } from './hooks/useTenantTheme';
@@ -86,9 +86,9 @@ function PasswordRecoveryRedirect() {
   const navigate = useNavigate();
   const location = useLocation();
   const hasRedirected = useRef(false);
-  const { tenantSlug, isCustomDomain } = useTenant();
-
-  const basePath = isCustomDomain ? '' : (tenantSlug ? `/gym/${tenantSlug}` : '');
+  const gymPath = useGymPath();
+  const resetPath = gymPath('/reset-password');
+  const homePath = gymPath('/');
 
   useEffect(() => {
     if (hasRedirected.current) {
@@ -106,12 +106,10 @@ function PasswordRecoveryRedirect() {
     if (error === 'access_denied' && errorCode === 'otp_expired') {
       if (!location.search.includes('reset-expired=true')) {
         hasRedirected.current = true;
-        navigate(`${basePath}/?reset-expired=true`, { replace: true });
+        navigate(`${homePath}?reset-expired=true`, { replace: true });
       }
       return;
     }
-
-    const resetPath = `${basePath}/reset-password`;
 
     // If we have a recovery token and we're on the reset-password page, stay there
     if (type === 'recovery' && accessToken && location.pathname === resetPath) {
@@ -123,7 +121,7 @@ function PasswordRecoveryRedirect() {
       hasRedirected.current = true;
       window.location.href = resetPath + window.location.hash;
     }
-  }, [navigate, location, basePath]);
+  }, [navigate, location, resetPath, homePath]);
 
   return null;
 }
@@ -296,11 +294,33 @@ function GymShell() {
   );
 }
 
+function PlatformAuthReturn({ page }: { page: 'reset-password' | 'email-verified' }) {
+  const stored = sessionStorage.getItem(AUTH_RETURN_GYM_KEY);
+  const slug = stored && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(stored) ? stored : null;
+  if (slug) {
+    return (
+      <Navigate
+        to={`/gym/${slug}/${page}${window.location.search}${window.location.hash}`}
+        replace
+      />
+    );
+  }
+  const Page = page === 'reset-password' ? ResetPassword : EmailVerified;
+  return (
+    <AuthProvider>
+      <Page />
+    </AuthProvider>
+  );
+}
+
 // ------------------------------------------------------------------
 // Platform Shell - the SaaS marketing and onboarding site at the root domain.
 // Completely separate from the gym tenant UI - has its own dark theme,
 // layout, and routes (login, signup, onboarding, docs, pricing, etc.).
 // This is what gym owners see when they sign up for the platform.
+// A reset or verification link that lost its gym is sent back when we
+// still know which gym it started on. Otherwise the page itself renders,
+// so it is not an empty platform route.
 // ------------------------------------------------------------------
 function PlatformShell() {
   return (
@@ -308,6 +328,8 @@ function PlatformShell() {
       <Suspense fallback={<RouteFallback />}>
       <Routes>
         <Route path="/" element={<PlatformHome />} />
+        <Route path="/reset-password" element={<PlatformAuthReturn page="reset-password" />} />
+        <Route path="/email-verified" element={<PlatformAuthReturn page="email-verified" />} />
         <Route path="/login" element={<PlatformLogin />} />
         <Route path="/signup" element={<PlatformSignup />} />
         <Route path="/onboarding" element={<Onboarding />} />

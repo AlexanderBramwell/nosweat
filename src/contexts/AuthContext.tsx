@@ -28,6 +28,7 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { roleFromProfile } from '../lib/roleFromProfile';
 import { authReturnUrl } from '../lib/authRedirect';
+import { useTenant } from './TenantContext';
 import { defaultAuthStorageKey } from '../lib/authStorageKey';
 import { browserSupabaseKey } from '../../api/lib/supabaseKeys';
 import { supabase } from '../lib/supabase';
@@ -100,7 +101,14 @@ interface AuthProviderProps {
 // a profile from our `profiles` table (which adds role, membership type,
 // coach assignment, etc.). The profile is the source of truth for RBAC -
 // Supabase session tells us WHO the user is, the profile tells us WHAT they can do.
+export const AUTH_RETURN_GYM_KEY = 'nosweat_auth_return_gym';
+
+function rememberAuthReturnGym(slug: string | null) {
+  if (slug) sessionStorage.setItem(AUTH_RETURN_GYM_KEY, slug);
+}
+
 export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const { tenantSlug } = useTenant();
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -258,9 +266,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const signup = async (email: string, password: string, name: string, gymSlug?: string) => {
+    const returnSlug = gymSlug || tenantSlug;
     if (gymSlug) {
       sessionStorage.setItem(JOIN_GYM_KEY, gymSlug);
     }
+    rememberAuthReturnGym(returnSlug);
 
     const { data, error } = await supabase.auth.signUp({
       email,
@@ -272,7 +282,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         emailRedirectTo: authReturnUrl({
           page: 'email-verified',
           href: window.location.href,
-          gymSlug,
+          gymSlug: returnSlug,
         }),
       },
     });
@@ -341,10 +351,12 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const resetPassword = async (email: string) => {
+    rememberAuthReturnGym(tenantSlug);
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: authReturnUrl({
         page: 'reset-password',
         href: window.location.href,
+        gymSlug: tenantSlug,
       }),
     });
 
@@ -417,6 +429,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   };
 
   const resendVerificationEmail = async (email: string) => {
+    rememberAuthReturnGym(tenantSlug);
     const { error } = await supabase.auth.resend({
       type: 'signup',
       email: email,
@@ -424,6 +437,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         emailRedirectTo: authReturnUrl({
           page: 'email-verified',
           href: window.location.href,
+          gymSlug: tenantSlug,
         }),
       },
     });

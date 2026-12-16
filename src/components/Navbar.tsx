@@ -100,7 +100,7 @@ const Navbar: React.FC = () => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
       // Don't handle PASSWORD_RECOVERY if on reset-password page
-      if (event === 'PASSWORD_RECOVERY' && location.pathname !== '/reset-password') {
+      if (event === 'PASSWORD_RECOVERY' && location.pathname !== gymPath('/reset-password')) {
         setAuthModalMode('changePassword');
         setAuthModalInitialError('');
         setIsAuthModalOpen(true);
