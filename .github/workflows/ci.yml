@@ -141,3 +141,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client
           bash scripts/run-role-seed-tests.sh
+
+  e2e:
+    name: Visitor signup and class booking
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Install the Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Smoke test against this job's Supabase
+        run: bash scripts/run-e2e.sh

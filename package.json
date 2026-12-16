@@ -13,6 +13,7 @@
     "typecheck": "tsc -b --pretty false",
     "lint": "node scripts/check-eslint-baseline.js",
     "test": "node scripts/run-unit-tests.js",
+    "test:e2e": "bash scripts/run-e2e.sh",
     "test:rls": "bash scripts/run-rls-tests.sh",
     "db:seed-roles": "node scripts/seed-role-accounts.js",
     "preview": "vite preview",
@@ -56,6 +57,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.66.0",
     "@storybook/addon-docs": "^10.4.6",
     "@storybook/react-vite": "^10.4.6",
     "@types/cors": "^2.8.17",
