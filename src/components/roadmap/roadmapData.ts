@@ -44,9 +44,9 @@ export const ROADMAP_FEATURES: RoadmapFeature[] = [
   },
   {
     id: 'notifications',
-    title: 'Automated Email & SMS Notifications',
+    title: 'Automated Email Notifications',
     description:
-      'Booking reminders, waitlist updates, and class changes sent automatically via email and SMS.',
+      'Booking reminders and class changes sent automatically by email.',
     category: 'operations',
     status: 'in_development',
   },

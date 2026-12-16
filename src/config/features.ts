@@ -16,7 +16,7 @@ export const FEATURES: FeatureDefinition[] = [
     key: 'class_booking',
     name: 'Class Booking',
     description:
-      'Let members browse your schedule and book classes online. Includes waitlist management and capacity limits.',
+      'Let members browse your schedule and book classes online. Includes capacity limits.',
     monthlyPricePence: 1000,
     category: 'core',
     icon: '📅',
