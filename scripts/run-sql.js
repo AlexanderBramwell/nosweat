@@ -8,10 +8,10 @@ dns.setDefaultResultOrder('ipv4first');
 dotenv.config();
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_KEY;
+const supabaseServiceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY;
 
 if (!supabaseUrl || !supabaseServiceKey) {
-  console.error('Missing VITE_SUPABASE_URL or SUPABASE_SERVICE_KEY');
+  console.error('Missing VITE_SUPABASE_URL or SUPABASE_SECRET_KEY');
   process.exit(1);
 }
 

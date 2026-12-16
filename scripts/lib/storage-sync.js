@@ -31,7 +31,7 @@ async function listAll(client, bucket, prefix = '') {
 
 export async function syncStorage({ fromUrl, fromKey, toUrl, toKey }) {
   if (!fromKey) throw new Error('Missing SUPABASE_PROD_SERVICE_KEY for storage sync');
-  if (!toKey) throw new Error('Missing SUPABASE_SERVICE_KEY (local) for storage sync');
+  if (!toKey) throw new Error('Missing local Supabase secret key for storage sync');
 
   const from = createClient(fromUrl, fromKey, { auth: { persistSession: false } });
   const to = createClient(toUrl, toKey, { auth: { persistSession: false } });

@@ -19,6 +19,11 @@ const config: StorybookConfig = {
       'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(
         process.env.VITE_SUPABASE_URL || 'http://localhost:54321',
       ),
+      'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(
+        process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+          process.env.VITE_SUPABASE_ANON_KEY ||
+          'storybook-dummy-anon-key',
+      ),
       'import.meta.env.VITE_SUPABASE_ANON_KEY': JSON.stringify(
         process.env.VITE_SUPABASE_ANON_KEY || 'storybook-dummy-anon-key',
       ),

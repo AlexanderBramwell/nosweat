@@ -29,6 +29,7 @@ import React, { createContext, useContext, useState, useEffect, type ReactNode }
 import { roleFromProfile } from '../lib/roleFromProfile';
 import { authReturnUrl } from '../lib/authRedirect';
 import { defaultAuthStorageKey } from '../lib/authStorageKey';
+import { browserSupabaseKey } from '../../api/lib/supabaseKeys';
 import { supabase } from '../lib/supabase';
 
 export interface User {
@@ -107,7 +108,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const fetchUserProfile = async (userId: string, accessToken?: string): Promise<User | null> => {
     try {
       const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+      const supabaseKey = browserSupabaseKey(
+        import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        import.meta.env.VITE_SUPABASE_ANON_KEY,
+      );
       
       // Get access token from localStorage if not provided
       if (!accessToken) {
