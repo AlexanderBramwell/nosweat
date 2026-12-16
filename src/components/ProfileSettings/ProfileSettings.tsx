@@ -174,7 +174,7 @@ const ProfileSettings: React.FC = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               className={styles.profileInput}
-              placeholder="(555) 123-4567"
+              placeholder="07700 900123"
               disabled={isLoading}
             />
           </div>
@@ -212,7 +212,7 @@ const ProfileSettings: React.FC = () => {
               value={emergencyPhone}
               onChange={(e) => setEmergencyPhone(e.target.value)}
               className={styles.profileInput}
-              placeholder="(555) 123-4567"
+              placeholder="07700 900123"
               disabled={isLoading}
             />
           </div>
