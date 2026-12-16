@@ -1,0 +1,9 @@
+import{P as p}from"./ProgramModal-CLbqqg1m.js";import{w as m}from"./iframe-3wWzuJMo.js";import"./Button-BiQMHHEV.js";import"./Card-BSTekfLq.js";import"./Section-EHgQMo6Y.js";import"./Container-o1PFngMa.js";import"./Modal-Lel9yqRd.js";import"./CloseButton-q3PKNubl.js";import"./Select-DAnouqL2.js";import"./useDismiss-CCM6ceXE.js";import"./NumberInput-Bf3MzFRO.js";import"./DurationInput-xzTqpQqd.js";import"./InfoTooltip-B12pRBR5.js";import"./index-DE1yFPr8.js";import"./index-BSuXxVSX.js";import"./FeatureNotEnabled-BD4-nWOz.js";import"./features-CdxOifmC.js";import"./EmptyStatePreview-B0m8xSF0.js";import"./StatusBadge-Bk8Tjs4b.js";import"./DetailGrid-Bzrmy4SV.js";import"./SelectableCard-y9bN4kqM.js";import"./InfoBox-Be76ECMk.js";import"./CardFields-2BuIMLdd.js";import"./SectionNav-CObvCI10.js";import"./RouteFallback-CE-nQ7vI.js";import"./AuthModal-MSieXUjx.js";import"./security-BeESc-kM.js";import"./PasswordVisibilityToggle-CT9cNDaO.js";import"./AuthModal.module-DLcHoNkw.js";import"./PasswordRequirementsList-D9Q4MNNd.js";import"./AuthCompletionScreen-B1WBra-i.js";import"./preload-helper-PPVm8Dsz.js";const B={title:"Modals/ProgramModal",component:p,parameters:{layout:"fullscreen"},decorators:[m],args:{isOpen:!0,onClose:()=>{},programId:"prog-1"}},r={},o={args:{programId:"prog-2"}},t={args:{programId:"prog-3"}};r.parameters={...r.parameters,docs:{...r.parameters?.docs,source:{originalSource:"{}",...r.parameters?.docs?.source}}};o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  args: {
+    programId: 'prog-2'
+  }
+}`,...o.parameters?.docs?.source}}};t.parameters={...t.parameters,docs:{...t.parameters?.docs,source:{originalSource:`{
+  args: {
+    programId: 'prog-3'
+  }
+}`,...t.parameters?.docs?.source}}};const D=["GroupClasses","Fundamentals","Competitor"];export{t as Competitor,o as Fundamentals,r as GroupClasses,D as __namedExportsOrder,B as default};
