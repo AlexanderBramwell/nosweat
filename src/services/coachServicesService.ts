@@ -41,6 +41,32 @@ export const SERVICE_LABELS: Record<ServiceType, string> = {
   physio: 'Physiotherapy',
 };
 
+async function gymIdForCoach(coachId: string): Promise<string> {
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('gym_id')
+    .eq('id', coachId)
+    .maybeSingle();
+
+  if (error || !data?.gym_id) {
+    throw new Error('This coach is not attached to a gym.');
+  }
+  return data.gym_id;
+}
+
+async function gymIdForService(serviceId: string): Promise<string> {
+  const { data, error } = await supabase
+    .from('coach_services')
+    .select('gym_id')
+    .eq('id', serviceId)
+    .maybeSingle();
+
+  if (error || !data?.gym_id) {
+    throw new Error('This service is not attached to a gym.');
+  }
+  return data.gym_id;
+}
+
 export const SERVICE_DESCRIPTIONS: Record<ServiceType, string> = {
   pt: '1-on-1 personal training sessions tailored to your goals',
   specialty_class: 'Specialized group classes like Olympic lifting, gymnastics, etc.',
@@ -123,6 +149,7 @@ export const coachServicesService = {
     coachId: string,
     services: { serviceType: ServiceType; isActive: boolean; hourlyRate?: number; description?: string }[]
   ): Promise<void> {
+    const gymId = await gymIdForCoach(coachId);
     // Upsert each service
     for (const service of services) {
       const { error } = await supabase
@@ -133,6 +160,7 @@ export const coachServicesService = {
           is_active: service.isActive,
           hourly_rate: service.hourlyRate || null,
           description: service.description || null,
+          gym_id: gymId,
           updated_at: new Date().toISOString(),
         }, {
           onConflict: 'coach_id,service_type',
@@ -149,12 +177,14 @@ export const coachServicesService = {
    * Toggle a specific service for a coach
    */
   async toggleService(coachId: string, serviceType: ServiceType, isActive: boolean): Promise<void> {
+    const gymId = await gymIdForCoach(coachId);
     const { error } = await supabase
       .from('coach_services')
       .upsert({
         coach_id: coachId,
         service_type: serviceType,
         is_active: isActive,
+        gym_id: gymId,
         updated_at: new Date().toISOString(),
       }, {
         onConflict: 'coach_id,service_type',
@@ -178,12 +208,14 @@ export const coachServicesService = {
     endTime: string,
     notes?: string
   ): Promise<ServiceBooking> {
+    const gymId = await gymIdForService(serviceId);
     const { data, error } = await supabase
       .from('service_bookings')
       .insert({
         service_id: serviceId,
         coach_id: coachId,
         member_id: memberId,
+        gym_id: gymId,
         booking_date: bookingDate,
         start_time: startTime,
         end_time: endTime,
@@ -231,11 +263,12 @@ export const coachServicesService = {
    * Get bookings for a coach
    */
   async getCoachBookings(coachId: string): Promise<ServiceBooking[]> {
+    // member_id points at auth.users, not profiles, so embedding that column
+    // fails. Load the bookings, then the names.
     const { data, error } = await supabase
       .from('service_bookings')
       .select(`
         *,
-        profiles!member_id (full_name),
         coach_services!service_id (service_type)
       `)
       .eq('coach_id', coachId)
@@ -246,9 +279,22 @@ export const coachServicesService = {
       throw error;
     }
 
-    return (data || []).map((item) => ({
+    const rows = data || [];
+    const memberIds = [...new Set(rows.map((row) => row.member_id).filter(Boolean))];
+    const names = new Map<string, string>();
+    if (memberIds.length > 0) {
+      const { data: people } = await supabase
+        .from('profiles')
+        .select('id, full_name')
+        .in('id', memberIds);
+      for (const person of people || []) {
+        if (person.full_name) names.set(person.id, person.full_name);
+      }
+    }
+
+    return rows.map((item) => ({
       ...mapToServiceBooking(item),
-      memberName: item.profiles?.full_name || 'Unknown',
+      memberName: names.get(item.member_id) || 'Unknown',
       serviceType: item.coach_services?.service_type,
     }));
   },
