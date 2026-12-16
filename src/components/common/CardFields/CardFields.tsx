@@ -8,10 +8,11 @@ import styles from './CardFields.module.scss';
 
 /**
  * Custom-styled, split card inputs (number / expiry / CVC) built on Stripe
- * Elements. Each field is an individual Stripe-secured input, so card data
- * never touches our DOM (stays PCI SAQ A) while the layout, labels and chrome
- * are our own. Must be rendered inside a Stripe <Elements> provider; the parent
- * confirms with stripe.confirmCardPayment/confirmCardSetup using
+ * Elements. Each field is a Stripe iframe, so the card number, expiry and CVC
+ * are not in our page. Which PCI questionnaire applies is a question for
+ * Stripe or the acquirer, not something this code decides. Must be rendered
+ * inside a Stripe <Elements> provider; the parent confirms with
+ * stripe.confirmCardPayment/confirmCardSetup using
  * elements.getElement(CardNumberElement).
  */
 export const CardFields: React.FC = () => {
