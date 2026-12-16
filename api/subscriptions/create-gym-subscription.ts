@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase.js';
 import { assertMethod, verifyAuth } from '../lib/auth.js';
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
+import { CONNECT_NOT_READY, destinationCharge } from '../lib/connectCharge.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -39,7 +40,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     if (!gym.stripe_account_id || !gym.stripe_onboarding_complete) {
-      return res.status(400).json({ error: 'Gym has not completed payment setup' });
+      return res.status(400).json({ error: CONNECT_NOT_READY });
     }
 
     // Get the membership plan
@@ -155,9 +156,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       discountPromotionCodeId = promo.stripe_promotion_code_id;
     }
 
-    // Calculate application fee (platform cut)
-    const feePercent = gym.platform_fee_percent || 10;
-    const applicationFeePercent = feePercent / 100;
+    // A stored 0% stays 0%. The gym still receives the transfer.
+    const charge = destinationCharge(gym, membership.price_pence);
 
     const origin = req.headers.origin || 'https://nosweat.fitness';
 
@@ -173,9 +173,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ? { discounts: [{ promotion_code: discountPromotionCodeId }] }
         : {}),
       subscription_data: {
-        application_fee_percent: applicationFeePercent * 100,
+        application_fee_percent: charge.applicationFeePercent,
         transfer_data: {
-          destination: gym.stripe_account_id,
+          destination: charge.destination,
         },
         metadata: {
           gym_id: gymId,

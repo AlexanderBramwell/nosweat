@@ -8,12 +8,11 @@
 //     - £9 goes to the gym's Connect account (transfer_data.destination)
 //     - £1 stays with noSweat as platform fee (application_fee_amount)
 //
-// The platform fee percentage is configurable per gym (default 10%), stored
-// in the gyms table as platform_fee_percent.
+// The platform fee percentage is stored per gym. A missing fee is 10%.
+// A stored 0% stays 0%, and the gym still receives the full transfer.
 //
-// GRACEFUL FALLBACK: If a gym hasn't completed Stripe Connect onboarding,
-// the payment goes directly to the platform's Stripe account (no transfer_data).
-// This means gyms can accept day passes immediately, even before finishing KYC.
+// A gym that has not finished Stripe Connect cannot be charged. The
+// payment is refused rather than kept on the platform account.
 //
 // SECURITY:
 //   - verifyAuth() validates the JWT and confirms the requesting user matches
@@ -32,6 +31,7 @@ import { verifyAuth, assertMethod } from '../lib/auth.js';
 import { sanitizeMetadata, getOrCreateStripeCustomer } from '../lib/stripe-helpers.js';
 import { checkRateLimit } from '../lib/rateLimit.js';
 import { captureError } from '../lib/sentry.js';
+import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../lib/connectCharge.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -76,13 +76,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // GBP card charge is 30p, so never let a misconfigured price fall below that.
     const amount = Math.max(gym?.day_pass_price_pence ?? 1000, 30);
 
-    let connectAccountId: string | undefined;
-    let applicationFeeAmount: number | undefined;
-
-    if (gym?.stripe_account_id && gym.stripe_onboarding_complete) {
-      connectAccountId = gym.stripe_account_id;
-      const feePercent = gym.platform_fee_percent || 10;
-      applicationFeeAmount = Math.round(amount * (feePercent / 100));
+    let charge;
+    try {
+      charge = destinationCharge(gym, amount);
+    } catch (error) {
+      if (error instanceof ConnectNotReadyError) {
+        return res.status(400).json({ error: error.message });
+      }
+      throw error;
     }
 
     // Create payment intent for the gym's configured day-pass price.
@@ -105,14 +106,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       },
     };
 
-    // Route payment through Connect if gym has an active account.
-    // transfer_data sends the payment to the gym's account, while
-    // application_fee_amount is the platform's cut retained automatically.
-    // This is the marketplace payment model - gym gets paid directly minus our fee.
-    if (connectAccountId && applicationFeeAmount) {
-      paymentIntentParams.transfer_data = { destination: connectAccountId };
-      paymentIntentParams.application_fee_amount = applicationFeeAmount;
-    }
+    Object.assign(paymentIntentParams, paymentIntentShare(charge));
 
     const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
 
