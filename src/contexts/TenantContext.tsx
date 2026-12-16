@@ -26,7 +26,7 @@
 //   - useGymPath()  - path builder that adapts to custom domain vs path-based routing
 // =============================================================================
 
-import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gymAwarePath } from '../lib/gymPath';
 import { supabase } from '../lib/supabase';
@@ -254,7 +254,7 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
   const tenantSlug = initialSlug !== undefined ? initialSlug : resolveSlugFromLocation(location.pathname, location.search);
   const isPlatformSite = tenantSlug === null;
 
-  const fetchTenantData = async () => {
+  const fetchTenantData = useCallback(async () => {
     if (isPlatformSite) {
       setIsLoading(false);
       return;
@@ -404,11 +404,11 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [isPlatformSite, tenantSlug]);
 
   useEffect(() => {
-    fetchTenantData();
-  }, [tenantSlug]);
+    void fetchTenantData();
+  }, [fetchTenantData]);
 
   const value: TenantContextType = {
     gym,

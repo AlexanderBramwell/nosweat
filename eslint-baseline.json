@@ -230,18 +230,6 @@
       "count": 1
     },
     {
-      "file": "src/contexts/TenantContext.tsx",
-      "rule": "react-hooks/exhaustive-deps",
-      "message": "React Hook useEffect has a missing dependency: 'fetchTenantData'. Either include it or remove the dependency array.",
-      "count": 1
-    },
-    {
-      "file": "src/contexts/TenantContext.tsx",
-      "rule": "react-refresh/only-export-components",
-      "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
-      "count": 4
-    },
-    {
       "file": "src/contexts/ViewAsContext.tsx",
       "rule": "react-refresh/only-export-components",
       "message": "Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.",
