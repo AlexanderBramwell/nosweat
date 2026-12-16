@@ -21,6 +21,8 @@ export async function verifyAuth(
   }
 
   const token = authHeader.substring(7);
+  // Supabase Auth checks the token, including asymmetric signing keys.
+  // This code does not use the legacy shared JWT secret.
   const { data: { user }, error } = await supabase.auth.getUser(token);
 
   if (error || !user) {
