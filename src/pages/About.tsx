@@ -1,5 +1,5 @@
 import { Section, Container, Card, Button } from '../components/common';
-import { useTenant } from '../contexts/TenantContext';
+import { useGymPath, useTenant } from '../contexts/TenantContext';
 import { useBrandingWithOverrides } from '../hooks/useBrandingWithOverrides';
 import { AboutValueIcon, DEFAULT_ABOUT_VALUES } from '../data/aboutValues';
 import styles from './About.module.scss';
@@ -16,6 +16,7 @@ const isValidMapsUrl = (url: string): boolean => {
 
 const About = () => {
   const { gym } = useTenant();
+  const gymPath = useGymPath();
   const branding = useBrandingWithOverrides();
 
   return (
@@ -157,7 +158,7 @@ const About = () => {
                   No experience necessary. Just bring your energy and we'll take care of the rest.
                 </p>
                 <div className={styles.ctaButtons}>
-                  <Button variant="primary" as="a" href="/schedule">
+                  <Button variant="primary" as="a" href={gymPath('/schedule')}>
                     View Schedule
                   </Button>
                   {gym?.contact_phone && (

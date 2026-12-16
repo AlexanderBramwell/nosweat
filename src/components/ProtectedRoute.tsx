@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useGymPath } from '../contexts/TenantContext';
 import { supabase } from '../lib/supabase';
 import { secondFactorRequired } from '../lib/ownerMfa';
 import OwnerMfaChallenge from './OwnerMfa/OwnerMfaChallenge';
@@ -17,6 +18,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   redirectTo = '/'
 }) => {
   const { isAuthenticated, isLoading, user } = useAuth();
+  const gymPath = useGymPath();
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaChecked, setMfaChecked] = useState(requiredRole !== 'admin');
 
@@ -61,7 +63,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (!isAuthenticated) {
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={gymPath(redirectTo)} replace />;
   }
 
   // Role-based access control
@@ -73,9 +75,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     if (userRoleLevel < requiredRoleLevel) {
       // Redirect based on user's role
       if (user?.role === 'coach' || user?.role === 'staff') {
-        return <Navigate to="/coach-dashboard" replace />;
+        return <Navigate to={gymPath('/coach-dashboard')} replace />;
       }
-      return <Navigate to="/dashboard" replace />;
+      return <Navigate to={gymPath('/dashboard')} replace />;
     }
   }
 

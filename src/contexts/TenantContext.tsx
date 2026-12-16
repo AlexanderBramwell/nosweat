@@ -28,6 +28,7 @@
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
+import { gymAwarePath } from '../lib/gymPath';
 import { supabase } from '../lib/supabase';
 import { DEMO_GYM_SLUG } from '../config/demo';
 import type {
@@ -224,14 +225,7 @@ function resolveSlugFromLocation(pathname: string, search: string): string | nul
 // -------------------------------------------------------------------
 export const useGymPath = () => {
   const { tenantSlug, isCustomDomain } = useTenant();
-  return (path: string) => {
-    if (!tenantSlug) return path;
-    // Custom domain: paths are root-relative (no /gym/:slug prefix)
-    if (isCustomDomain) return path;
-    // Standard: gymPath('/schedule') -> '/gym/comet/schedule'
-    const cleanPath = path === '/' ? '' : path;
-    return `/gym/${tenantSlug}${cleanPath}`;
-  };
+  return (path: string) => gymAwarePath(path, tenantSlug, isCustomDomain);
 };
 
 // -------------------------------------------------------------------
