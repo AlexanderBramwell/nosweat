@@ -40,6 +40,17 @@ export default defineConfig([
     },
   },
 
+  // TenantContext exports its provider with the hooks and DEFAULT_BRANDING that
+  // every gym page imports from this file. Those names are the public API.
+  {
+    files: ['src/contexts/TenantContext.tsx'],
+    rules: {
+      'react-refresh/only-export-components': ['warn', {
+        allowExportNames: ['DEFAULT_BRANDING', 'useTenant', 'useFeature', 'useGymPath'],
+      }],
+    },
+  },
+
   // Storybook stories + config: files intentionally export a default meta plus
   // named stories (and the .storybook helpers export decorators/mock data), which
   // the Fast-Refresh rule flags. That rule is irrelevant to non-app files.
