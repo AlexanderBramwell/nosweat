@@ -14,7 +14,9 @@
 //      signature verification needs the exact bytes Stripe sent.
 //
 // EVENT TYPES HANDLED (full payment lifecycle):
-//   - payment_intent.succeeded/failed - Day pass payments
+//   - payment_intent.succeeded - Day pass, or a service booking when that is the type
+//   - payment_intent.payment_failed - Day pass payments
+//   - invoice.payment_failed - A membership or platform invoice failed
 //   - setup_intent.succeeded/failed   - Trial signups (card saved, not charged)
 //   - checkout.session.completed      - Subscriptions (gym memberships + platform)
 //   - customer.subscription.updated/deleted - Subscription lifecycle changes
@@ -31,6 +33,7 @@ import { stripe } from '../lib/stripe.js';
 import { supabase } from '../lib/supabase.js';
 import { assertMethod } from '../lib/auth.js';
 import { captureError } from '../lib/sentry.js';
+import { planStripeEvent, type StripeEventLike } from '../lib/stripeWebhookPlan.js';
 import { buffer } from 'micro';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
@@ -64,18 +67,37 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Webhook signature verification failed' });
     }
 
+    // A replayed event is already stored, so it does nothing a second time.
+    const { data: seen, error: seenError } = await supabase
+      .from('stripe_webhook_events')
+      .select('event_id')
+      .eq('event_id', event.id)
+      .maybeSingle();
+
+    if (seenError) throw seenError;
+
+    const processed = new Set<string>();
+    if (seen?.event_id) processed.add(seen.event_id);
+    const plan = planStripeEvent(event as StripeEventLike, processed);
+    if (plan.action === 'duplicate') {
+      return res.status(200).json({ received: true });
+    }
+
     // Central event router - handles the full payment lifecycle:
     // - Day pass payments (payment_intent.succeeded/failed)
+    // - Service bookings (payment_intent.succeeded with payment_type service-booking)
+    // - Failed invoices (invoice.payment_failed)
     // - Trial signups (setup_intent.succeeded/failed) - card saved but not charged
     // - Platform & gym subscriptions (checkout.session.completed, subscription updates)
     // - Stripe Connect onboarding status (account.updated)
+    if (plan.action === 'day-pass') {
+      await handlePaymentIntentSucceeded(event.data.object as Stripe.PaymentIntent);
+    } else if (plan.action === 'service-booking') {
+      await handleServicePaymentSucceeded(event.data.object as Stripe.PaymentIntent);
+    } else if (plan.action === 'invoice-payment-failed') {
+      await handleInvoicePaymentFailed(plan.subscriptionId);
+    } else {
     switch (event.type) {
-      case 'payment_intent.succeeded': {
-        const paymentIntent = event.data.object as Stripe.PaymentIntent;
-        await handlePaymentIntentSucceeded(paymentIntent);
-        break;
-      }
-
       case 'payment_intent.payment_failed': {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
         await handlePaymentIntentFailed(paymentIntent);
@@ -121,6 +143,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       default:
         console.log(`Unhandled event type: ${event.type}`);
     }
+    }
+
+    const { error: recordError } = await supabase.from('stripe_webhook_events').insert({
+      event_id: event.id,
+      event_type: event.type,
+    });
+    if (recordError && recordError.code !== '23505') throw recordError;
 
     return res.status(200).json({ received: true });
   } catch (error) {
@@ -184,6 +213,47 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
     console.error('Error handling payment_intent.succeeded:', error);
     throw error;
   }
+}
+
+// A PT or massage payment must not create a day-pass booking. The booking
+// row already carries this payment intent. Only this webhook marks it paid.
+async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent) {
+  const { data, error } = await supabase
+    .from('service_bookings')
+    .update({
+      payment_status: 'paid',
+      amount_paid: paymentIntent.amount_received || paymentIntent.amount,
+    })
+    .eq('payment_intent_id', paymentIntent.id)
+    .select('id');
+
+  if (error) {
+    console.error(`Service booking update failed for ${paymentIntent.id}: ${error.message}`);
+    await captureError(error, { endpoint: 'webhooks/stripe', step: 'service-booking-paid' });
+    throw error;
+  }
+
+  if (!data || data.length === 0) {
+    throw new Error(`No service booking for payment intent ${paymentIntent.id}`);
+  }
+}
+
+async function handleInvoicePaymentFailed(subscriptionId: string | null) {
+  if (!subscriptionId) return;
+
+  const { error: memberError } = await supabase
+    .from('member_subscriptions')
+    .update({ status: 'past_due' })
+    .eq('stripe_subscription_id', subscriptionId);
+
+  if (memberError) throw memberError;
+
+  const { error: gymError } = await supabase
+    .from('gyms')
+    .update({ subscription_status: 'past_due' })
+    .eq('stripe_subscription_id', subscriptionId);
+
+  if (gymError) throw gymError;
 }
 
 async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {

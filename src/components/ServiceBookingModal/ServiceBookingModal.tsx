@@ -148,7 +148,7 @@ export const ServiceBookingModal = ({
     }
   };
 
-  const handlePaymentSuccess = async () => {
+  const handlePaymentSuccess = async (paymentIntentId: string) => {
     if (!paymentData) return;
 
     setIsSubmitting(true);
@@ -160,8 +160,8 @@ export const ServiceBookingModal = ({
         throw new Error('Session expired');
       }
 
-      // The booking stays unpaid here. Only the Stripe webhook can mark it paid.
-      await coachServicesService.createBooking(
+      // The booking stays unpaid. The webhook marks it paid when Stripe confirms.
+      const booking = await coachServicesService.createBooking(
         paymentData.bookingDetails.serviceId,
         paymentData.bookingDetails.coachId,
         paymentData.bookingDetails.memberId,
@@ -170,6 +170,15 @@ export const ServiceBookingModal = ({
         paymentData.bookingDetails.endTime,
         paymentData.bookingDetails.notes
       );
+
+      const { error: linkError } = await supabase
+        .from('service_bookings')
+        .update({ payment_intent_id: paymentIntentId })
+        .eq('id', booking.id);
+
+      if (linkError) {
+        console.error('Error linking the payment to the booking:', linkError);
+      }
 
       setStep('success');
       // Brief delay to show success message
