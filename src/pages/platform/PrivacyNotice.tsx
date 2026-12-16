@@ -12,8 +12,8 @@ const PrivacyNotice = () => {
         <section className={styles.termsSection}>
           <h2 className={styles.termsSectionTitle}>Who is responsible</h2>
           <p>
-            Who is responsible for trial members' data, the controller, has not been confirmed.
-            Alex needs to confirm that before real members join. This page is not that confirmation.
+            For a member's data, the gym is the controller and NoSweat is the processor.
+            NoSweat is the controller only for a gym owner's own account data.
           </p>
         </section>
 
@@ -45,8 +45,6 @@ const PrivacyNotice = () => {
           <p>
             A member can ask for a copy of their data, or ask for it to be deleted, by emailing the
             address on their gym's About page. There is no download or delete button in the app yet.
-            The gym should not enrol real members until those requests can be handled and the
-            controller has been confirmed.
           </p>
         </section>
       </div>
