@@ -19,7 +19,7 @@
 }
 
 .membershipsSubtitle {
-  color: var(--color-muted);
+  color: color-mix(in srgb, var(--color-text) 72%, var(--color-bg));
   font-size: 1.05rem;
   line-height: 1.6;
   margin: 0;

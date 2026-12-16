@@ -594,8 +594,8 @@
 }
 
 .badgeCF {
-  background: var(--color-accent); // Orange for CrossFit
-  color: white;
+  background: color-mix(in srgb, var(--color-accent) 22%, #ffffff);
+  color: #1a1a1a;
   font-size: 0.65em;
   padding: 0.25rem 0.4rem;
   border-radius: 3px;
@@ -606,8 +606,8 @@
 }
 
 .badgeOG {
-  background: var(--color-secondary); // Blue for Open Gym
-  color: white;
+  background: color-mix(in srgb, var(--color-secondary) 22%, #ffffff);
+  color: #1a1a1a;
   font-size: 0.65em;
   padding: 0.25rem 0.4rem;
   border-radius: 3px;
@@ -618,8 +618,8 @@
 }
 
 .badgeSpecialty {
-  background: var(--color-specialty); // Purple for Specialty
-  color: white;
+  background: color-mix(in srgb, var(--color-specialty) 22%, #ffffff);
+  color: #1a1a1a;
   font-size: 0.65em;
   padding: 0.25rem 0.4rem;
   border-radius: 3px;
