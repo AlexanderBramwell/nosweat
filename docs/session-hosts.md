@@ -2,7 +2,7 @@
 
 Checked against the code on 16 December 2026. This is a map only. It does not change sign-in.
 
-The session is the Supabase auth session. The browser keeps it in `localStorage` on the page's own origin. The client turns on `persistSession` and does not set a custom storage driver, so this is the Supabase client's own local storage, not a cookie. The app also reads and writes that value by hand under `sb-<first label of the Supabase URL>-auth-token` in `AuthContext` and `AuthModal`.
+The session is the Supabase auth session. The browser keeps it in `localStorage` on the page's own origin. The client turns on `persistSession` and does not set a custom storage driver, so this is the Supabase client's own local storage, not a cookie. The app reads and writes that same default key, `sb-<first label of the project hostname>-auth-token`.
 
 Nothing in the sign-in path uses a cookie, a third-party cookie, or an iframe. Stripe's card fields and the gallery or map embeds use iframes, and those iframes do not hold the session. `sessionStorage` is used for the gym the member is joining, the custom-domain slug cache, and a registration intent. Those values are also limited to one origin, and they are not the session.
 

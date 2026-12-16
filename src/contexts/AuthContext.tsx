@@ -28,6 +28,7 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { roleFromProfile } from '../lib/roleFromProfile';
 import { authReturnUrl } from '../lib/authRedirect';
+import { defaultAuthStorageKey } from '../lib/authStorageKey';
 import { supabase } from '../lib/supabase';
 
 export interface User {
@@ -110,7 +111,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       
       // Get access token from localStorage if not provided
       if (!accessToken) {
-        const storageKey = `sb-${supabaseUrl.split('//')[1].split('.')[0]}-auth-token`;
+        const storageKey = defaultAuthStorageKey(supabaseUrl);
         const storedSession = localStorage.getItem(storageKey);
         if (storedSession) {
           const session = JSON.parse(storedSession);
@@ -168,7 +169,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       try {
         // Check localStorage directly for session (SDK getSession hangs)
         const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-        const storageKey = `sb-${supabaseUrl.split('//')[1].split('.')[0]}-auth-token`;
+        const storageKey = defaultAuthStorageKey(supabaseUrl);
         const storedSession = localStorage.getItem(storageKey);
         
         
@@ -316,7 +317,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   //      a stale payment flow if someone logs out mid-registration)
   const logout = async () => {
     const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    const storageKey = `sb-${supabaseUrl.split('//')[1].split('.')[0]}-auth-token`;
+    const storageKey = defaultAuthStorageKey(supabaseUrl);
     localStorage.removeItem(storageKey);
 
     try {

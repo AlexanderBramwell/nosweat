@@ -4,6 +4,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useRegistrationIntent } from '../../contexts/RegistrationContext';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
 import { supabase } from '../../lib/supabase';
+import { defaultAuthStorageKey } from '../../lib/authStorageKey';
 import { Modal, Button, modalStyles as m } from '../common';
 import { checkPasswordCompromised, sanitizeInput, isValidEmail, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import PasswordVisibilityToggle from './PasswordVisibilityToggle';
@@ -324,7 +325,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           }
 
           // Store in localStorage for Supabase to pick up
-          const storageKey = `sb-${supabaseUrl.split('//')[1].split('.')[0]}-auth-token`;
+          const storageKey = defaultAuthStorageKey(supabaseUrl);
           localStorage.setItem(storageKey, JSON.stringify({
             access_token: result.access_token,
             refresh_token: result.refresh_token,
