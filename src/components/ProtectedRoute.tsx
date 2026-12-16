@@ -21,29 +21,31 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const [mfaChecked, setMfaChecked] = useState(requiredRole !== 'admin');
 
   useEffect(() => {
-    if (requiredRole !== 'admin' || !isAuthenticated) {
-      setMfaChecked(true);
-      return;
-    }
+    if (requiredRole !== 'admin' || !isAuthenticated) return;
     let cancel = false;
     (async () => {
-      const factors = await supabase.auth.mfa.listFactors();
-      const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (cancel) return;
-      const decision = secondFactorRequired({
-        factors: factors.error ? null : factors.data,
-        currentLevel: assurance.data?.currentLevel ?? null,
-        listFailed: Boolean(factors.error),
-      });
-      setMfaFactorId(decision.required ? decision.factorId : null);
-      setMfaChecked(true);
+      try {
+        const factors = await supabase.auth.mfa.listFactors();
+        const assurance = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (cancel) return;
+        const decision = secondFactorRequired({
+          factors: factors.error ? null : factors.data,
+          currentLevel: assurance.data?.currentLevel ?? null,
+          listFailed: Boolean(factors.error),
+        });
+        setMfaFactorId(decision.required ? decision.factorId : null);
+      } catch {
+        if (!cancel) setMfaFactorId(null);
+      } finally {
+        if (!cancel) setMfaChecked(true);
+      }
     })();
     return () => {
       cancel = true;
     };
   }, [isAuthenticated, requiredRole]);
 
-  if (isLoading || (requiredRole === 'admin' && !mfaChecked)) {
+  if (isLoading || (requiredRole === 'admin' && isAuthenticated && !mfaChecked)) {
     return (
       <div style={{
         display: 'flex',
