@@ -103,13 +103,10 @@ const Onboarding = () => {
           .from('gyms')
           .select('id')
           .eq('slug', slug)
-          .single();
+          .maybeSingle();
 
-        if (slugError && slugError.code === 'PGRST116') {
-          setSlugAvailable(true);
-        } else if (data) {
-          setSlugAvailable(false);
-        }
+        if (slugError) throw slugError;
+        setSlugAvailable(!data);
       } catch (err) {
         console.error('Error checking slug:', err);
       } finally {
@@ -177,12 +174,15 @@ const Onboarding = () => {
     setLoading(true);
 
     try {
-      // Re-check slug to avoid race conditions
-      const { data: existingGym } = await supabase
+      // Re-check slug to avoid race conditions. maybeSingle returns no row
+      // as null, so a free URL does not log a 406.
+      const { data: existingGym, error: slugError } = await supabase
         .from('gyms')
         .select('id')
         .eq('slug', slug)
-        .single();
+        .maybeSingle();
+
+      if (slugError) throw slugError;
 
       if (existingGym) {
         setSlugAvailable(false);
