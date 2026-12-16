@@ -22,8 +22,9 @@ test('ProtectedRoute, About and the schedule link use the gym path helper', () =
 
   assert.equal(route.includes('useGymPath'), true);
   assert.equal(route.includes('gymPath(redirectTo)'), true);
-  assert.equal(route.includes("gymPath('/dashboard')"), true);
-  assert.equal(route.includes("gymPath('/coach-dashboard')"), true);
+  assert.equal(route.includes('gymPath(fallback)'), true);
+  assert.equal(route.includes("'/dashboard'"), true);
+  assert.equal(route.includes("'/coach-view'"), true);
   assert.equal(route.includes('to="/dashboard"'), false);
   assert.equal(route.includes('to="/coach-dashboard"'), false);
 
