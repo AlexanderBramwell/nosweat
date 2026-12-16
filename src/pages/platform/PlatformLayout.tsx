@@ -373,6 +373,9 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
                 <Link to="/terms" className={styles.platformFooterLink}>
                   Terms of Service
                 </Link>
+                <Link to="/privacy" className={styles.platformFooterLink}>
+                  Privacy
+                </Link>
               </div>
             </div>
           </div>
