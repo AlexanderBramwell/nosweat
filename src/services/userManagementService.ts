@@ -1,4 +1,5 @@
 import { supabase } from '../lib/supabase';
+import { authReturnUrl } from '../lib/authRedirect';
 import { type AssignableRole } from './assignableRoles';
 
 export type { AssignableRole } from './assignableRoles';
@@ -152,7 +153,10 @@ class UserManagementService {
       // Send password reset email if requested
       if (userData.sendEmail) {
         await supabase.auth.resetPasswordForEmail(userData.email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: authReturnUrl({
+            page: 'reset-password',
+            href: window.location.href,
+          }),
         });
       }
 

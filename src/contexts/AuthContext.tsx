@@ -27,6 +27,7 @@
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import { roleFromProfile } from '../lib/roleFromProfile';
+import { authReturnUrl } from '../lib/authRedirect';
 import { supabase } from '../lib/supabase';
 
 export interface User {
@@ -263,7 +264,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         data: {
           name,
         },
-        emailRedirectTo: `${window.location.origin}/email-verified`,
+        emailRedirectTo: authReturnUrl({
+          page: 'email-verified',
+          href: window.location.href,
+          gymSlug,
+        }),
       },
     });
 
@@ -332,7 +337,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const resetPassword = async (email: string) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: authReturnUrl({
+        page: 'reset-password',
+        href: window.location.href,
+      }),
     });
 
     if (error) {
@@ -390,7 +398,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/dashboard`,
+        redirectTo: authReturnUrl({
+          page: 'dashboard',
+          href: window.location.href,
+        }),
       },
     });
 
@@ -405,7 +416,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       type: 'signup',
       email: email,
       options: {
-        emailRedirectTo: `${window.location.origin}/email-verified`,
+        emailRedirectTo: authReturnUrl({
+          page: 'email-verified',
+          href: window.location.href,
+        }),
       },
     });
 
