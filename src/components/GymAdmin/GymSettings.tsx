@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { useMessage } from '../../hooks/useMessage';
 import { Button, Card } from '../common';
 import CustomDomainPanel from './CustomDomainPanel';
+import OwnerMfaEnrol from '../OwnerMfa/OwnerMfaEnrol';
 import styles from './GymSettings.module.scss';
 
 const GymSettings: React.FC = () => {
@@ -98,6 +99,7 @@ const GymSettings: React.FC = () => {
 
   return (
     <div className={styles.gymSettings}>
+      <OwnerMfaEnrol />
       {message && (
         <div className={`${styles.settingsMessage} ${styles[message.type]}`}>
           {message.text}
