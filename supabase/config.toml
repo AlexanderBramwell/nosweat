@@ -40,7 +40,8 @@ file_size_limit = "50MiB"
 
 [auth]
 enabled = true
-site_url = "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev"
+# Local Vite dev server. Hosted Auth settings are unchanged.
+site_url = "http://localhost:5173"
 additional_redirect_urls = [
   "http://localhost:5173",
   "http://localhost:5173/**",
@@ -49,8 +50,6 @@ additional_redirect_urls = [
   "https://www.nosweat.fitness/**",
   "https://*.nosweat.fitness/**",
   "https://*.vercel.app/**",
-  "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev",
-  "https://urban-zebra-pj9945gx446v27wp9-5173.app.github.dev/**",
   "https://*.app.github.dev/**"
 ]
 # Custom domains are not listed. Those entries belong to the business route.
