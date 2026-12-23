@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTenant } from '../../contexts/TenantContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { supabase } from '../../lib/supabase';
+import { authFetch } from '../../lib/auth';
 import { Card } from '../common';
 import Modal from '../common/Modal/Modal';
 import styles from './DataManagement.module.scss';
@@ -125,9 +126,7 @@ const DataManagement: React.FC = () => {
     setMessage(null);
 
     try {
-      const { error } = await supabase.rpc('delete_gym_data');
-
-      if (error) throw error;
+      await authFetch('/api/gyms/delete', { gymId: gym.id });
 
       // Redirect to platform home after deletion
       navigate('/');
@@ -187,7 +186,8 @@ const DataManagement: React.FC = () => {
           <h2 className={styles.dangerTitle}>Danger Zone</h2>
           <p className={styles.dangerDescription}>
             Permanently delete your gym and all associated data including members,
-            bookings, payments, programs, and schedules. This action cannot be undone.
+            sign-in accounts, gym files, bookings, programs, and schedules.
+            Anonymised payment records are kept for tax. This action cannot be undone.
           </p>
           <button
             className={styles.dangerButton}
@@ -204,8 +204,9 @@ const DataManagement: React.FC = () => {
           <h2 className={styles.confirmTitle}>Delete Gym</h2>
           <p className={styles.confirmText}>
             You are about to permanently delete <strong>{gym.name}</strong> and
-            all its data. This includes all members, bookings, payments, programs,
-            schedules, and settings.
+            all its data. This includes all members, sign-in accounts, gym files,
+            bookings, programs, schedules, and settings. Anonymised payment
+            records are kept for tax.
           </p>
           <div className={styles.confirmWarning}>
             This action is permanent and cannot be undone. We recommend exporting
