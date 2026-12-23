@@ -1,6 +1,7 @@
 import { useState, useEffect, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabase';
+import { STARTER_SCHEDULE } from '../../lib/gettingStarted';
 import styles from './Onboarding.module.scss';
 
 type Step = 1 | 2;
@@ -285,18 +286,10 @@ const Onboarding = () => {
       if (programsError) console.error('Programs seed error:', programsError);
 
       // 5. Seed starter schedule (Mon-Sat template)
-      const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'];
-      const scheduleEntries = days.flatMap((day) => [
-        { gym_id: createdGymId, day_of_week: day, start_time: '06:00', class_name: 'Group Training', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '07:00', class_name: 'Group Training', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '09:30', class_name: 'Group Training', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: day, start_time: '16:30', class_name: 'Group Training', max_capacity: 16 },
-      ]);
-      scheduleEntries.push(
-        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '08:00', class_name: 'Group Training', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '09:00', class_name: 'Group Training', max_capacity: 16 },
-        { gym_id: createdGymId, day_of_week: 'saturday', start_time: '10:00', class_name: 'Open Gym', max_capacity: 16 },
-      );
+      const scheduleEntries = STARTER_SCHEDULE.map((entry) => ({
+        ...entry,
+        gym_id: createdGymId,
+      }));
       const { error: scheduleError } = await supabase.from('gym_schedule').insert(scheduleEntries);
       if (scheduleError) console.error('Schedule seed error:', scheduleError);
 
