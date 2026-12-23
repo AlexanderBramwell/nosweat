@@ -1,6 +1,6 @@
 # Personal data map
 
-Recorded on 23 December 2026 from the tables, storage bucket and auth records on develop. Step DP.2 updated what gym deletion removes. Step DP.8 updated the owner CSV export.
+Recorded on 23 December 2026 from the tables, storage bucket and auth records on develop. Step DP.2 updated what gym deletion removes. Step DP.8 updated the owner CSV export. Step DP.6 records the agreed retention periods and the daily clean-up job.
 
 For a member's data the gym is the controller and NoSweat is the processor. NoSweat is the controller only for a gym owner's own account data.
 
@@ -16,7 +16,7 @@ The privacy notice already lists the main kinds of member data. This table names
 | `workout_bookings` | Who booked a workout, and attended or no-show | Member | Deleted for that gym |
 | `service_bookings` | Member, coach, notes, payment status | Member and coach | Deleted for that gym |
 | `trial_memberships` | Trial dates and Stripe setup ids | Member | Deleted for that gym |
-| `payments` | Amount, Stripe payment intent, customer id, type | Member | Kept for tax. `user_id`, Stripe customer id, payment method and metadata are cleared. Amount, currency, status, type, date and payment intent id stay. |
+| `payments` | Amount, Stripe payment intent, customer id, type | Member | Kept for tax. `user_id`, Stripe customer id, payment method and metadata are cleared. Amount, currency, status, type, date and payment intent id stay. Anonymised rows (`user_id` is null) are deleted 6 years after the transaction date. |
 | `stripe_customers` | Stripe customer id | Member | Deleted for that gym |
 | `member_subscriptions` | Stripe subscription and customer ids | Member | Deleted for that gym |
 | `coach_services` | Which coach offers a service | Coach | Deleted for that gym |
@@ -27,8 +27,8 @@ The privacy notice already lists the main kinds of member data. This table names
 | `gym_promo_codes` | Gym codes, not a person's name | Gym | Deleted for that gym |
 | `gym_features`, `gym_feature_billing`, `gym_programs`, `gym_stats`, `gym_memberships` | Gym setup, not a person's record | Gym | Deleted |
 | `feature_votes` | Which signed-in user voted | Any signed-in user | Removed with the auth user (`ON DELETE CASCADE`) |
-| `rate_limits` | A counter key, which can include an IP address | Visitor | Kept. Not tied to a gym. |
-| `stripe_webhook_events` | Stripe event id and type | None of a person's name | Kept |
+| `rate_limits` | A counter key, which can include an IP address | Visitor | Kept. Not tied to a gym. Rows older than 24 hours are deleted by the daily retention job. |
+| `stripe_webhook_events` | Stripe event id and type | None of a person's name | Kept. Rows older than 90 days are deleted by the daily retention job. |
 
 Accounting tables were dropped in migration 084. `oauth_states` was dropped with them.
 
@@ -45,6 +45,20 @@ Accounting tables were dropped in migration 084. `oauth_states` was dropped with
 | Stripe | Card details stay in Stripe. Customer, payment and Connect account ids are also stored in the tables above. | Not deleted in Stripe. Local customer ids on kept payment rows are cleared. |
 | Resend | Contact-form name, email and message are emailed, not stored in a table | Not touched |
 | Browser `localStorage` | Sign-in session on that origin | Not touched |
+
+## Retention periods
+
+These periods were agreed for the trial:
+
+| Data | How long it is kept |
+| --- | --- |
+| Active member and owner personal data | While the person is active. Deleted immediately on self-delete, owner delete, or gym delete (DP.2 and DP.4). |
+| Inactive or ex-member personal data | 12 months after membership or activity ends. This job does not delete that data yet. |
+| Anonymised `payments` rows | 6 years after the transaction date, then purged. |
+| `rate_limits` | 24 hours. |
+| `stripe_webhook_events` | 90 days. |
+
+`GET /api/cron/purge-retention` runs daily. It needs `Authorization: Bearer ${CRON_SECRET}` and refuses to run when `CRON_SECRET` is unset. It calls `purge_expired_retention_data` (`supabase/migrations/104_retention_cleanup.sql`).
 
 ## What deletion does now
 

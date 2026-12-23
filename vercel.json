@@ -51,6 +51,10 @@
     {
       "path": "/api/cron/expire-trials",
       "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/purge-retention",
+      "schedule": "0 3 * * *"
     }
   ]
 }
