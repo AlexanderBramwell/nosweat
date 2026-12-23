@@ -73,7 +73,7 @@ test('a visitor signs up and books a class', async ({ page }) => {
 
   await expect(page).toHaveURL(new RegExp(`/gym/${GYM_SLUG}/dashboard`));
   await expect(page.getByRole('heading', { name: 'Welcome back, Smoke Member!' })).toBeVisible();
-  await page.getByRole('button', { name: 'Book Classes' }).click();
+  await page.getByRole('tab', { name: 'Book Classes' }).click();
   await expect(page.getByRole('heading', { name: 'Book Your Classes' })).toBeVisible();
 
   await page.locator('[class*="bookingClassName"]').first().click();
