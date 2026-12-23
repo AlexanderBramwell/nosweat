@@ -118,7 +118,9 @@ cd nosweat
 
 # Copy environment variables
 cp .env.example .env.local
-# Edit .env.local with your Supabase and Stripe credentials
+# Edit .env.local with the placeholders in .env.example.
+# That file lists every variable the app and api/ read, including
+# RESEND_API_KEY and CRON_SECRET. Never commit real keys.
 
 # Start with Docker (recommended — no local npm needed)
 ./scripts/dev.sh
@@ -477,22 +479,39 @@ chore(deps): upgrade vite to 7.2
 
 ## Environment Variables
 
-### Required (`.env.local`)
+Copy `.env.example` to `.env.local`. Every name below is read by the app, `api/`, or the local Express server. Use placeholders only. Never commit a real key.
 
-```env
-# Supabase
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_KEY=your-service-role-key
+### Browser
 
-# Stripe
-VITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxx
-STRIPE_SECRET_KEY=sk_test_xxx
-STRIPE_WEBHOOK_SECRET=whsec_xxx
+| Variable | What it is for |
+|----------|----------------|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Browser Supabase key. Preferred over the legacy anon key |
+| `VITE_SUPABASE_ANON_KEY` | Legacy browser key. The local CLI may still print this name |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key. Test mode only |
+| `VITE_API_URL` | Browser API base. Leave empty on Vercel. Use `http://localhost:3001` for the local Express server |
+| `VITE_SENTRY_DSN` | Optional browser error tracking |
+| `VITE_ENABLE_DEV_LOGINS` | Shows the preview-only Sign in as panel. A production build fails if this is set |
+| `VITE_DEV_LOGIN_*_EMAIL` / `VITE_DEV_LOGIN_*_PASSWORD` | Preview sign-in for owner, coach, staff and member. Must match the role seed |
 
-# API (set automatically by docker-compose)
-VITE_API_URL=http://localhost:3001
-```
+### Server
+
+| Variable | What it is for |
+|----------|----------------|
+| `SUPABASE_SECRET_KEY` | API secret key. Never expose this in a `VITE_` variable |
+| `SUPABASE_SERVICE_KEY` | Legacy service-role key. Used when the secret key is unset |
+| `STRIPE_SECRET_KEY` | Stripe secret key. Test mode only |
+| `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures |
+| `RESEND_API_KEY` | Sends the marketing contact form. Auth mail does not use this key |
+| `CRON_SECRET` | Bearer token for `/api/cron/expire-trials`. The job refuses to run when this is unset |
+| `VERCEL_API_TOKEN` | Vercel API token for custom-domain add, verify and remove |
+| `VERCEL_PROJECT_ID` | Vercel project id used with that token |
+| `SENTRY_DSN` | Optional server error tracking |
+| `VITE_APP_URL` | Frontend origin allowed by the local Express server |
+| `VITE_PROXY_TARGET` | Where Vite sends `/api` in local development |
+| `API_PORT` | Local Express listen port. Defaults to `3001` |
+
+`VERCEL_ENV` and `NODE_ENV` are set by Vercel or the local process. They are not copied from `.env.example`.
 
 ### Vercel Production
 
@@ -501,11 +520,19 @@ Set these in Vercel Dashboard > Project Settings > Environment Variables:
 | Variable | Scope |
 |----------|-------|
 | `VITE_SUPABASE_URL` | All |
-| `VITE_SUPABASE_ANON_KEY` | All |
-| `SUPABASE_SERVICE_KEY` | Server only |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | All |
+| `VITE_SUPABASE_ANON_KEY` | All, only if the publishable key is unset |
 | `VITE_STRIPE_PUBLISHABLE_KEY` | All |
+| `VITE_SENTRY_DSN` | All, optional |
+| `SUPABASE_SECRET_KEY` | Server only |
+| `SUPABASE_SERVICE_KEY` | Server only, only if the secret key is unset |
 | `STRIPE_SECRET_KEY` | Server only |
 | `STRIPE_WEBHOOK_SECRET` | Server only |
+| `RESEND_API_KEY` | Server only |
+| `CRON_SECRET` | Server only |
+| `VERCEL_API_TOKEN` | Server only |
+| `VERCEL_PROJECT_ID` | Server only |
+| `SENTRY_DSN` | Server only, optional |
 
 ### Preview sign-in
 
