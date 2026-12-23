@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useGymPath } from '../contexts/TenantContext';
+import { gymSignInRedirect } from '../lib/gymPath';
 import { supabase } from '../lib/supabase';
 import { secondFactorRequired } from '../lib/ownerMfa';
 import OwnerMfaChallenge from './OwnerMfa/OwnerMfaChallenge';
@@ -22,6 +23,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 }) => {
   const { isAuthenticated, isLoading, user } = useAuth();
   const gymPath = useGymPath();
+  const location = useLocation();
   const mfaGate = requiredRole === 'admin' || ownerMfa;
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaChecked, setMfaChecked] = useState(!mfaGate);
@@ -67,7 +69,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (!isAuthenticated) {
-    return <Navigate to={gymPath(redirectTo)} replace />;
+    // Stay on this gym, open its sign-in, and remember the page they asked for.
+    const returnPath = `${location.pathname}${location.search}`;
+    return <Navigate to={gymSignInRedirect(gymPath(redirectTo), returnPath)} replace />;
   }
 
   // Role-based access control

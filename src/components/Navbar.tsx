@@ -56,6 +56,8 @@ const Navbar: React.FC = () => {
   const hasCoachProfiles = useFeature('coach_profiles');
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const signInRequested = searchParams.get('signin');
+  const resetExpired = searchParams.get('reset-expired');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'login' | 'signup' | 'reset' | 'changePassword'>('login');
@@ -107,7 +109,6 @@ const Navbar: React.FC = () => {
     });
 
     // Also check for expired token in query params
-    const resetExpired = searchParams.get('reset-expired');
     if (resetExpired === 'true') {
       setAuthModalMode('reset');
       setAuthModalInitialError('Your password reset link has expired or been used already. Please request a new one.');
@@ -116,10 +117,16 @@ const Navbar: React.FC = () => {
       setSearchParams(searchParams, { replace: true });
     }
 
+    if (signInRequested === '1' && !isAuthenticated) {
+      setAuthModalMode('login');
+      setAuthModalInitialError('');
+      setIsAuthModalOpen(true);
+    }
+
     return () => {
       subscription.unsubscribe();
     };
-  }, [location.pathname]); // Re-run when pathname changes
+  }, [location.pathname, signInRequested, resetExpired, isAuthenticated]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
