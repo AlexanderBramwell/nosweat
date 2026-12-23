@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { chromium } from '@playwright/test';
+import { compareAxeRatchet, formatAxeRatchetReport } from './axe-ratchet.mjs';
 
 const axeSource = readFileSync(new URL('../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 
@@ -116,8 +117,29 @@ try {
   const summaryPath = new URL('../tests/a11y/axe-summary.json', import.meta.url);
   mkdirSync(new URL('../tests/a11y/', import.meta.url), { recursive: true });
   writeFileSync(summaryPath, JSON.stringify(summary, null, 2));
-  console.log(`Stories: ${stories.failing} of ${stories.checked} failed (${stories.loadFailures} failed to load)`);
+  const baseline = JSON.parse(readFileSync(new URL('../tests/a11y/axe-ratchet.json', import.meta.url), 'utf8'));
+  const failingIds = stories.failures.map((failure) => failure.id);
+  const ratchet = compareAxeRatchet({
+    failingIds,
+    loadFailureIds: stories.loadFailureDetails.map((failure) => failure.id),
+    baseline,
+  });
+  const newFailures = stories.failures.filter((failure) => ratchet.newFailures.includes(failure.id));
+  console.log(formatAxeRatchetReport({
+    checked: stories.checked,
+    failing: stories.failing,
+    passing: stories.checked - stories.failing - stories.loadFailures,
+    baselineCount: baseline.failingCount,
+    newFailures,
+    loadFailures: stories.loadFailureDetails,
+  }));
   console.log(JSON.stringify(summary.stories.byRule));
+  if (!ratchet.ok) {
+    if (ratchet.overCount) {
+      console.error(`Failing stories rose from ${baseline.failingCount} to ${stories.failing}.`);
+    }
+    process.exitCode = 1;
+  }
 } finally {
   await browser.close();
   storybook.close();

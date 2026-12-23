@@ -157,5 +157,7 @@ jobs:
       - run: npm ci
       - name: Install the Playwright browser
         run: npx playwright install --with-deps chromium
+      - name: Build Storybook and run the axe ratchet
+        run: npm run check:storybook-axe
       - name: Smoke test against this job's Supabase
         run: bash scripts/run-e2e.sh
