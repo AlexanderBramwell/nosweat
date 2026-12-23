@@ -10,7 +10,7 @@ The privacy notice already lists the main kinds of member data. This table names
 
 | Place | Personal data | Whose data | After gym deletion |
 | --- | --- | --- | --- |
-| `auth.users` | Email, password hash, sign-in metadata | Owner, coach, staff, member | Deleted for people in that gym. `delete_user` still removes the profile row only. |
+| `auth.users` | Email, password hash, sign-in metadata | Owner, coach, staff, member | Deleted for people in that gym. Member self-delete and `delete_user` also remove the auth user. |
 | `profiles` | Name, email, phone, avatar, role, gym, Stripe customer id, coach title, bio, certifications, specialties. The app also reads and writes `emergency_contact` and `emergency_phone`; those columns are not in the numbered migrations. | Owner, coach, staff, member | Deleted for that gym |
 | `bookings` | Who booked which class | Member | Deleted for that gym |
 | `workout_bookings` | Who booked a workout, and attended or no-show | Member | Deleted for that gym |
@@ -52,4 +52,6 @@ The owner Data tab calls `/api/gyms/delete`. That endpoint checks the owner, the
 
 `supabase/tests/gym_deletion.sql` checks this on a throwaway Postgres.
 
-`delete_user` (`supabase/migrations/093_scope_admin_profiles_to_gym.sql`) still removes the profile row only, not the auth user. Member self-service deletion is step DP.4.
+A signed-in member can delete their own account from Profile Settings. `POST /api/members/delete-account` checks the session, then `remove_person_data` (`supabase/migrations/103_member_self_delete.sql`) removes that person's profile, bookings, memberships and auth user, and anonymises their payment rows. A gym owner who still owns a gym is refused and pointed to gym deletion on the Data tab.
+
+`delete_user` now uses the same cleanup, so an owner deleting someone in their gym also removes the auth user.

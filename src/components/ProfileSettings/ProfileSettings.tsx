@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTenant } from '../../contexts/TenantContext';
-import { getAccessToken } from '../../lib/auth';
-import { Button } from '../common';
+import { authFetch, getAccessToken } from '../../lib/auth';
+import { Button, Modal } from '../common';
 import { checkPasswordCompromised, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import styles from './ProfileSettings.module.scss';
 
 const ProfileSettings: React.FC = () => {
-  const { user, updateProfile, changePassword } = useAuth();
-  const { memberships } = useTenant();
+  const { user, updateProfile, changePassword, logout } = useAuth();
+  const { memberships, gym } = useTenant();
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [emergencyContact, setEmergencyContact] = useState(user?.emergencyContact || '');
@@ -29,6 +29,12 @@ const ProfileSettings: React.FC = () => {
   const [passwordCompromised, setPasswordCompromised] = useState<{ compromised: boolean; count?: number } | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState('');
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const ownsGym = Boolean(user && gym && user.id === gym.owner_id);
+  const isDeleteConfirmed = deleteConfirmText.toLowerCase() === 'delete';
 
   const passwordRequirements = validatePassword(newPassword);
   const passwordStrength = newPassword ? calculatePasswordStrength(newPassword) : null;
@@ -119,6 +125,19 @@ const ProfileSettings: React.FC = () => {
       setExportError(downloadError instanceof Error ? downloadError.message : 'Failed to download your data');
     } finally {
       setIsExporting(false);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    setDeleteError('');
+    setIsDeleting(true);
+    try {
+      await authFetch('/api/members/delete-account', {});
+      await logout();
+      window.location.href = gym ? `/gym/${gym.slug}` : '/';
+    } catch (deleteAccountError) {
+      setDeleteError(deleteAccountError instanceof Error ? deleteAccountError.message : 'Failed to delete account');
+      setIsDeleting(false);
     }
   };
 
@@ -463,6 +482,75 @@ const ProfileSettings: React.FC = () => {
           </Button>
         </div>
       </div>
+
+      <div className={styles.profileSectionDivider} />
+
+      <div className={styles.profileSection}>
+        <h3 className={styles.profileSectionTitle}>Delete my account</h3>
+        {ownsGym ? (
+          <p className={styles.helpText}>
+            You still own this gym. Delete the gym from the Data tab before deleting this account.
+          </p>
+        ) : (
+          <>
+            <p className={styles.helpText}>
+              This removes your profile, bookings and memberships. Anonymised payment records are kept for tax.
+            </p>
+            {deleteError && <div className={styles.profileError}>{deleteError}</div>}
+            <div className={styles.profileFormActions}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setShowDeleteModal(true)}
+              >
+                Delete my account
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
+
+      <Modal isOpen={showDeleteModal} onClose={() => !isDeleting && setShowDeleteModal(false)} size="compact">
+        <div className={styles.profileSection}>
+          <h3 className={styles.profileSectionTitle}>Delete my account</h3>
+          <p className={styles.helpText}>
+            This permanently deletes your account. Type delete to confirm.
+          </p>
+          <div className={styles.profileFieldGroup}>
+            <label htmlFor="delete-account-confirm" className={styles.profileFieldLabel}>
+              Type delete to confirm
+            </label>
+            <input
+              id="delete-account-confirm"
+              type="text"
+              className={styles.profileInput}
+              value={deleteConfirmText}
+              onChange={(e) => setDeleteConfirmText(e.target.value)}
+              autoComplete="off"
+              disabled={isDeleting}
+            />
+          </div>
+          {deleteError && <div className={styles.profileError}>{deleteError}</div>}
+          <div className={styles.profileFormActions}>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isDeleting}
+              onClick={() => setShowDeleteModal(false)}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="primary"
+              disabled={!isDeleteConfirmed || isDeleting}
+              onClick={handleDeleteAccount}
+            >
+              {isDeleting ? 'Deleting...' : 'Delete my account'}
+            </Button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };

@@ -43,8 +43,8 @@ const PrivacyNotice = () => {
         <section className={styles.termsSection}>
           <h2 className={styles.termsSectionTitle}>Asking for your data, or to have it deleted</h2>
           <p>
-            A signed-in member can download a copy of their data from Profile Settings.
-            To ask for deletion, email the address on their gym's About page.
+            A signed-in member can download a copy of their data, or delete their account,
+            from Profile Settings. A gym owner must delete the gym from the Data tab first.
           </p>
         </section>
       </div>

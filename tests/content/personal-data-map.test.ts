@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const map = readFileSync(new URL('../../docs/personal-data-map.md', import.meta.url), 'utf8');
 const deletion = readFileSync(new URL('../../supabase/migrations/102_gym_deletion_removes_personal_data.sql', import.meta.url), 'utf8');
-const deleteUser = readFileSync(new URL('../../supabase/migrations/093_scope_admin_profiles_to_gym.sql', import.meta.url), 'utf8');
+const deleteUser = readFileSync(new URL('../../supabase/migrations/103_member_self_delete.sql', import.meta.url), 'utf8');
 const sqlTest = readFileSync(new URL('../../supabase/tests/gym_deletion.sql', import.meta.url), 'utf8');
 const dataTab = readFileSync(new URL('../../src/components/GymAdmin/DataManagement.tsx', import.meta.url), 'utf8');
 
@@ -26,8 +26,8 @@ test('gym deletion removes profiles, auth users and storage files, and keeps ano
   assert.equal(deletion.includes("bucket_id = 'gym-assets'"), true);
   assert.equal(deletion.includes('stripe_customer_id = NULL'), true);
   assert.equal(deletion.includes('UPDATE public.profiles SET gym_id = NULL WHERE gym_id = v_gym_id;'), false);
-  assert.equal(deleteUser.includes('DELETE FROM public.profiles WHERE id = target_user_id;'), true);
-  assert.equal(deleteUser.includes('DELETE FROM auth.users'), false);
+  assert.equal(deleteUser.includes('PERFORM public.remove_person_data(target_user_id);'), true);
+  assert.equal(deleteUser.includes('DELETE FROM auth.users WHERE id = target_user_id;'), true);
   assert.equal(sqlTest.includes('DP.2 leftover after delete_gym_data'), true);
   assert.equal(sqlTest.includes('delete_gym_data'), true);
   assert.equal(dataTab.includes("/api/gyms/delete"), true);
