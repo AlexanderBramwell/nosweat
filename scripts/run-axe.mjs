@@ -68,8 +68,25 @@ async function checkStories(browser, origin) {
   for (const story of stories) {
     const page = await context.newPage();
     try {
-      await page.goto(`${origin}/iframe.html?id=${story.id}&viewMode=story`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${origin}/iframe.html?id=${story.id}&viewMode=story`, { waitUntil: 'load' });
       await page.waitForSelector('#storybook-root', { timeout: 15000 });
+      await page.addStyleTag({
+        content: '*, *::before, *::after { animation: none !important; transition: none !important; }',
+      });
+      // Theme fonts load from Google Fonts after first paint. Contrast results
+      // change if axe runs against the fallback face.
+      await page.waitForFunction(() => {
+        const links = [...document.querySelectorAll('link[href*="fonts.googleapis.com"]')];
+        // The theme decorator inserts these links after first paint.
+        if (links.length === 0) return false;
+        return links.every((link) => {
+          try {
+            return Boolean(link.sheet);
+          } catch {
+            return false;
+          }
+        }) && document.fonts.status === 'loaded';
+      }, { timeout: 20000 });
       await page.evaluate(() => document.fonts.ready);
       const violations = await axe(page, '#storybook-root');
       if (violations.length > 0) failures.push({ id: story.id, violations });
