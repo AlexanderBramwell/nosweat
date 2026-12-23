@@ -10,6 +10,7 @@ import { CoachAnalytics } from '../components/CoachAnalytics/CoachAnalytics';
 import { workoutService } from '../services/workoutService';
 import { analyticsService } from '../services/analyticsService';
 import type { WorkoutDB, WorkoutFormData, MuscleGroup } from '../types';
+import { nextTabIndex } from '../lib/modalFocus';
 import styles from './CoachDashboard.module.scss';
 
 // Calendar helper functions
@@ -330,10 +331,25 @@ const CoachDashboard = () => {
             </Button>
           </div>
 
-          <div className={styles.navigationTabs}>
+          <div
+            className={styles.navigationTabs}
+            role="tablist"
+            tabIndex={0}
+            aria-label="Workouts"
+            onKeyDown={(event) => {
+              const tabs = ['overview', 'create', 'manage', 'analytics'] as const;
+              const next = nextTabIndex(tabs.indexOf(activeTab), event.key, tabs.length);
+              if (next === null) return;
+              event.preventDefault();
+              if (tabs[next] === 'manage') openManage('all');
+              else setActiveTab(tabs[next]);
+            }}
+          >
             <button
               className={`${styles.navigationTab} ${activeTab === 'overview' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('overview')}
+              role="tab"
+              aria-selected={activeTab === 'overview'}
             >
               Overview
             </button>
@@ -343,18 +359,24 @@ const CoachDashboard = () => {
                 setEditingWorkout(null);
                 setActiveTab('create');
               }}
+              role="tab"
+              aria-selected={activeTab === 'create'}
             >
               Create Workout
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'manage' ? styles.navigationTabActive : ''}`}
               onClick={() => openManage('all')}
+              role="tab"
+              aria-selected={activeTab === 'manage'}
             >
               Manage Workouts
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'analytics' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('analytics')}
+              role="tab"
+              aria-selected={activeTab === 'analytics'}
             >
               Analytics
             </button>

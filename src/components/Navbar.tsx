@@ -177,8 +177,18 @@ const Navbar: React.FC = () => {
       }
     };
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      if (isUserDropdownOpen) closeUserDropdown();
+      if (isNavDropdownOpen) closeNavDropdown();
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, [isUserDropdownOpen, isNavDropdownOpen]);
 
   // Get display name — show role label when previewing or on admin pages
@@ -287,6 +297,8 @@ const Navbar: React.FC = () => {
                 className={`${styles.userMenuButton} ${(location.pathname === gymPath('/dashboard') || location.pathname === gymPath('/coach-dashboard')) ? styles.userMenuButtonActive : ''}`}
                 onClick={toggleUserDropdown}
                 aria-label={`${getDisplayName()} menu`}
+                aria-expanded={isUserDropdownOpen}
+                aria-haspopup="menu"
               >
                 <span className={styles.userDisplayName}>{getDisplayName()}</span>
                 <svg className={styles.userMenuIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

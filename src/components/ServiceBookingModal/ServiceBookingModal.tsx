@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button } from '../common';
+import { Button, Modal } from '../common';
 import { ServicePaymentForm } from '../ServicePaymentForm';
 import { coachServicesService, type CoachService, SERVICE_LABELS, type ServiceType } from '../../services/coachServicesService';
 import { supabase } from '../../lib/supabase';
@@ -200,13 +200,10 @@ export const ServiceBookingModal = ({
   const canProceed = selectedDate && selectedTime;
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+    <Modal isOpen onClose={onClose}>
+      <div className={styles.modal}>
         <div className={styles.serviceBookingHeader}>
           <h2>Book {SERVICE_LABELS[service.serviceType]}</h2>
-          <button type="button" className={styles.closeButton} onClick={onClose}>
-            &times;
-          </button>
         </div>
 
         <div className={styles.coachInfo}>
@@ -331,6 +328,6 @@ export const ServiceBookingModal = ({
           </div>
         )}
       </div>
-    </div>
+    </Modal>
   );
 };
