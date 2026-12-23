@@ -73,6 +73,7 @@ test('the stored ratchet lists 49 failing story IDs and CI runs it on the existi
   assert.equal(stored.failingStoryIds.length, 49);
   assert.equal(workflow.includes('name: Visitor signup and class booking'), true);
   assert.equal(workflow.includes('npm run check:storybook-axe'), true);
+  assert.equal(workflow.includes('node-version: 22'), true);
   assert.equal(workflow.includes('name: Typecheck, lint, unit tests and build'), true);
   assert.equal(workflow.includes('name: Anti-tech-debt guardrails'), true);
   assert.equal(workflow.includes('name: RLS tests T1 to T8'), true);
