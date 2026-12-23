@@ -21,6 +21,7 @@ test('ProtectedRoute, About and the schedule link use the gym path helper', () =
   const wod = readFileSync(new URL('../../src/components/sections/WOD/WOD.tsx', import.meta.url), 'utf8');
 
   assert.equal(route.includes('useGymPath'), true);
+  assert.equal(route.includes('gymSignInRedirect'), true);
   assert.equal(route.includes('gymPath(redirectTo)'), true);
   assert.equal(route.includes('gymPath(fallback)'), true);
   assert.equal(route.includes("'/dashboard'"), true);

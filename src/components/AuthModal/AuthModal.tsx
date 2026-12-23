@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useRegistrationIntent } from '../../contexts/RegistrationContext';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
+import { safeGymReturnPath } from '../../lib/gymPath';
 import { supabase } from '../../lib/supabase';
 import { defaultAuthStorageKey } from '../../lib/authStorageKey';
 import { secondFactorRequired } from '../../lib/ownerMfa';
@@ -26,9 +27,17 @@ interface AuthModalProps {
 const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'login', initialError = '', embedded = false }) => {
   const { signup, resetPassword, loginWithOAuth, isAuthenticated, user } = useAuth();
   const { intent, updateStep } = useRegistrationIntent();
-  const { gym } = useTenant();
+  const { gym, tenantSlug, isCustomDomain } = useTenant();
   const navigate = useNavigate();
   const gymPath = useGymPath();
+  const returnAfterSignIn = () => {
+    const next = safeGymReturnPath(
+      new URLSearchParams(window.location.search).get('next'),
+      tenantSlug,
+      isCustomDomain,
+    );
+    return next;
+  };
   const [mode, setMode] = useState<'login' | 'signup' | 'reset' | 'changePassword'>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -373,14 +382,13 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
               setMfaFactorId(decision.factorId);
               return;
             }
-            window.location.href = gymPath('/gym-admin');
+            window.location.href = returnAfterSignIn() || gymPath('/gym-admin');
             return;
           }
-          if (role === 'coach' || role === 'staff') {
-            window.location.href = gymPath('/coach-view');
-          } else {
-            window.location.href = gymPath('/dashboard');
-          }
+          const signedInHome = role === 'coach' || role === 'staff'
+            ? gymPath('/coach-view')
+            : gymPath('/dashboard');
+          window.location.href = returnAfterSignIn() || signedInHome;
         }
       }
     } catch (err) {
@@ -726,7 +734,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
       <OwnerMfaChallenge
         factorId={mfaFactorId}
         onSuccess={() => {
-          window.location.href = gymPath('/gym-admin');
+          window.location.href = returnAfterSignIn() || gymPath('/gym-admin');
         }}
       />
     </div>
