@@ -160,5 +160,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build Storybook and run the axe ratchet
         run: npm run check:storybook-axe
+      - name: Screenshot Storybook stories and compare with the baseline
+        run: npm run check:storybook-visual
       - name: Smoke test against this job's Supabase
         run: bash scripts/run-e2e.sh

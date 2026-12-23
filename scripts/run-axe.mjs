@@ -76,7 +76,7 @@ async function checkStories(browser, origin) {
       // Theme fonts load from Google Fonts after first paint. Contrast results
       // change if axe runs against the fallback face.
       await page.waitForFunction(() => {
-        const links = [...document.querySelectorAll('link[href*="fonts.googleapis.com"]')];
+        const links = [...document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]')];
         // The theme decorator inserts these links after first paint.
         if (links.length === 0) return false;
         return links.every((link) => {
