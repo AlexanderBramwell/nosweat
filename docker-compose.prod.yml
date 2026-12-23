@@ -8,6 +8,15 @@ services:
       context: .
       dockerfile: Dockerfile
       target: web
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:-}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:-}
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:-}
+        # Leave empty so the browser calls /api on the nginx origin.
+        VITE_API_URL: ${VITE_API_URL:-}
+        VITE_APP_URL: ${VITE_APP_URL:-http://localhost:8080}
+        VITE_SENTRY_DSN: ${VITE_SENTRY_DSN:-}
     ports:
       - "8080:80"
     depends_on:
@@ -25,7 +34,8 @@ services:
     ports:
       - "3001:3001"
     env_file:
-      - .env
+      - .env.local
     environment:
       - NODE_ENV=production
       - API_PORT=3001
+      - VITE_APP_URL=http://localhost:8080
