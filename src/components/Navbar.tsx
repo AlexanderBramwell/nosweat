@@ -295,7 +295,7 @@ const Navbar: React.FC = () => {
               </button>
               {isUserDropdownOpen && (
                 <div className={styles.userMenuDropdown}>
-                  {/* Admin View - only for admins */}
+                  {/* Workouts - only for admins */}
                   {effectiveUser?.role === 'admin' && (
                     builderNavigate ? (
                       <button
@@ -310,7 +310,7 @@ const Navbar: React.FC = () => {
                           <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                           <line x1="9" y1="3" x2="9" y2="21"></line>
                         </svg>
-                        Admin View
+                        Workouts
                       </button>
                     ) : (
                       <Link
@@ -325,7 +325,7 @@ const Navbar: React.FC = () => {
                           <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                           <line x1="9" y1="3" x2="9" y2="21"></line>
                         </svg>
-                        Admin View
+                        Workouts
                       </Link>
                     )
                   )}

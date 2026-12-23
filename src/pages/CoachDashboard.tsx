@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { usePermissions } from '../hooks/usePermissions';
 import { useIsBuilder } from '../contexts/BrandingOverrideContext';
-import { Section, Container, Card, Button, Modal, EmptyStatePreview } from '../components/common';
+import { Section, Container, Card, Button, Modal, EmptyStatePreview, StatusBadge } from '../components/common';
 import { EditIcon, DeleteIcon } from '../components/common/Icons';
 import { SAMPLE_WORKOUT, generateSampleMonth } from '../data/sampleContent';
 import { WODEditorEnhanced } from '../components/WODEditor/WODEditorEnhanced';
@@ -59,7 +59,10 @@ const CoachDashboard = () => {
   const permissions = usePermissions();
   const isBuilder = useIsBuilder();
   const sampleData = useMemo(() => isBuilder ? generateSampleMonth() : null, [isBuilder]);
-  const [activeTab, setActiveTab] = useState<'overview' | 'create' | 'manage' | 'drafts' | 'analytics'>(isBuilder ? 'manage' : 'overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'create' | 'manage' | 'analytics'>(isBuilder ? 'manage' : 'overview');
+  const [manageFilter, setManageFilter] = useState<'all' | 'drafts' | 'published'>('all');
+  const draftsSectionRef = useRef<HTMLDivElement>(null);
+  const [scrollToDrafts, setScrollToDrafts] = useState(false);
   const [workouts, setWorkouts] = useState<WorkoutDB[]>(sampleData?.workouts ?? []);
   const [todaysWorkout, setTodaysWorkout] = useState<WorkoutDB | null>(sampleData?.workouts.find(w => w.date === new Date().toISOString().split('T')[0]) ?? null);
   const [editingWorkout, setEditingWorkout] = useState<WorkoutDB | null>(null);
@@ -84,6 +87,19 @@ const CoachDashboard = () => {
   useEffect(() => {
     if (!isBuilder) loadWorkouts();
   }, [isBuilder]);
+
+  useEffect(() => {
+    if (activeTab === 'manage' && scrollToDrafts) {
+      draftsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setScrollToDrafts(false);
+    }
+  }, [activeTab, scrollToDrafts, manageFilter]);
+
+  const openManage = (filter: 'all' | 'drafts' | 'published' = 'all') => {
+    setManageFilter(filter);
+    setActiveTab('manage');
+    if (filter === 'drafts') setScrollToDrafts(true);
+  };
 
   const loadWorkouts = async () => {
     setIsLoading(true);
@@ -133,6 +149,16 @@ const CoachDashboard = () => {
         console.error('Failed to update workout:', error);
         alert('Failed to update workout. Please try again.');
       }
+    }
+  };
+
+  const handlePublishWorkout = async (id: string) => {
+    try {
+      await workoutService.updateWorkout(id, { status: 'published' });
+      await loadWorkouts();
+    } catch (error) {
+      console.error('Failed to publish workout:', error);
+      alert('Failed to publish workout. Please try again.');
     }
   };
 
@@ -294,7 +320,7 @@ const CoachDashboard = () => {
         <div className={styles.coachDashboard}>
           <div className={styles.coachDashboardHeader}>
             <div>
-              <h1 className={styles.coachDashboardTitle}>Admin View</h1>
+              <h1 className={styles.coachDashboardTitle}>Workouts</h1>
               <p className={styles.coachDashboardSubtitle}>
                 Welcome back, {user.name}!
               </p>
@@ -322,7 +348,7 @@ const CoachDashboard = () => {
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'manage' ? styles.navigationTabActive : ''}`}
-              onClick={() => setActiveTab('manage')}
+              onClick={() => openManage('all')}
             >
               Manage Workouts
             </button>
@@ -393,7 +419,7 @@ const CoachDashboard = () => {
 
                 <h2 className={styles.coachSectionHeading}>Quick Stats</h2>
                 <div className={styles.statsGrid}>
-                  <Card variant="raised" hoverable onClick={() => setActiveTab('manage')}>
+                  <Card variant="raised" hoverable onClick={() => openManage('published')}>
                     <div className={styles.statCard}>
                       <div className={styles.statValue}>
                         {workouts.filter(w => w.status === 'published').length}
@@ -402,7 +428,7 @@ const CoachDashboard = () => {
                       <div className={styles.statCta}>View Calendar &rarr;</div>
                     </div>
                   </Card>
-                  <Card variant="raised" hoverable onClick={() => setActiveTab('drafts')}>
+                  <Card variant="raised" hoverable onClick={() => openManage('drafts')}>
                     <div className={styles.statCard}>
                       <div className={styles.statValue}>
                         {workouts.filter(w => w.status === 'draft').length}
@@ -441,6 +467,102 @@ const CoachDashboard = () => {
                   <p>Loading...</p>
                 ) : (
                   <>
+                    <div className={styles.manageFilters} role="tablist" aria-label="Workout status">
+                      {([
+                        ['all', 'All'],
+                        ['drafts', 'Drafts'],
+                        ['published', 'Published'],
+                      ] as const).map(([value, label]) => (
+                        <button
+                          key={value}
+                          type="button"
+                          role="tab"
+                          aria-selected={manageFilter === value}
+                          className={`${styles.manageFilter} ${manageFilter === value ? styles.manageFilterActive : ''}`}
+                          onClick={() => setManageFilter(value)}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {manageFilter !== 'published' && (
+                      <div ref={draftsSectionRef} className={styles.draftsSection} id="draft-workouts">
+                        <h2 className={styles.coachSectionHeading}>Draft workouts</h2>
+                        {(() => {
+                          const draftWorkouts = workouts.filter(w => w.status === 'draft');
+                          if (draftWorkouts.length === 0) {
+                            return (
+                              <Card variant="raised">
+                                <p>No draft workouts found.</p>
+                                <Button variant="primary" onClick={() => setActiveTab('create')}>
+                                  Create New Workout
+                                </Button>
+                              </Card>
+                            );
+                          }
+                          return (
+                            <div className={styles.draftsList}>
+                              {draftWorkouts.map(workout => (
+                                <Card key={workout.id} variant="raised" hoverable>
+                                  <div className={styles.draftItem}>
+                                    <div className={styles.draftInfo}>
+                                      <div className={styles.draftTitleRow}>
+                                        <h3>{workout.title}</h3>
+                                        <StatusBadge label="Draft" variant="warning" />
+                                      </div>
+                                      <div className={styles.draftMeta}>
+                                        <span className={styles.draftDate}>
+                                          {new Date(workout.date).toLocaleDateString('en-US', {
+                                            weekday: 'short',
+                                            month: 'short',
+                                            day: 'numeric'
+                                          })}
+                                        </span>
+                                        <span className={styles.draftType}>{workout.type.toUpperCase()}</span>
+                                      </div>
+                                      {workout.description && (
+                                        <p className={styles.draftDescription}>{workout.description}</p>
+                                      )}
+                                    </div>
+                                    <div className={styles.draftActions}>
+                                      <Button
+                                        variant="outline"
+                                        size="compact"
+                                        onClick={() => openEditModal(workout)}
+                                      >
+                                        <EditIcon size={16} />
+                                        Edit
+                                      </Button>
+                                      <Button
+                                        variant="primary"
+                                        size="compact"
+                                        onClick={() => handlePublishWorkout(workout.id)}
+                                      >
+                                        Publish
+                                      </Button>
+                                      {permissions.canDeleteWorkouts && (
+                                        <Button
+                                          variant="ghost"
+                                          size="compact"
+                                          onClick={() => handleDeleteWorkout(workout.id)}
+                                        >
+                                          <DeleteIcon size={16} />
+                                          Delete
+                                        </Button>
+                                      )}
+                                    </div>
+                                  </div>
+                                </Card>
+                              ))}
+                            </div>
+                          );
+                        })()}
+                      </div>
+                    )}
+
+                    {manageFilter !== 'drafts' && (
+                    <>
                     {/* Desktop: Monthly Calendar View */}
                     <div className={styles.calendarDesktop}>
                       <div className={styles.calendarHeader}>
@@ -482,7 +604,9 @@ const CoachDashboard = () => {
                                 {week.map((day, dayIndex) => {
                                   const today = new Date();
                                   const isToday = day && isSameDay(day, today);
-                                  const dayWorkouts = day ? getWorkoutsForDate(day, workouts) : [];
+                                  const dayWorkouts = day
+                                    ? getWorkoutsForDate(day, workouts).filter((workout) => manageFilter !== 'published' || workout.status === 'published')
+                                    : [];
                                   const isOutOfMonth = day && day.getMonth() !== currentMonth.getMonth();
 
                                   return (
@@ -507,6 +631,9 @@ const CoachDashboard = () => {
                                                 }}
                                               >
                                                 <span className={styles.workoutCardTitle}>{workout.title}</span>
+                                                {workout.status === 'draft' && (
+                                                  <StatusBadge label="Draft" variant="warning" className={styles.workoutCardBadge} />
+                                                )}
                                                 <div className={styles.workoutCardMeta}>
                                                   <span className={styles.workoutCardType}>{workout.type.toUpperCase()}</span>
                                                   {workoutMuscleGroups[workout.id] && workoutMuscleGroups[workout.id].length > 0 && (
@@ -661,7 +788,7 @@ const CoachDashboard = () => {
                         {getWeekDays().map((day, index) => {
                           const today = new Date();
                           const isToday = isSameDay(day, today);
-                          const dayWorkouts = getWorkoutsForDate(day, workouts);
+                          const dayWorkouts = getWorkoutsForDate(day, workouts).filter((workout) => manageFilter !== 'published' || workout.status === 'published');
 
                           return (
                             <div
@@ -682,6 +809,9 @@ const CoachDashboard = () => {
                                     onClick={() => openEditModal(workout)}
                                   >
                                     <span className={styles.workoutCardTitle}>{workout.title}</span>
+                                    {workout.status === 'draft' && (
+                                      <StatusBadge label="Draft" variant="warning" className={styles.workoutCardBadge} />
+                                    )}
                                     <div className={styles.workoutCardMeta}>
                                       <span className={styles.workoutCardType}>{workout.type.toUpperCase()}</span>
                                       {workoutMuscleGroups[workout.id] && workoutMuscleGroups[workout.id].length > 0 && (
@@ -714,76 +844,10 @@ const CoachDashboard = () => {
                         })}
                       </div>
                     </div>
+                    </>
+                    )}
                   </>
                 )}
-              </div>
-            )}
-
-            {activeTab === 'drafts' && (
-              <div className={styles.tabPanel}>
-                <h2 className={styles.coachSectionHeading}>Draft Workouts</h2>
-                {(() => {
-                  const draftWorkouts = workouts.filter(w => w.status === 'draft');
-                  if (draftWorkouts.length === 0) {
-                    return (
-                      <Card variant="raised">
-                        <p>No draft workouts found.</p>
-                        <Button variant="primary" onClick={() => setActiveTab('create')}>
-                          Create New Workout
-                        </Button>
-                      </Card>
-                    );
-                  }
-                  return (
-                    <div className={styles.draftsList}>
-                      {draftWorkouts.map(workout => (
-                        <Card key={workout.id} variant="raised" hoverable>
-                          <div className={styles.draftItem}>
-                            <div className={styles.draftInfo}>
-                              <h3>{workout.title}</h3>
-                              <div className={styles.draftMeta}>
-                                <span className={styles.draftDate}>
-                                  {new Date(workout.date).toLocaleDateString('en-US', {
-                                    weekday: 'short',
-                                    month: 'short',
-                                    day: 'numeric'
-                                  })}
-                                </span>
-                                <span className={styles.draftType}>{workout.type.toUpperCase()}</span>
-                              </div>
-                              {workout.description && (
-                                <p className={styles.draftDescription}>{workout.description}</p>
-                              )}
-                            </div>
-                            <div className={styles.draftActions}>
-                              <Button
-                                variant="primary"
-                                size="compact"
-                                onClick={() => {
-                                  setEditingWorkout(workout);
-                                  setActiveTab('create');
-                                }}
-                              >
-                                <EditIcon size={16} />
-                                Edit
-                              </Button>
-                              {permissions.canDeleteWorkouts && (
-                                <Button
-                                  variant="ghost"
-                                  size="compact"
-                                  onClick={() => handleDeleteWorkout(workout.id)}
-                                >
-                                  <DeleteIcon size={16} />
-                                  Delete
-                                </Button>
-                              )}
-                            </div>
-                          </div>
-                        </Card>
-                      ))}
-                    </div>
-                  );
-                })()}
               </div>
             )}
 

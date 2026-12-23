@@ -1,8 +1,8 @@
 # Screen map: keep, merge or cut
 
-Recorded on 23 December 2026 from develop at `c718814`. This is a proposal for Alex to agree (decision D11, plan step 4.4). It changes no screen. Nothing in this list is cut or merged until he agrees.
+Recorded on 23 December 2026 from develop at `c718814`. Alex delegated decision D11 on 23 December 2026. All four simplifications are agreed and implemented on develop: `/dashboard` cut, owner Features tab cut, Admin View renamed to Workouts, and Draft workouts merged into Manage Workouts.
 
-Alex has not agreed this map.
+Alex has agreed this map.
 
 The three layers stay as they are: the NoSweat marketing site, each gym's website, and the signed-in area inside that gym. Favour cutting and merging over adding a screen.
 
@@ -16,7 +16,7 @@ Gym owners, before they sign up. Platform routes in `src/App.tsx`.
 | Log in | `/login` | Keep | Platform sign-in for owners. |
 | Sign up | `/signup` | Keep | Owner account creation. |
 | Onboarding: Your Details, Your Gym, Your gym is ready | `/onboarding` | Keep | Creates the gym. The ready step still mentions a 14-day trial; that waits for the gate (B.3 or F.2). |
-| Owner dashboard | `/dashboard` | Cut | This is the same `GymAdmin` screen as `/gym/:slug/gym-admin`, wrapped in the platform layout. After agreement, drop this second copy and send the owner to their gym's owner area. |
+| Owner dashboard | `/dashboard` | Cut | Implemented. `/dashboard` now sends a signed-in owner to `/gym/:slug/gym-admin`, a signed-in user with no gym to `/onboarding`, and a signed-out visitor to `/login`. |
 | Guide | `/guide` | Keep | Product features. |
 | Docs | `/docs` | Keep | Setup notes. |
 | Roadmap | `/roadmap` | Keep | Voting is already gone. |
@@ -82,7 +82,7 @@ Members, coaches and owners, inside the gym site.
 | --- | --- | --- | --- |
 | Owner area | `/gym/:slug/gym-admin` | Keep | One owner area. Members already live here (step 4.2). |
 | Getting Started | above the tabs | Keep | Checklist of real owner actions (step 4.1). Invite a coach opens the invite form on Members (step 4.8). Add your first class currently opens Settings, and Settings has no class editor. |
-| Features | tab | Cut | The site builder already has a Features accordion. After agreement, keep that one place to turn features on. |
+| Features | tab | Cut | Implemented. Feature toggles live only in the Site Builder Features accordion, including the Feature disable modal. |
 | Members | tab | Keep | Manage Members and Manage Staff. |
 | Pricing & Plans | tab | Keep | Day pass, membership plans, promo codes. |
 | Payments | tab | Keep | Connect Stripe. |
@@ -92,8 +92,8 @@ Members, coaches and owners, inside the gym site.
 | Site builder | `/gym/:slug/site-builder` | Keep | Live preview and branding. |
 | Builder sidebar | owner pages, not the coach dashboard | Keep | Same branding tools while walking the gym site. |
 | Builder accordions | Color Palette, Typography, Shape & Theme, Brand Assets, Features, Sections & Order, Hero, Hero Action Cards, Call to Action, About Content, About: Value Cards, Gallery, Footer, SEO & Sharing, Custom CSS | Keep | Site content. Opening one at a time is B.12 or F.5. |
-| Workouts (labelled Admin View) | `/gym/:slug/coach-dashboard` | Keep | Overview, Create Workout, Manage Workouts, Analytics. The owner menu still says Admin View and opens this page. After agreement, name it Workouts. |
-| Draft workouts | overview card, no tab in the bar | Merge | After agreement, list drafts on Manage Workouts. |
+| Workouts | `/gym/:slug/coach-dashboard` | Keep | Implemented. Overview, Create Workout, Manage Workouts, Analytics. The owner menu and page header say Workouts. The route stays `/gym/:slug/coach-dashboard`. |
+| Draft workouts | Manage Workouts | Merge | Implemented. Drafts are listed on Manage Workouts with a Draft badge. Owners can edit, publish and delete them there. The overview Drafts card opens Manage Workouts filtered to drafts. |
 | Workout editor modal | Create Workout | Keep | Build a workout. Whether the builder stays is decision D5. |
 | Movement picker | workout editor | Keep | Choose a movement. |
 | Workout summary drawer | workout editor | Keep | Review before save. |
@@ -112,4 +112,4 @@ Members, coaches and owners, inside the gym site.
 
 ## What this map does not do
 
-It does not change a route, tab or modal. Later Phase 4 steps (4.5 to 4.8) wait until Alex agrees this map, except where a later instruction says otherwise.
+The four D11 simplifications are implemented on develop. Later Phase 4 steps can follow this agreed map.

@@ -51,7 +51,7 @@ const GymAdminBuilder: React.FC = () => {
     { id: 'coaches', label: 'Coaches', locked: !hasCoachProfiles, visibleTo: ['admin', 'coach', 'member', 'public'] },
     { id: 'about', label: 'About', locked: false, visibleTo: ['admin', 'coach', 'member', 'public'] },
     { id: 'dashboard', label: 'Dashboard', locked: false, visibleTo: ['admin', 'member'] },
-    { id: 'coach-dashboard', label: 'Coach Dashboard', locked: false, visibleTo: ['admin', 'coach'] },
+    { id: 'coach-dashboard', label: 'Workouts', locked: false, visibleTo: ['admin', 'coach'] },
   ];
 
   const previewPages = allPreviewPages.filter((p) => p.visibleTo.includes(viewAsRole));
