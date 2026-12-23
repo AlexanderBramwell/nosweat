@@ -7,7 +7,6 @@ import { EditIcon, DeleteIcon } from '../components/common/Icons';
 import { SAMPLE_WORKOUT, generateSampleMonth } from '../data/sampleContent';
 import { WODEditorEnhanced } from '../components/WODEditor/WODEditorEnhanced';
 import { CoachAnalytics } from '../components/CoachAnalytics/CoachAnalytics';
-import { UserManagement } from '../components/UserManagement';
 import { workoutService } from '../services/workoutService';
 import { analyticsService } from '../services/analyticsService';
 import type { WorkoutDB, WorkoutFormData, MuscleGroup } from '../types';
@@ -60,7 +59,7 @@ const CoachDashboard = () => {
   const permissions = usePermissions();
   const isBuilder = useIsBuilder();
   const sampleData = useMemo(() => isBuilder ? generateSampleMonth() : null, [isBuilder]);
-  const [activeTab, setActiveTab] = useState<'overview' | 'create' | 'manage' | 'drafts' | 'analytics' | 'users' | 'staff'>(isBuilder ? 'manage' : 'overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'create' | 'manage' | 'drafts' | 'analytics'>(isBuilder ? 'manage' : 'overview');
   const [workouts, setWorkouts] = useState<WorkoutDB[]>(sampleData?.workouts ?? []);
   const [todaysWorkout, setTodaysWorkout] = useState<WorkoutDB | null>(sampleData?.workouts.find(w => w.date === new Date().toISOString().split('T')[0]) ?? null);
   const [editingWorkout, setEditingWorkout] = useState<WorkoutDB | null>(null);
@@ -333,22 +332,6 @@ const CoachDashboard = () => {
             >
               Analytics
             </button>
-            {permissions.canManageUsers && (
-              <>
-                <button
-                  className={`${styles.navigationTab} ${activeTab === 'users' ? styles.navigationTabActive : ''}`}
-                  onClick={() => setActiveTab('users')}
-                >
-                  Manage Members
-                </button>
-                <button
-                  className={`${styles.navigationTab} ${activeTab === 'staff' ? styles.navigationTabActive : ''}`}
-                  onClick={() => setActiveTab('staff')}
-                >
-                  Manage Staff
-                </button>
-              </>
-            )}
           </div>
 
           <div className={styles.tabPanelContainer}>
@@ -801,25 +784,6 @@ const CoachDashboard = () => {
                     </div>
                   );
                 })()}
-              </div>
-            )}
-
-            {activeTab === 'users' && (
-              <div className={styles.tabPanel}>
-                <UserManagement
-                  fixedRoleFilter="member"
-                  title="Member Management"
-                />
-              </div>
-            )}
-
-            {activeTab === 'staff' && (
-              <div className={styles.tabPanel}>
-                <UserManagement
-                  fixedRoleFilter={['staff', 'coach']}
-                  title="Staff Management"
-                  hideInvite
-                />
               </div>
             )}
 
