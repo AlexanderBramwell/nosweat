@@ -125,8 +125,8 @@ cp .env.example .env.local
 # Start with Docker (recommended — no local npm needed)
 ./scripts/dev.sh
 
-# Or use docker-compose directly
-docker-compose up --build
+# Or use Docker Compose directly
+docker compose up --build
 ```
 
 ### Development Servers
@@ -168,23 +168,27 @@ npm run db:push-data   # Push local data up to prod (gated, backs up first)
 
 ```bash
 # Start with hot reloading
-docker-compose up --build
+docker compose up --build
 
 # View logs
-docker-compose logs -f frontend
-docker-compose logs -f backend
+docker compose logs -f frontend
+docker compose logs -f backend
 
 # Stop
-docker-compose down
+docker compose down
 ```
 
 ### Production Mode
 
 ```bash
+# Load the public VITE_ values, then build and start the containers.
+set -a && source .env.local && set +a
 ./scripts/prod.sh
 # Frontend: http://localhost:8080 (nginx)
 # Backend: http://localhost:3001 (Express)
 ```
+
+Production Compose reads server secrets from `.env.local`. Nginx serves the built frontend and proxies `/api` to the backend container, so the browser can keep calling `/api` on the same origin.
 
 ### Docker Architecture
 
@@ -197,7 +201,7 @@ Both services mount the project directory for live reloading. Node modules live 
 
 > **Adding a dependency**: because `node_modules` is an anonymous volume that persists across rebuilds and shadows the image's copy, a plain `--build` won't pick up newly added packages. After changing `package.json`, run:
 > ```bash
-> docker-compose up -d --build --renew-anon-volumes
+> docker compose up -d --build --renew-anon-volumes
 > ```
 
 ---
@@ -705,7 +709,7 @@ Every change follows the same path: **`feature/*` → PR into `develop` → veri
 
 1. **Verify locally first** — exhaust everything that can be checked before review:
    - `npm run lint` (must be **0 errors**) and `npm run build` (must pass)
-   - `docker-compose up -d` and smoke-test affected endpoints (e.g. `curl -s 'localhost:3001/api/health?deep=1'`; hit each changed `/api/*` route and confirm the expected status codes)
+   - `docker compose up -d` and smoke-test affected endpoints (e.g. `curl -s 'localhost:3001/api/health?deep=1'`; hit each changed `/api/*` route and confirm the expected status codes)
    - DB changes: apply locally with `npx supabase migration up` and confirm
 2. **Open a PR into `develop`**: `gh pr create --base develop --head <branch>`. This runs CI (lint + build + anti-debt guardrails) and builds a **Vercel preview deployment**.
 3. **Verify on the preview** what can't be tested locally — load a gym site with DevTools open and watch for CSP errors, run a Stripe **test-mode** checkout end to end, and check fonts/images/auth. Fix forward on the same branch if anything breaks (no prod impact).

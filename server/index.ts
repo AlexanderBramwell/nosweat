@@ -126,7 +126,7 @@ app.use((err: Error, req: express.Request, res: express.Response, _next: express
   });
 });
 
-app.listen(PORT, () => {
+app.listen(Number(PORT), '0.0.0.0', () => {
   console.log(`🚀 API Server running on http://localhost:${PORT}`);
   console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
   console.log(`🔗 Frontend URL: ${process.env.VITE_APP_URL || 'http://localhost:5173'}`);
