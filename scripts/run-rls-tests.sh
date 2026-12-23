@@ -89,4 +89,7 @@ run_sql -f "$root/supabase/tests/gym_deletion.sql"
 echo "Running member self-delete (DP.4)"
 run_sql -f "$root/supabase/tests/member_self_delete.sql"
 
+echo "Running retention clean-up (DP.6)"
+run_sql -f "$root/supabase/tests/retention_cleanup.sql"
+
 echo "RLS tests T1 to T8 passed"

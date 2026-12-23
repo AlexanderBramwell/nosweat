@@ -507,7 +507,7 @@ Copy `.env.example` to `.env.local`. Every name below is read by the app, `api/`
 | `STRIPE_SECRET_KEY` | Stripe secret key. Test mode only |
 | `STRIPE_WEBHOOK_SECRET` | Verifies Stripe webhook signatures |
 | `RESEND_API_KEY` | Sends the marketing contact form. Auth mail does not use this key |
-| `CRON_SECRET` | Bearer token for `/api/cron/expire-trials`. The job refuses to run when this is unset |
+| `CRON_SECRET` | Bearer token for `/api/cron/expire-trials` and `/api/cron/purge-retention`. Each job refuses to run when this is unset |
 | `VERCEL_API_TOKEN` | Vercel API token for custom-domain add, verify and remove |
 | `VERCEL_PROJECT_ID` | Vercel project id used with that token |
 | `SENTRY_DSN` | Optional server error tracking |
