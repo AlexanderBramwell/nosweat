@@ -27,6 +27,12 @@ const GymAdmin: React.FC = () => {
   const [activeTab, setActiveTab] = useState<Tab>(
     TABS.includes(urlTab as Tab) ? (urlTab as Tab) : 'features'
   );
+  const [openCoachInvite, setOpenCoachInvite] = useState(false);
+
+  const showTab = (tab: Tab) => {
+    setActiveTab(tab);
+    setOpenCoachInvite(false);
+  };
 
   const paymentsConnected = gym?.stripe_account_status === 'active';
 
@@ -96,11 +102,12 @@ const GymAdmin: React.FC = () => {
           </div>
         </Link>
 
-        <GettingStarted onNavigateTab={(tab) => {
+        <GettingStarted onNavigateTab={(tab, options) => {
           if (tab === 'branding') {
             window.location.href = gymPath('/site-builder');
           } else {
             setActiveTab(tab as Tab);
+            setOpenCoachInvite(Boolean(options?.openInvite));
           }
         }} />
 
@@ -108,7 +115,7 @@ const GymAdmin: React.FC = () => {
           <button
             type="button"
             className={styles.paymentsAlert}
-            onClick={() => setActiveTab('payments')}
+            onClick={() => showTab('payments')}
           >
             <span className={styles.paymentsAlertIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -127,7 +134,7 @@ const GymAdmin: React.FC = () => {
         <div className={styles.adminTabBar}>
           <button
             className={`${styles.adminTab} ${activeTab === 'features' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('features')}
+            onClick={() => showTab('features')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -138,7 +145,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'members' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('members')}
+            onClick={() => showTab('members')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -152,7 +159,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'memberships' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('memberships')}
+            onClick={() => showTab('memberships')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -163,7 +170,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'payments' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('payments')}
+            onClick={() => showTab('payments')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -176,7 +183,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'settings' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('settings')}
+            onClick={() => showTab('settings')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -188,7 +195,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'billing' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('billing')}
+            onClick={() => showTab('billing')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -200,7 +207,7 @@ const GymAdmin: React.FC = () => {
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'data' ? styles.adminTabActive : ''}`}
-            onClick={() => setActiveTab('data')}
+            onClick={() => showTab('data')}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -220,11 +227,12 @@ const GymAdmin: React.FC = () => {
               <UserManagement
                 fixedRoleFilter="member"
                 title="Manage Members"
+                hideInvite
               />
               <UserManagement
                 fixedRoleFilter={['staff', 'coach']}
                 title="Manage Staff"
-                hideInvite
+                openInvite={openCoachInvite}
               />
             </>
           )}

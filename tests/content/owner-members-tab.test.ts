@@ -27,4 +27,5 @@ test('Getting Started sends invite and member steps to the Members tab', () => {
   const checklist = readFileSync(new URL('../../src/components/GymAdmin/GettingStarted.tsx', import.meta.url), 'utf8');
   assert.equal(checklist.includes("id: 'coach', label: 'Invite a coach'"), true);
   assert.equal(checklist.includes("tab: 'members'"), true);
+  assert.equal(checklist.includes('openInvite: true'), true);
 });

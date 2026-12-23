@@ -16,12 +16,15 @@ interface UserManagementProps {
   title?: string;
   /** Hide the invite user button */
   hideInvite?: boolean;
+  /** Open the invite form as soon as this list is shown */
+  openInvite?: boolean;
 }
 
 export const UserManagement: React.FC<UserManagementProps> = ({
   fixedRoleFilter,
   title = 'User Management',
-  hideInvite = false
+  hideInvite = false,
+  openInvite = false,
 }) => {
   const { gym } = useTenant();
   const permissions = usePermissions();
@@ -30,7 +33,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   const [filteredUsers, setFilteredUsers] = useState<UserProfile[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [showInviteForm, setShowInviteForm] = useState(false);
+  const [showInviteForm, setShowInviteForm] = useState(openInvite && !hideInvite);
   const [roleFilter, setRoleFilter] = useState<'all' | 'member' | 'staff' | 'coach' | 'admin'>(
     Array.isArray(fixedRoleFilter) ? 'all' : (fixedRoleFilter || 'all')
   );
@@ -71,6 +74,13 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   useEffect(() => {
     filterUsers();
   }, [users, roleFilter, searchQuery, fixedRoleFilter]);
+
+  useEffect(() => {
+    if (openInvite && !hideInvite) {
+      setShowInviteForm(true);
+      setInviteData((current) => ({ ...current, role: 'coach' }));
+    }
+  }, [openInvite, hideInvite]);
 
   const loadUsers = async () => {
     setIsLoading(true);
@@ -290,7 +300,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
         )}
       </div>
 
-      {showInviteForm && (
+      {showInviteForm && !hideInvite && (
         <Card variant="raised" className={styles.inviteForm}>
           <h3>Invite New User</h3>
           <form onSubmit={handleInviteUser}>
