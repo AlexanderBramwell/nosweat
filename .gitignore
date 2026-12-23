@@ -52,3 +52,6 @@ supabase/.tmp/
 
 # Storybook
 storybook-static
+
+# Visual regression diffs from a failed comparison
+tests/visual/diffs/
