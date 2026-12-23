@@ -17,10 +17,11 @@ test('the personal data map names the controller, the processor, and what gym de
   assert.equal(map.includes('gym-assets'), true);
   assert.equal(map.includes('Deleted for people in that gym.'), true);
   assert.equal(map.includes('Kept for tax.'), true);
-  assert.equal(map.includes('12 months after membership or activity ends'), true);
+  assert.equal(map.includes('Deleted after 12 months'), true);
   assert.equal(map.includes('6 years after the transaction date'), true);
-  assert.equal(map.includes('24 hours'), true);
-  assert.equal(map.includes('90 days'), true);
+  assert.equal(map.includes('Purged after 24 hours.'), true);
+  assert.equal(map.includes('Purged after 90 days.'), true);
+  assert.equal(map.includes('Deleted immediately on self-delete, owner delete, or gym delete'), true);
   assert.equal(map.includes('/api/cron/purge-retention'), true);
   assert.equal(map.includes('`delete_user`'), true);
 });
