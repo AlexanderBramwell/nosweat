@@ -10,10 +10,11 @@ interface ChecklistItem {
   label: string;
   completed: boolean;
   tab: string;
+  openInvite?: boolean;
 }
 
 interface GettingStartedProps {
-  onNavigateTab: (tab: string) => void;
+  onNavigateTab: (tab: string, options?: { openInvite?: boolean }) => void;
 }
 
 const GettingStarted: React.FC<GettingStartedProps> = ({ onNavigateTab }) => {
@@ -43,7 +44,7 @@ const GettingStarted: React.FC<GettingStartedProps> = ({ onNavigateTab }) => {
         { id: 'colors', label: 'Customise your brand colours', completed: brandColoursCustomised(branding), tab: 'branding' },
         { id: 'schedule', label: 'Add your first class', completed: ownerHasSetSchedule(schedule), tab: 'settings' },
         { id: 'payments', label: 'Set up payments to get paid', completed: gym.stripe_account_status === 'active', tab: 'payments' },
-        { id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'members' },
+        { id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'members', openInvite: true },
         { id: 'member', label: 'Add your first member', completed: (memberResult.count ?? 0) > 0, tab: 'members' },
       ]);
       setLoading(false);
@@ -59,7 +60,7 @@ const GettingStarted: React.FC<GettingStartedProps> = ({ onNavigateTab }) => {
 
   const handleSelect = (id: string) => {
     const item = items.find((i) => i.id === id);
-    if (item && !item.completed) onNavigateTab(item.tab);
+    if (item && !item.completed) onNavigateTab(item.tab, { openInvite: item.openInvite });
   };
 
   return (
