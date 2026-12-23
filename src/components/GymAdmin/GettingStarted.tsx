@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useTenant } from '../../contexts/TenantContext';
 import { supabase } from '../../lib/supabase';
+import { brandColoursCustomised, ownerHasSetSchedule } from '../../lib/gettingStarted';
 import { SectionNav } from '../common';
+import type { GymScheduleEntry } from '../../types/tenant';
 
 interface ChecklistItem {
   id: string;
@@ -24,15 +26,22 @@ const GettingStarted: React.FC<GettingStartedProps> = ({ onNavigateTab }) => {
 
     const checkProgress = async () => {
       const [scheduleResult, coachResult, memberResult] = await Promise.all([
-        supabase.from('gym_schedule').select('id', { count: 'exact', head: true }).eq('gym_id', gym.id),
+        supabase
+          .from('gym_schedule')
+          .select('day_of_week, start_time, class_name, max_capacity')
+          .eq('gym_id', gym.id),
         supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('gym_id', gym.id).eq('role', 'coach'),
         supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('gym_id', gym.id).eq('role', 'member'),
       ]);
 
+      const schedule = (scheduleResult.data ?? []) as Array<
+        Pick<GymScheduleEntry, 'day_of_week' | 'start_time' | 'class_name' | 'max_capacity'>
+      >;
+
       setItems([
         { id: 'logo', label: 'Upload your logo', completed: !!branding.logo_url, tab: 'branding' },
-        { id: 'colors', label: 'Customise your brand colours', completed: branding.color_accent !== '#111111', tab: 'branding' },
-        { id: 'schedule', label: 'Add your first class', completed: (scheduleResult.count ?? 0) > 0, tab: 'settings' },
+        { id: 'colors', label: 'Customise your brand colours', completed: brandColoursCustomised(branding), tab: 'branding' },
+        { id: 'schedule', label: 'Add your first class', completed: ownerHasSetSchedule(schedule), tab: 'settings' },
         { id: 'payments', label: 'Set up payments to get paid', completed: gym.stripe_account_status === 'active', tab: 'payments' },
         { id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'settings' },
         { id: 'member', label: 'Add your first member', completed: (memberResult.count ?? 0) > 0, tab: 'settings' },
