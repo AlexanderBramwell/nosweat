@@ -98,7 +98,7 @@ INSERT INTO storage.objects (bucket_id, name) VALUES
   ('gym-assets', 'd1a00000-0000-0000-0000-00000000000a/logo.png'),
   ('gym-assets', 'd1b00000-0000-0000-0000-00000000000b/logo.png');
 
--- delete_user still removes the profile row only. That gap is step DP.4.
+-- delete_user now removes the profile and the auth user, and keeps anonymised payments.
 DO $$
 DECLARE
   profile_left integer;
@@ -120,8 +120,8 @@ BEGIN
   IF profile_left <> 0 THEN
     RAISE EXCEPTION 'DP.2: delete_user left the profile row';
   END IF;
-  IF auth_left <> 1 THEN
-    RAISE EXCEPTION 'DP.2: delete_user removed the auth user; expected the auth user to remain';
+  IF auth_left <> 0 THEN
+    RAISE EXCEPTION 'DP.4: delete_user left the auth user';
   END IF;
 END $$;
 
