@@ -19,5 +19,5 @@ export const LoggedOut: Story = { parameters: { auth: null } };
 // Logged-in member: shows the user dropdown.
 export const LoggedInMember: Story = {};
 
-// Admin: dropdown also exposes Admin View / Coach View.
+// Admin: dropdown also exposes Workouts / Coach View.
 export const LoggedInAdmin: Story = { parameters: { auth: mockAdminUser } };

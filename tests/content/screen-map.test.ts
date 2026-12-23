@@ -5,16 +5,20 @@ import { test } from 'node:test';
 const map = readFileSync(new URL('../../docs/screen-map.md', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../../src/App.tsx', import.meta.url), 'utf8');
 
-test('the screen map covers the three layers and waits for Alex', () => {
-  assert.equal(map.includes('Alex has not agreed this map'), true);
-  assert.equal(map.includes('Alex has agreed this map'), false);
+test('the screen map covers the three layers and records the agreed D11 cuts', () => {
+  assert.equal(map.includes('Alex has agreed this map'), true);
+  assert.equal(map.includes('Alex has not agreed this map'), false);
+  assert.equal(map.includes('Alex delegated decision D11 on 23 December 2026'), true);
+  assert.equal(map.includes('`/dashboard` cut'), true);
+  assert.equal(map.includes('owner Features tab cut'), true);
+  assert.equal(map.includes('Admin View renamed to Workouts'), true);
+  assert.equal(map.includes('Draft workouts merged into Manage Workouts'), true);
   assert.equal(map.includes('## Marketing site'), true);
   assert.equal(map.includes('## Gym website'), true);
   assert.equal(map.includes('## Signed-in area'), true);
   assert.equal(map.includes('| Keep |'), true);
   assert.equal(map.includes('| Merge |'), true);
   assert.equal(map.includes('| Cut |'), true);
-  assert.equal(map.includes('Nothing in this list is cut or merged until he agrees'), true);
 });
 
 test('every route in App.tsx is named on the map', () => {
