@@ -57,7 +57,6 @@ test('dashboard tabs and the main modals are named on the map', () => {
     'Day pass modal',
     'Program modal',
     'Service booking modal',
-    'Coach Login',
     'Membership Overview',
   ];
   for (const name of names) {

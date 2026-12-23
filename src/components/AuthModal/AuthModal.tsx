@@ -21,11 +21,9 @@ interface AuthModalProps {
   initialMode?: 'login' | 'signup' | 'reset' | 'changePassword';
   initialError?: string;
   embedded?: boolean;
-  isCoachLogin?: boolean;
-  onCoachLoginClick?: () => void;
 }
 
-const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'login', initialError = '', embedded = false, isCoachLogin = false, onCoachLoginClick }) => {
+const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'login', initialError = '', embedded = false }) => {
   const { signup, resetPassword, loginWithOAuth, isAuthenticated, user } = useAuth();
   const { intent, updateStep } = useRegistrationIntent();
   const { gym } = useTenant();
@@ -309,28 +307,6 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
 
         // Set session using the tokens we got
         if (result.access_token && result.refresh_token) {
-          // If this is a coach login, verify the user is actually a coach
-          if (isCoachLogin) {
-            // Fetch the user's profile to check their role
-            const profileResponse = await fetch(
-              `${supabaseUrl}/rest/v1/profiles?id=eq.${result.user.id}&select=role`,
-              {
-                headers: {
-                  'apikey': supabaseKey,
-                  'Authorization': `Bearer ${result.access_token}`,
-                },
-              }
-            );
-
-            const profileData = await profileResponse.json();
-            const userRole = profileData?.[0]?.role;
-
-            if (userRole !== 'coach' && userRole !== 'admin') {
-              // Not a coach - reject the login
-              throw new Error('This login is for coaches only. Please use the regular login.');
-            }
-          }
-
           // Store in localStorage for Supabase to pick up
           const storageKey = defaultAuthStorageKey(supabaseUrl);
           localStorage.setItem(storageKey, JSON.stringify({
@@ -345,13 +321,6 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           setEmail('');
           setPassword('');
           setFailedAttempts(0);
-
-          // If coach login, redirect to coach view
-          if (isCoachLogin) {
-            onClose();
-            window.location.href = gymPath('/coach-view');
-            return;
-          }
 
           // Check if there's a registration intent before closing/reloading
           if (intent) {
@@ -407,7 +376,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
             window.location.href = gymPath('/gym-admin');
             return;
           }
-          if (role === 'coach') {
+          if (role === 'coach' || role === 'staff') {
             window.location.href = gymPath('/coach-view');
           } else {
             window.location.href = gymPath('/dashboard');
@@ -770,33 +739,11 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
             {mode === 'reset' && 'Reset Password'}
           </h2>
           <p className={m.modalSubtitle}>
-            {mode === 'login' && 'Sign in to access your member dashboard'}
+            {mode === 'login' && 'Sign in to your account at this gym'}
             {mode === 'signup' && `Join ${gym?.name || 'our gym'} and start your fitness journey`}
             {mode === 'reset' && 'Enter your email to receive a password reset link'}
           </p>
         </div>
-
-        {isCoachLogin && (
-          <div className={styles.coachBanner}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-            <span>Coach Login</span>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className={m.modalForm}>
           {/* Honeypot field - hidden from users, visible to bots */}
@@ -971,32 +918,6 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
         )}
 
         <div className={styles.authModalFooter}>
-          {mode === 'login' && !isCoachLogin && onCoachLoginClick && (
-            <button
-              type="button"
-              onClick={onCoachLoginClick}
-              className={styles.coachLoginLink}
-              disabled={isLoading}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-              Coach Login
-            </button>
-          )}
           {mode === 'signup' && (
             <p className={styles.switchText}>
               Already have an account?{' '}

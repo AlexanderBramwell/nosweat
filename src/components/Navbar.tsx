@@ -64,7 +64,6 @@ const Navbar: React.FC = () => {
   const [activeSection, setActiveSection] = useState('');
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false);
   const [isNavDropdownOpen, setIsNavDropdownOpen] = useState(false);
-  const [isCoachLogin, setIsCoachLogin] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -399,7 +398,6 @@ const Navbar: React.FC = () => {
           ) : (
             <div className={styles.authActions}>
               <button className={styles.signInAction} onClick={() => {
-                setIsCoachLogin(false);
                 openAuthModal();
               }}>
                 Sign In
@@ -583,13 +581,6 @@ const Navbar: React.FC = () => {
         onClose={closeAuthModal}
         initialMode={authModalMode}
         initialError={authModalInitialError}
-        isCoachLogin={isCoachLogin}
-        onCoachLoginClick={() => {
-          setIsCoachLogin(true);
-          setIsAuthModalOpen(false);
-          // Reopen modal with coach login flag
-          setTimeout(() => setIsAuthModalOpen(true), 100);
-        }}
       />
     </div>
   );

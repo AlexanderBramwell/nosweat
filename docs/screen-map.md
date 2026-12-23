@@ -43,7 +43,7 @@ Visitors and members of that gym. The gym shell is `/gym/:slug/*`. Paths below s
 | Reset password | `/gym/:slug/reset-password` | Keep | After a reset mail. |
 | Booking confirmation | `/gym/:slug/booking-confirmation` | Keep | After a day pass. |
 | Gym not found | unknown slug | Keep | Clear error when the gym is missing. |
-| Sign-in modal: login, create account, reset, change password, Account Created Successfully | gym navbar | Keep | One form. The Coach Login label is step 4.5, not this map. The success screen with three next steps is step 4.7. |
+| Sign-in modal: login, create account, reset, change password, Account Created Successfully | gym navbar | Keep | One form for every role. The success screen with three next steps is step 4.7. |
 | Free trial modal | home and schedule | Keep | Trial booking. |
 | Day pass modal and day pass payment | home and schedule | Keep | Drop-in purchase. |
 | Program modal | home programs | Keep | Program detail. |
