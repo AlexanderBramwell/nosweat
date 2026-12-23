@@ -624,7 +624,7 @@ const Onboarding = () => {
                 nosweat.fitness/gym/{slug}
               </div>
               <a
-                href="/dashboard"
+                href={`/gym/${slug}/gym-admin`}
                 className={styles.visitButton}
               >
                 Go to Dashboard

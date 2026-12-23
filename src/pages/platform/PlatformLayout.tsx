@@ -1,6 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
 import { supabase } from '../../lib/supabase';
+import { ownerHomePath } from '../../lib/ownerHomePath';
 import { useDismiss } from '../../hooks/useDismiss';
 import Logo from '../../components/common/Logo';
 import styles from './PlatformLayout.module.scss';
@@ -138,6 +139,7 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
   const isHomePage = location.pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [ownerPath, setOwnerPath] = useState('/onboarding');
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -169,12 +171,16 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         setIsLoggedIn(true);
+        setOwnerPath(await ownerHomePath());
       }
     };
     checkSession();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setIsLoggedIn(!!session?.user);
+      if (session?.user) {
+        void ownerHomePath().then(setOwnerPath);
+      }
     });
 
     return () => subscription.unsubscribe();
@@ -225,7 +231,7 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
             />
             {isLoggedIn ? (
               <>
-                <Link to="/dashboard" className={styles.navLinkPrimary}>
+                <Link to={ownerPath} className={styles.navLinkPrimary}>
                   Dashboard
                 </Link>
                 <button onClick={handleLogout} className={styles.navLogout}>
@@ -296,7 +302,7 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
 
           {isLoggedIn ? (
             <>
-              <Link to="/dashboard" className={styles.mobileLinkPrimary}>
+              <Link to={ownerPath} className={styles.mobileLinkPrimary}>
                 Dashboard
               </Link>
               <button onClick={handleLogout} className={styles.mobileLink}>

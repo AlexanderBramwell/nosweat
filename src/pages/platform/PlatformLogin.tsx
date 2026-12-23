@@ -48,8 +48,8 @@ const PlatformLogin = () => {
       }
 
       if (gyms && gyms.slug) {
-        // User owns a gym, redirect to their platform dashboard
-        navigate('/dashboard');
+        // User owns a gym, send them to that gym's owner area.
+        navigate(`/gym/${gyms.slug}/gym-admin`);
       } else {
         // User doesn't own a gym, redirect to onboarding
         navigate('/onboarding');

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant, useGymPath } from '../contexts/TenantContext';
 import { Container } from '../components/common';
-import FeatureTogglePanel from '../components/GymAdmin/FeatureTogglePanel';
 import MembershipsPanel from '../components/GymAdmin/MembershipsPanel';
 import GymSettings from '../components/GymAdmin/GymSettings';
 import DataManagement from '../components/GymAdmin/DataManagement';
@@ -14,7 +13,7 @@ import { UserManagement } from '../components/UserManagement';
 import { DEMO_GYM_SLUG } from '../config/demo';
 import styles from './GymAdmin.module.scss';
 
-const TABS = ['features', 'members', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
+const TABS = ['members', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
 type Tab = (typeof TABS)[number];
 
 const GymAdmin: React.FC = () => {
@@ -25,7 +24,7 @@ const GymAdmin: React.FC = () => {
   // honour a valid tab from the URL on first render.
   const urlTab = new URLSearchParams(window.location.search).get('tab');
   const [activeTab, setActiveTab] = useState<Tab>(
-    TABS.includes(urlTab as Tab) ? (urlTab as Tab) : 'features'
+    TABS.includes(urlTab as Tab) ? (urlTab as Tab) : 'members'
   );
   const [openCoachInvite, setOpenCoachInvite] = useState(false);
 
@@ -133,17 +132,6 @@ const GymAdmin: React.FC = () => {
 
         <div className={styles.adminTabBar}>
           <button
-            className={`${styles.adminTab} ${activeTab === 'features' ? styles.adminTabActive : ''}`}
-            onClick={() => showTab('features')}
-          >
-            <span className={styles.adminTabIcon}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
-            </span>
-            <span>Features</span>
-          </button>
-          <button
             className={`${styles.adminTab} ${activeTab === 'members' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('members')}
           >
@@ -221,7 +209,6 @@ const GymAdmin: React.FC = () => {
         </div>
 
         <div className={styles.adminTabContent}>
-          {activeTab === 'features' && <FeatureTogglePanel />}
           {activeTab === 'members' && (
             <>
               <UserManagement

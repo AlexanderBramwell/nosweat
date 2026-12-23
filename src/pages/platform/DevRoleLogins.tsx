@@ -26,7 +26,7 @@ const ROLES: DevRole[] = [
     label: 'Owner',
     email: envValue(import.meta.env.VITE_DEV_LOGIN_OWNER_EMAIL),
     password: envValue(import.meta.env.VITE_DEV_LOGIN_OWNER_PASSWORD),
-    path: '/dashboard',
+    path: `/gym/${GYM_SLUG}/gym-admin`,
   },
   {
     key: 'coach',

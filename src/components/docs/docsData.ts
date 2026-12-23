@@ -107,7 +107,7 @@ export const DOCS_SECTIONS: DocsSection[] = [
           'Every feature is included in your plan. Toggle features on or off to control what appears on your site.',
         illustrationKey: 'toggles',
         steps: [
-          { text: 'Open the Admin panel and navigate to "Features".' },
+          { text: 'Open the Site Builder and expand the Features accordion.' },
           { text: 'You\'ll see a list of all available features with toggle switches.' },
           {
             text: 'Flip a toggle to enable or disable a feature.',

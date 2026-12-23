@@ -1,43 +1,22 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { supabase } from '../../lib/supabase';
-import { TenantProvider } from '../../contexts/TenantContext';
-import { AuthProvider } from '../../contexts/AuthContext';
-import GymAdmin from '../GymAdmin';
+import { useEffect, useState } from 'react';
+import { Navigate } from 'react-router-dom';
+import { ownerHomePath } from '../../lib/ownerHomePath';
 import styles from './PlatformDashboard.module.scss';
 
 const PlatformDashboard = () => {
-  const navigate = useNavigate();
-  const [slug, setSlug] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [to, setTo] = useState<string | null>(null);
 
   useEffect(() => {
-    const resolveGym = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        navigate('/login');
-        return;
-      }
-
-      const { data: gym, error: gymError } = await supabase
-        .from('gyms')
-        .select('slug')
-        .eq('owner_id', user.id)
-        .single();
-
-      if (gymError || !gym) {
-        navigate('/onboarding');
-        return;
-      }
-
-      setSlug(gym.slug);
-      setLoading(false);
+    let cancelled = false;
+    void ownerHomePath().then((path) => {
+      if (!cancelled) setTo(path);
+    });
+    return () => {
+      cancelled = true;
     };
+  }, []);
 
-    resolveGym();
-  }, [navigate]);
-
-  if (loading || !slug) {
+  if (!to) {
     return (
       <div className={styles.platformDashLoadingState}>
         <div className={styles.platformDashLoadingStateSpinner}>
@@ -48,15 +27,7 @@ const PlatformDashboard = () => {
     );
   }
 
-  return (
-    <TenantProvider initialSlug={slug}>
-      <AuthProvider>
-        <div className={styles.dashboardWrapper}>
-          <GymAdmin />
-        </div>
-      </AuthProvider>
-    </TenantProvider>
-  );
+  return <Navigate to={to} replace />;
 };
 
 export default PlatformDashboard;
