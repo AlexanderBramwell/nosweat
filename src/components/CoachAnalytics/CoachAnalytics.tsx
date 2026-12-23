@@ -403,25 +403,9 @@ export const CoachAnalytics: React.FC = () => {
                           <h3>Programming Health</h3>
                         </div>
                         <div className={styles.healthContent}>
-                          <div className={styles.scoreCard}>
-                            <div className={styles.scoreHeader}>
-                              <span className={styles.scoreLabel}>Balance</span>
-                            </div>
-                            <div className={styles.scoreBar}>
-                              <div className={`${styles.scoreBarFill} ${styles.balanceBar}`} style={{ width: '78%' }} />
-                            </div>
-                            <span className={styles.scoreValue}>78%</span>
-                          </div>
-                          <div className={styles.scoreCard}>
-                            <div className={styles.scoreHeader}>
-                              <span className={styles.scoreLabel}>Variety</span>
-                              <span className={styles.scoreSubtext}>10 unique</span>
-                            </div>
-                            <div className={styles.scoreBar}>
-                              <div className={`${styles.scoreBarFill} ${styles.varietyBar}`} style={{ width: '65%' }} />
-                            </div>
-                            <span className={styles.scoreValue}>65%</span>
-                          </div>
+                          <span className={styles.scoreSubtext}>
+                            Balance and variety scores appear once you have workouts.
+                          </span>
                         </div>
                       </div>
 
