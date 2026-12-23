@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTenant } from '../../contexts/TenantContext';
+import { getAccessToken } from '../../lib/auth';
 import { Button } from '../common';
 import { checkPasswordCompromised, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import styles from './ProfileSettings.module.scss';
@@ -26,6 +27,8 @@ const ProfileSettings: React.FC = () => {
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [isCheckingPassword, setIsCheckingPassword] = useState(false);
   const [passwordCompromised, setPasswordCompromised] = useState<{ compromised: boolean; count?: number } | null>(null);
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
 
   const passwordRequirements = validatePassword(newPassword);
   const passwordStrength = newPassword ? calculatePasswordStrength(newPassword) : null;
@@ -88,6 +91,34 @@ const ProfileSettings: React.FC = () => {
       setPasswordError(err instanceof Error ? err.message : 'Failed to change password');
     } finally {
       setIsPasswordLoading(false);
+    }
+  };
+
+  const handleDownloadData = async () => {
+    setExportError('');
+    setIsExporting(true);
+    try {
+      const token = await getAccessToken();
+      const response = await fetch('/api/members/export-data', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(typeof body.error === 'string' ? body.error : 'Failed to download your data');
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'my-data.json';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (downloadError) {
+      setExportError(downloadError instanceof Error ? downloadError.message : 'Failed to download your data');
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -411,6 +442,27 @@ const ProfileSettings: React.FC = () => {
           </Button>
         </div>
       </form>
+
+      <div className={styles.profileSectionDivider} />
+
+      <div className={styles.profileSection}>
+        <h3 className={styles.profileSectionTitle}>Your data</h3>
+        <p className={styles.helpText}>
+          Download a copy of your profile, bookings, memberships and payments.
+          The file includes only your own data.
+        </p>
+        {exportError && <div className={styles.profileError}>{exportError}</div>}
+        <div className={styles.profileFormActions}>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isExporting}
+            onClick={handleDownloadData}
+          >
+            {isExporting ? 'Preparing download...' : 'Download my data'}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };
