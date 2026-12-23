@@ -62,7 +62,7 @@ async function prepareStory(page, origin, storyId) {
   // Theme fonts load from Google Fonts after first paint. Screenshots change
   // if they are taken against the fallback face.
   await page.waitForFunction(() => {
-    const links = [...document.querySelectorAll('link[href*="fonts.googleapis.com"]')];
+        const links = [...document.querySelectorAll('link[rel="stylesheet"][href*="fonts.googleapis.com"]')];
     if (links.length === 0) return false;
     return links.every((link) => {
       try {
@@ -72,7 +72,11 @@ async function prepareStory(page, origin, storyId) {
       }
     }) && document.fonts.status === 'loaded';
   }, { timeout: 20000 });
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await document.fonts.load('400 16px Inter');
+    await document.fonts.load('800 22px Inter');
+    await document.fonts.ready;
+  });
   await page.evaluate(async () => {
     const images = [...document.images];
     for (const image of images) image.loading = 'eager';

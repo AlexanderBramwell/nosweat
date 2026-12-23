@@ -82,7 +82,7 @@ test('the stored ratchet lists 49 failing story IDs and CI runs it on the existi
 
 test('the axe runner waits for theme fonts before measuring contrast', () => {
   const runner = readFileSync(new URL('../../scripts/run-axe.mjs', import.meta.url), 'utf8');
-  assert.equal(runner.includes('fonts.googleapis.com'), true);
+  assert.equal(runner.includes('link[rel="stylesheet"][href*="fonts.googleapis.com"]'), true);
   assert.equal(runner.includes('document.fonts.ready'), true);
   assert.equal(runner.includes('animation: none'), true);
 });

@@ -98,8 +98,11 @@ test('CI screenshots Storybook stories on the existing e2e job and waits for the
   assert.equal(workflow.includes('name: Anti-tech-debt guardrails'), true);
   assert.equal(workflow.includes('name: RLS tests T1 to T8'), true);
   assert.equal(workflow.includes('name: Role seed on disposable Postgres'), true);
-  assert.equal(runner.includes('fonts.googleapis.com'), true);
+  const previewHead = readFileSync(new URL('../../.storybook/preview-head.html', import.meta.url), 'utf8');
+  assert.equal(runner.includes('link[rel="stylesheet"][href*="fonts.googleapis.com"]'), true);
   assert.equal(runner.includes('document.fonts.ready'), true);
+  assert.equal(runner.includes('16px Inter'), true);
+  assert.equal(previewHead.includes('family=Inter'), true);
   assert.equal(runner.includes('setFixedTime'), true);
   assert.equal(runner.includes('iframe'), true);
   assert.equal(manifest.stories.length > 0, true);
