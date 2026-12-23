@@ -3,32 +3,6 @@
 // Body, header, title, subtitle, form, fieldGroup, fieldLabel, input, error, success
 // are now shared via modalStyles from common/Modal/Modal.module.scss
 
-.coachBanner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem 1.5rem;
-  background: linear-gradient(135deg, rgba(var(--color-secondary-rgb), 0.15) 0%, rgba(var(--color-secondary-rgb), 0.1) 100%);
-  border: 2px solid rgba(var(--color-secondary-rgb), 0.3);
-  border-radius: 12px;
-  margin-top: 1.5rem;
-
-  svg {
-    color: var(--color-accent);
-    flex-shrink: 0;
-  }
-
-  span {
-    @include header;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--color-accent);
-    letter-spacing: 0.5px;
-  }
-}
-
-
 .honeypot {
   position: absolute;
   left: -9999px;
@@ -339,41 +313,6 @@
 .authModalFooter {
   text-align: center;
   padding-top: 1rem;
-}
-
-.coachLoginLink {
-  @include body;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.75rem;
-  margin-top: 1rem;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  color: var(--color-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-
-  &:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.2);
-    color: var(--color-primary);
-  }
-
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
 }
 
 .switchText {

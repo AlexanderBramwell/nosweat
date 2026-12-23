@@ -16,4 +16,3 @@ type Story = StoryObj<typeof meta>;
 export const Login: Story = { args: { initialMode: 'login' } };
 export const Signup: Story = { args: { initialMode: 'signup' } };
 export const ResetPassword: Story = { args: { initialMode: 'reset' } };
-export const CoachLogin: Story = { args: { initialMode: 'login', isCoachLogin: true } };
