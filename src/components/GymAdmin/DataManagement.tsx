@@ -6,47 +6,8 @@ import { supabase } from '../../lib/supabase';
 import { authFetch } from '../../lib/auth';
 import { Card } from '../common';
 import Modal from '../common/Modal/Modal';
+import { EXPORT_TABLES, convertToCSV, gymExportFilter, rowsForGym } from '../../lib/gymExport';
 import styles from './DataManagement.module.scss';
-
-// Tables to export, keyed by display name
-const EXPORT_TABLES = [
-  { table: 'gyms', label: 'Gym Info', idColumn: 'id' },
-  { table: 'gym_branding', label: 'Branding', idColumn: 'gym_id' },
-  { table: 'gym_features', label: 'Features', idColumn: 'gym_id' },
-  { table: 'gym_programs', label: 'Programs', idColumn: 'gym_id' },
-  { table: 'gym_schedule', label: 'Schedule', idColumn: 'gym_id' },
-  { table: 'gym_stats', label: 'Stats', idColumn: 'gym_id' },
-  { table: 'gym_memberships', label: 'Memberships', idColumn: 'gym_id' },
-  { table: 'gym_feature_billing', label: 'Feature Billing', idColumn: 'gym_id' },
-  { table: 'profiles', label: 'Members', idColumn: 'gym_id' },
-  { table: 'bookings', label: 'Bookings', idColumn: 'gym_id' },
-  { table: 'workout_bookings', label: 'Workout Bookings', idColumn: 'gym_id' },
-  { table: 'workouts', label: 'Workouts', idColumn: 'gym_id' },
-  { table: 'payments', label: 'Payments', idColumn: 'gym_id' },
-  { table: 'trial_memberships', label: 'Trial Memberships', idColumn: 'gym_id' },
-  { table: 'coach_services', label: 'Coach Services', idColumn: 'gym_id' },
-  { table: 'service_bookings', label: 'Service Bookings', idColumn: 'gym_id' },
-  { table: 'stripe_customers', label: 'Stripe Customers', idColumn: 'gym_id' },
-] as const;
-
-function escapeCSVField(value: unknown): string {
-  if (value === null || value === undefined) return '';
-  const str = typeof value === 'object' ? JSON.stringify(value) : String(value);
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
-}
-
-function convertToCSV(rows: Record<string, unknown>[]): string {
-  if (rows.length === 0) return '';
-  const headers = Object.keys(rows[0]);
-  const headerLine = headers.map(escapeCSVField).join(',');
-  const dataLines = rows.map(row =>
-    headers.map(h => escapeCSVField(row[h])).join(',')
-  );
-  return [headerLine, ...dataLines].join('\n');
-}
 
 function downloadCSV(filename: string, csvContent: string) {
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -82,22 +43,20 @@ const DataManagement: React.FC = () => {
     let exportedCount = 0;
 
     try {
-      for (const { table, label, idColumn } of EXPORT_TABLES) {
+      for (const { table, label } of EXPORT_TABLES) {
         setExportProgress(`Exporting ${label}...`);
 
-        const query = idColumn === 'id'
-          ? supabase.from(table).select('*').eq('id', gym.id)
-          : supabase.from(table).select('*').eq('gym_id', gym.id);
-
-        const { data, error } = await query;
+        const filter = gymExportFilter(table, gym.id);
+        const { data, error } = await supabase.from(table).select('*').eq(filter.column, filter.value);
 
         if (error) {
           console.error(`Error exporting ${table}:`, error);
           continue;
         }
 
-        if (data && data.length > 0) {
-          const csv = convertToCSV(data);
+        const ownRows = rowsForGym(table, (data || []) as Record<string, unknown>[], gym.id);
+        if (ownRows.length > 0) {
+          const csv = convertToCSV(ownRows);
           downloadCSV(`${gym.slug}_${table}.csv`, csv);
           exportedCount++;
           // Small delay between downloads so the browser doesn't block them
@@ -161,12 +120,14 @@ const DataManagement: React.FC = () => {
       <Card className={styles.dataSection}>
         <h2 className={styles.dataSectionTitle}>Export Data</h2>
         <p className={styles.dataSectionDescription}>
-          Download all your gym data as CSV files. Each table (members, bookings,
-          payments, etc.) is exported as a separate file.
+          Download this gym's data as CSV files. Each table is exported as a
+          separate file, and only this gym's rows are included.
         </p>
         <p className={styles.tableList}>
           Includes: gym info, branding, features, programs, schedule, stats,
-          memberships, members, bookings, workouts, payments, and coach services.
+          memberships, promo codes, members, bookings, workouts, payments,
+          trial memberships, coach services, service bookings, Stripe customers,
+          and member subscriptions. Sign-in accounts are not exported.
         </p>
         <button
           className={styles.exportButton}

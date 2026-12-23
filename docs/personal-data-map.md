@@ -1,6 +1,6 @@
 # Personal data map
 
-Recorded on 23 December 2026 from the tables, storage bucket and auth records on develop. Step DP.2 updated what gym deletion removes.
+Recorded on 23 December 2026 from the tables, storage bucket and auth records on develop. Step DP.2 updated what gym deletion removes. Step DP.8 updated the owner CSV export.
 
 For a member's data the gym is the controller and NoSweat is the processor. NoSweat is the controller only for a gym owner's own account data.
 
@@ -55,3 +55,9 @@ The owner Data tab calls `/api/gyms/delete`. That endpoint checks the owner, the
 A signed-in member can delete their own account from Profile Settings. `POST /api/members/delete-account` checks the session, then `remove_person_data` (`supabase/migrations/103_member_self_delete.sql`) removes that person's profile, bookings, memberships and auth user, and anonymises their payment rows. A gym owner who still owns a gym is refused and pointed to gym deletion on the Data tab.
 
 `delete_user` now uses the same cleanup, so an owner deleting someone in their gym also removes the auth user.
+
+## What the owner export includes
+
+The owner Data tab exports every gym-owned table in the list above as a CSV file, scoped to that gym: `gyms`, `gym_branding`, `gym_features`, `gym_feature_billing`, `gym_programs`, `gym_stats`, `gym_memberships`, `gym_schedule`, `gym_promo_codes`, `profiles`, `bookings`, `workout_bookings`, `workouts`, `payments`, `trial_memberships`, `coach_services`, `service_bookings`, `stripe_customers` and `member_subscriptions`.
+
+`auth.users` is not exported, because it holds password hashes. `feature_votes`, `rate_limits` and `stripe_webhook_events` are not tied to one gym, so they are not in that export. CSV cells that start with `=`, `+`, `-` or `@` are prefixed so a spreadsheet does not treat them as formulas.
