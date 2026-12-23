@@ -1,4 +1,5 @@
 import { useState, useEffect, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant } from '../contexts/TenantContext';
 import { BrandingOverrideOnly } from '../contexts/BrandingOverrideContext';
@@ -62,9 +63,12 @@ function useRootPreviewTheme(draftBranding: Partial<GymBranding> | null) {
 const Layout = ({ children }: LayoutProps) => {
   const { user } = useAuth();
   const { isDemoGym } = useTenant();
+  const location = useLocation();
   // On the demo/example gym, show the clean visitor experience (with the demo
-  // banner) rather than the owner's editing sidebar.
-  const showBuilder = user?.role === 'admin' && !isDemoGym;
+  // banner) rather than the owner's editing sidebar. The coach dashboard is
+  // for workouts, so the site-builder sidebar stays off that screen.
+  const onCoachDashboard = location.pathname.includes('/coach-dashboard');
+  const showBuilder = user?.role === 'admin' && !isDemoGym && !onCoachDashboard;
   const [draftBranding, setDraftBranding] = useState<Partial<GymBranding> | null>(null);
 
   useRootPreviewTheme(showBuilder ? draftBranding : null);

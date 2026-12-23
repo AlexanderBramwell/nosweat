@@ -10,10 +10,11 @@ import DataManagement from '../components/GymAdmin/DataManagement';
 import GettingStarted from '../components/GymAdmin/GettingStarted';
 import PlatformBillingPanel from '../components/GymAdmin/PlatformBillingPanel';
 import StripeConnectPanel from '../components/GymAdmin/StripeConnectPanel';
+import { UserManagement } from '../components/UserManagement';
 import { DEMO_GYM_SLUG } from '../config/demo';
 import styles from './GymAdmin.module.scss';
 
-const TABS = ['features', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
+const TABS = ['features', 'members', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
 type Tab = (typeof TABS)[number];
 
 const GymAdmin: React.FC = () => {
@@ -136,6 +137,20 @@ const GymAdmin: React.FC = () => {
             <span>Features</span>
           </button>
           <button
+            className={`${styles.adminTab} ${activeTab === 'members' ? styles.adminTabActive : ''}`}
+            onClick={() => setActiveTab('members')}
+          >
+            <span className={styles.adminTabIcon}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span>Members</span>
+          </button>
+          <button
             className={`${styles.adminTab} ${activeTab === 'memberships' ? styles.adminTabActive : ''}`}
             onClick={() => setActiveTab('memberships')}
           >
@@ -200,6 +215,19 @@ const GymAdmin: React.FC = () => {
 
         <div className={styles.adminTabContent}>
           {activeTab === 'features' && <FeatureTogglePanel />}
+          {activeTab === 'members' && (
+            <>
+              <UserManagement
+                fixedRoleFilter="member"
+                title="Manage Members"
+              />
+              <UserManagement
+                fixedRoleFilter={['staff', 'coach']}
+                title="Manage Staff"
+                hideInvite
+              />
+            </>
+          )}
           {activeTab === 'memberships' && <MembershipsPanel />}
           {activeTab === 'payments' && <StripeConnectPanel />}
           {activeTab === 'settings' && <GymSettings />}

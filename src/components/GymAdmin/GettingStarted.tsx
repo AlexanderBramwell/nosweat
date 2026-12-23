@@ -43,8 +43,8 @@ const GettingStarted: React.FC<GettingStartedProps> = ({ onNavigateTab }) => {
         { id: 'colors', label: 'Customise your brand colours', completed: brandColoursCustomised(branding), tab: 'branding' },
         { id: 'schedule', label: 'Add your first class', completed: ownerHasSetSchedule(schedule), tab: 'settings' },
         { id: 'payments', label: 'Set up payments to get paid', completed: gym.stripe_account_status === 'active', tab: 'payments' },
-        { id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'settings' },
-        { id: 'member', label: 'Add your first member', completed: (memberResult.count ?? 0) > 0, tab: 'settings' },
+        { id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'members' },
+        { id: 'member', label: 'Add your first member', completed: (memberResult.count ?? 0) > 0, tab: 'members' },
       ]);
       setLoading(false);
     };
