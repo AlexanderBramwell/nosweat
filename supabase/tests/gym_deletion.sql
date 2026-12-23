@@ -1,5 +1,6 @@
--- DP.1: delete a gym on a throwaway Postgres and record what is left.
--- This records today's behaviour. It does not change delete_gym_data.
+-- DP.2: delete a gym on a throwaway Postgres and check what remains.
+-- Member profiles, auth users and gym-assets files must go.
+-- Anonymised payment records stay for tax.
 
 INSERT INTO auth.users (id, email, raw_user_meta_data) VALUES
   ('d1000000-0000-0000-0000-0000000000a1', 'delete-owner-a@example.com', '{"name":"Owner A"}'),
@@ -46,7 +47,7 @@ VALUES (
 );
 
 INSERT INTO public.payments (
-  user_id, stripe_payment_intent_id, stripe_customer_id, amount, status, payment_type, gym_id
+  user_id, stripe_payment_intent_id, stripe_customer_id, amount, status, payment_type, gym_id, payment_method_id, metadata
 ) VALUES (
   'd1000000-0000-0000-0000-0000000000a2',
   'pi_delete_a',
@@ -54,7 +55,9 @@ INSERT INTO public.payments (
   1000,
   'succeeded',
   'day-pass',
-  'd1a00000-0000-0000-0000-00000000000a'
+  'd1a00000-0000-0000-0000-00000000000a',
+  'pm_delete_a',
+  '{"email":"delete-member-a@example.com"}'
 );
 
 INSERT INTO public.stripe_customers (user_id, stripe_customer_id, gym_id)
@@ -91,11 +94,11 @@ VALUES (
   'd1a00000-0000-0000-0000-00000000000a'
 );
 
-INSERT INTO storage.objects (bucket_id, name)
-VALUES ('gym-assets', 'd1a00000-0000-0000-0000-00000000000a/logo.png');
+INSERT INTO storage.objects (bucket_id, name) VALUES
+  ('gym-assets', 'd1a00000-0000-0000-0000-00000000000a/logo.png'),
+  ('gym-assets', 'd1b00000-0000-0000-0000-00000000000b/logo.png');
 
--- delete_user removes the profile row only. Run this on gym B so gym A's
--- deletion check still has its member profile.
+-- delete_user still removes the profile row only. That gap is step DP.4.
 DO $$
 DECLARE
   profile_left integer;
@@ -115,13 +118,11 @@ BEGIN
   WHERE id = 'd1000000-0000-0000-0000-0000000000b2';
 
   IF profile_left <> 0 THEN
-    RAISE EXCEPTION 'DP.1: delete_user left the profile row';
+    RAISE EXCEPTION 'DP.2: delete_user left the profile row';
   END IF;
   IF auth_left <> 1 THEN
-    RAISE EXCEPTION 'DP.1: delete_user removed the auth user; expected the auth user to remain';
+    RAISE EXCEPTION 'DP.2: delete_user removed the auth user; expected the auth user to remain';
   END IF;
-
-  RAISE NOTICE 'DP.1 leftover after delete_user: profile %, auth user %', profile_left, auth_left;
 END $$;
 
 DO $$
@@ -130,11 +131,18 @@ DECLARE
   other_gym integer;
   booking_left integer;
   payment_left integer;
+  payment_user uuid;
+  payment_customer text;
+  payment_method text;
+  payment_metadata jsonb;
+  payment_amount integer;
   profile_left integer;
-  profile_gym uuid;
-  profile_email text;
+  owner_profile_left integer;
+  coach_profile_left integer;
   auth_left integer;
+  other_auth integer;
   storage_left integer;
+  other_storage integer;
   subscription_left integer;
   promo_left integer;
 BEGIN
@@ -145,21 +153,28 @@ BEGIN
 
   SELECT count(*) INTO gym_left FROM public.gyms WHERE id = 'd1a00000-0000-0000-0000-00000000000a';
   SELECT count(*) INTO other_gym FROM public.gyms WHERE id = 'd1b00000-0000-0000-0000-00000000000b';
-  SELECT count(*) INTO booking_left FROM public.bookings WHERE gym_id = 'd1a00000-0000-0000-0000-00000000000a';
-  SELECT count(*) INTO payment_left FROM public.payments WHERE stripe_payment_intent_id = 'pi_delete_a';
+  SELECT count(*) INTO booking_left FROM public.bookings WHERE class_id = 'class-del';
+  SELECT count(*), min(user_id::text)::uuid, min(stripe_customer_id), min(payment_method_id), min(metadata::text)::jsonb, min(amount)
+  INTO payment_left, payment_user, payment_customer, payment_method, payment_metadata, payment_amount
+  FROM public.payments
+  WHERE stripe_payment_intent_id = 'pi_delete_a';
   SELECT count(*) INTO profile_left FROM public.profiles WHERE id = 'd1000000-0000-0000-0000-0000000000a2';
-  SELECT gym_id, email INTO profile_gym, profile_email
-  FROM public.profiles
-  WHERE id = 'd1000000-0000-0000-0000-0000000000a2';
+  SELECT count(*) INTO owner_profile_left FROM public.profiles WHERE id = 'd1000000-0000-0000-0000-0000000000a1';
+  SELECT count(*) INTO coach_profile_left FROM public.profiles WHERE id = 'd1000000-0000-0000-0000-0000000000a3';
   SELECT count(*) INTO auth_left FROM auth.users WHERE id IN (
     'd1000000-0000-0000-0000-0000000000a1',
     'd1000000-0000-0000-0000-0000000000a2',
     'd1000000-0000-0000-0000-0000000000a3'
   );
+  SELECT count(*) INTO other_auth FROM auth.users WHERE id = 'd1000000-0000-0000-0000-0000000000b1';
   SELECT count(*) INTO storage_left
   FROM storage.objects
   WHERE bucket_id = 'gym-assets'
     AND name = 'd1a00000-0000-0000-0000-00000000000a/logo.png';
+  SELECT count(*) INTO other_storage
+  FROM storage.objects
+  WHERE bucket_id = 'gym-assets'
+    AND name = 'd1b00000-0000-0000-0000-00000000000b/logo.png';
   SELECT count(*) INTO subscription_left
   FROM public.member_subscriptions
   WHERE stripe_subscription_id = 'sub_delete_a';
@@ -167,26 +182,40 @@ BEGIN
   FROM public.gym_promo_codes
   WHERE code = 'DELETEA';
 
-  RAISE NOTICE 'DP.1 leftover after delete_gym_data: gym %, bookings %, payments %, profiles %, profile gym %, auth users %, gym-assets files %, subscriptions %, promo codes %',
-    gym_left, booking_left, payment_left, profile_left, profile_gym, auth_left, storage_left, subscription_left, promo_left;
+  RAISE NOTICE 'DP.2 leftover after delete_gym_data: gym %, bookings %, payments %, profiles %, auth users %, gym-assets files %',
+    gym_left, booking_left, payment_left, profile_left, auth_left, storage_left;
 
   IF gym_left <> 0 THEN
-    RAISE EXCEPTION 'DP.1: gym A was not deleted';
+    RAISE EXCEPTION 'DP.2: gym A was not deleted';
   END IF;
   IF other_gym <> 1 THEN
-    RAISE EXCEPTION 'DP.1: gym B was deleted';
+    RAISE EXCEPTION 'DP.2: gym B was deleted';
   END IF;
-  IF booking_left <> 0 OR payment_left <> 0 THEN
-    RAISE EXCEPTION 'DP.1: gym A bookings or payments were left';
+  IF booking_left <> 0 THEN
+    RAISE EXCEPTION 'DP.2: gym A bookings were left';
   END IF;
-  IF profile_left <> 1 OR profile_gym IS NOT NULL OR profile_email IS DISTINCT FROM 'delete-member-a@example.com' THEN
-    RAISE EXCEPTION 'DP.1: expected member profile kept with gym_id NULL, got count % gym % email %',
-      profile_left, profile_gym, profile_email;
+  IF payment_left <> 1 OR payment_amount <> 1000 THEN
+    RAISE EXCEPTION 'DP.2: expected the tax payment row to remain, got count % amount %', payment_left, payment_amount;
   END IF;
-  IF auth_left <> 3 THEN
-    RAISE EXCEPTION 'DP.1: expected auth users kept, got %', auth_left;
+  IF payment_user IS NOT NULL OR payment_customer IS NOT NULL OR payment_method IS NOT NULL OR payment_metadata IS NOT NULL THEN
+    RAISE EXCEPTION 'DP.2: payment row was not anonymised';
   END IF;
-  IF storage_left <> 1 THEN
-    RAISE EXCEPTION 'DP.1: expected gym-assets file kept, got %', storage_left;
+  IF profile_left <> 0 OR owner_profile_left <> 0 OR coach_profile_left <> 0 THEN
+    RAISE EXCEPTION 'DP.2: gym A profiles were left';
+  END IF;
+  IF auth_left <> 0 THEN
+    RAISE EXCEPTION 'DP.2: gym A auth users were left, got %', auth_left;
+  END IF;
+  IF other_auth <> 1 THEN
+    RAISE EXCEPTION 'DP.2: gym B owner auth user was deleted';
+  END IF;
+  IF storage_left <> 0 THEN
+    RAISE EXCEPTION 'DP.2: gym A gym-assets file was left';
+  END IF;
+  IF other_storage <> 1 THEN
+    RAISE EXCEPTION 'DP.2: gym B gym-assets file was deleted';
+  END IF;
+  IF subscription_left <> 0 OR promo_left <> 0 THEN
+    RAISE EXCEPTION 'DP.2: gym A subscriptions or promo codes were left';
   END IF;
 END $$;
