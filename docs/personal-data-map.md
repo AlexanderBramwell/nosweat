@@ -4,7 +4,7 @@ Recorded on 23 December 2026 from the tables, storage bucket and auth records on
 
 For a member's data the gym is the controller and NoSweat is the processor. NoSweat is the controller only for a gym owner's own account data.
 
-The privacy notice already lists the main kinds of member data. This table names every place that data lives.
+The privacy notice at `/privacy` and `/gym/:slug/privacy` lists what is kept, why, how long, and how to export or delete data in the app. This table names every place that data lives.
 
 ## Database tables
 
@@ -52,11 +52,11 @@ These periods were agreed for the trial:
 
 | Data | How long it is kept |
 | --- | --- |
-| Active member and owner personal data | While the person is active. Deleted immediately on self-delete, owner delete, or gym delete (DP.2 and DP.4). |
-| Inactive or ex-member personal data | 12 months after membership or activity ends. This job does not delete that data yet. |
-| Anonymised `payments` rows | 6 years after the transaction date, then purged. |
-| `rate_limits` | 24 hours. |
-| `stripe_webhook_events` | 90 days. |
+| Active member and owner personal data | Kept while the account is active. Deleted immediately on self-delete, owner delete, or gym delete (DP.2 and DP.4). |
+| Inactive or ex-member personal data | Deleted after 12 months, measured from when membership or activity ends. The daily clean-up job does not delete this data yet. |
+| Anonymised `payments` rows | Kept for 6 years after the transaction date for UK tax and accounting, then purged. |
+| `rate_limits` | Purged after 24 hours. |
+| `stripe_webhook_events` | Purged after 90 days. |
 
 `GET /api/cron/purge-retention` runs daily. It needs `Authorization: Bearer ${CRON_SECRET}` and refuses to run when `CRON_SECRET` is unset. It calls `purge_expired_retention_data` (`supabase/migrations/104_retention_cleanup.sql`).
 

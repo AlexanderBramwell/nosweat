@@ -5,7 +5,7 @@ const PrivacyNotice = () => {
     <div className={styles.termsPage}>
       <header className={styles.termsHeader}>
         <h1 className={styles.termsTitle}>Privacy notice</h1>
-        <p className={styles.termsEffective}>For the trial. Updated 16 December 2026.</p>
+        <p className={styles.termsEffective}>For the trial. Updated 23 December 2026.</p>
       </header>
 
       <div className={styles.termsContent}>
@@ -19,15 +19,28 @@ const PrivacyNotice = () => {
 
         <section className={styles.termsSection}>
           <h2 className={styles.termsSectionTitle}>What we hold, and why</h2>
-          <p>The app holds this so a gym can run memberships, classes and payments:</p>
+          <p>
+            Visitors, members and gym owners can see what personal data is kept, and why:
+          </p>
           <ul>
-            <li>Name, email and sign-in details, so the member can use their account.</li>
+            <li>Account and login details, so a person can sign in and use their account.</li>
+            <li>Gym membership, so the gym can run memberships and open the right screens.</li>
+            <li>Class bookings, so the gym can run the timetable.</li>
+            <li>Stripe payments. The card number, expiry and security code stay inside Stripe, not in this app.</li>
+            <li>Transactional emails via Resend, so the gym or NoSweat can send a needed message, including the contact form.</li>
             <li>Phone, emergency contact and emergency phone, if the member adds them, so the gym can reach them.</li>
-            <li>Role and which gym they belong to, so the right screens open.</li>
-            <li>Bookings and class attendance, so the gym can run the timetable.</li>
-            <li>Payment records. The card number, expiry and security code stay inside Stripe, not in this app.</li>
           </ul>
-          <p>How long each of these is kept has not been agreed yet.</p>
+        </section>
+
+        <section className={styles.termsSection}>
+          <h2 className={styles.termsSectionTitle}>How long each category is kept</h2>
+          <ul>
+            <li>Active member and owner data: kept while the account is active, and deleted immediately on self-delete, owner delete, or gym delete.</li>
+            <li>Inactive ex-member data: deleted after 12 months.</li>
+            <li>Anonymised payment records: kept for 6 years for UK tax and accounting, then purged.</li>
+            <li>Rate-limit logs: purged after 24 hours.</li>
+            <li>Stripe webhook event logs: purged after 90 days.</li>
+          </ul>
         </section>
 
         <section className={styles.termsSection}>
@@ -35,16 +48,17 @@ const PrivacyNotice = () => {
           <ul>
             <li>Supabase stores the database and the sign-in session.</li>
             <li>Stripe takes card payments and Connect payouts.</li>
-            <li>Resend can send email, including the contact form.</li>
+            <li>Resend sends transactional email, including the contact form.</li>
             <li>Vercel hosts the website.</li>
           </ul>
         </section>
 
         <section className={styles.termsSection}>
-          <h2 className={styles.termsSectionTitle}>Asking for your data, or to have it deleted</h2>
+          <h2 className={styles.termsSectionTitle}>Your rights in the app</h2>
           <p>
-            A signed-in member can download a copy of their data, or delete their account,
-            from Profile Settings. A gym owner must delete the gym from the Data tab first.
+            A signed-in member can export their data and delete their account directly
+            in the app, from Profile Settings. A gym owner must delete the gym from the
+            Data tab first.
           </p>
         </section>
       </div>
