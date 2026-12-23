@@ -69,9 +69,9 @@ test('a visitor signs up and books a class', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'Account Created Successfully!' })).toBeVisible();
   await grantActiveTrial(email);
-  await page.getByRole('button', { name: 'Got It' }).click();
+  await page.getByRole('button', { name: 'Go to Dashboard' }).click();
 
-  await page.goto(`/gym/${GYM_SLUG}/dashboard`);
+  await expect(page).toHaveURL(new RegExp(`/gym/${GYM_SLUG}/dashboard`));
   await expect(page.getByRole('heading', { name: 'Welcome back, Smoke Member!' })).toBeVisible();
   await page.getByRole('button', { name: 'Book Classes' }).click();
   await expect(page.getByRole('heading', { name: 'Book Your Classes' })).toBeVisible();

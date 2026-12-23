@@ -12,13 +12,8 @@ const meta = {
         We&apos;ve sent a verification email to <strong>alex@example.com</strong>
       </>
     ),
-    steps: [
-      { title: 'Check your email', description: 'Look for an email from Iron Forge Fitness' },
-      { title: 'Verify your account', description: 'Click the verification link in the email' },
-      { title: 'Sign in and start training', description: 'Access your dashboard and begin your journey' },
-    ],
     note: "Didn't receive the email? Check your spam folder or contact us for help.",
-    buttonLabel: 'Got It',
+    buttonLabel: 'Go to Dashboard',
     onAcknowledge: () => {},
   },
 } satisfies Meta<typeof AuthCompletionScreen>;

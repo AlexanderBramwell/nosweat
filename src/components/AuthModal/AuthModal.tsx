@@ -700,13 +700,8 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
         }
         title="Account Created Successfully!"
         message={<>We've sent a verification email to <strong>{email}</strong></>}
-        steps={[
-          { title: 'Check your email', description: `Look for an email from ${gym?.name || 'our gym'}` },
-          { title: 'Verify your account', description: 'Click the verification link in the email' },
-          { title: 'Sign in and start training', description: 'Access your dashboard and begin your journey' },
-        ]}
         note="Didn't receive the email? Check your spam folder or contact us for help."
-        buttonLabel="Got It"
+        buttonLabel={embedded ? 'Continue' : 'Go to Dashboard'}
         onAcknowledge={() => {
           setShowCompletion(false);
           setEmail('');
@@ -714,6 +709,9 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
           setName('');
           setMode('login');
           onClose();
+          if (!embedded) {
+            navigate(gymPath('/dashboard'));
+          }
         }}
       />
     );
