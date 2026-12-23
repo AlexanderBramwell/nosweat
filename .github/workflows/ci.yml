@@ -25,8 +25,8 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Main chunk stays clearly under 790.84 kB
-        run: node scripts/check-main-chunk.mjs
+      - name: Main chunk stays within the bundle-size budget
+        run: npm run check:bundle-size
       - name: Production build does not ship /test-reset
         run: |
           if grep -R "test-reset" dist; then
