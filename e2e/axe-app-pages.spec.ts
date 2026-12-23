@@ -53,7 +53,7 @@ const SIGNED_IN: Array<{ role: 'member' | 'coach' | 'owner'; pages: AxePage[] }>
   {
     role: 'owner',
     pages: [
-      { role: 'owner', name: 'Platform dashboard', path: '/dashboard', heading: /^Dashboard$/ },
+      { role: 'owner', name: 'Owner area', path: '/gym/role-demo/gym-admin', heading: /^Dashboard$/ },
       { role: 'owner', name: 'Coach dashboard (Overview)', path: '/gym/role-demo/coach-dashboard', heading: /Admin View/ },
       { role: 'owner', name: 'Gym home', path: '/gym/role-demo', heading: /Role Demo Gym/ },
     ],

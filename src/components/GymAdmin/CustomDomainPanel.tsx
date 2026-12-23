@@ -342,7 +342,7 @@ const CustomDomainPanel: React.FC<CustomDomainPanelProps> = ({ gymName, onNameCh
             Use your own domain like <strong>www.{displaySlug}.com</strong> instead of a nosweat.fitness URL. Includes SSL certificate and automatic DNS verification.
           </p>
           <p style={{ color: 'var(--color-accent)', fontWeight: 600, marginTop: '0.75rem' }}>
-            Enable "Custom Domain" in your Features tab to get started.
+            Enable "Custom Domain" in the Site Builder Features accordion to get started.
           </p>
         </InfoBox>
       </Card>

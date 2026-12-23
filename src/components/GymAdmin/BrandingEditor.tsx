@@ -826,7 +826,7 @@ const BrandingEditor: React.FC<BrandingEditorProps> = ({ onDraftChange, onDirtyC
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>,
         <div className={styles.featuresGrid}>
           <p className={styles.featuresHint}>
-            Toggle features for your gym site. You can also manage these from the Features tab in your Dashboard.
+            Toggle features for your gym site. This is the only place to turn a feature on or off.
           </p>
           {FEATURES.map((feature) => {
             const isEnabled = features[feature.key];

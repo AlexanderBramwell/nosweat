@@ -1,3 +1,4 @@
+import { ownerHomePath } from '../../../lib/ownerHomePath';
 import styles from './DemoSiteBanner.module.scss';
 
 /**
@@ -11,7 +12,9 @@ const DemoSiteBanner: React.FC = () => {
     // to the owner dashboard.
     window.close();
     setTimeout(() => {
-      window.location.href = '/dashboard';
+      void ownerHomePath().then((path) => {
+        window.location.href = path;
+      });
     }, 200);
   };
 

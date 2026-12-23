@@ -248,7 +248,7 @@ const MembershipsPanel: React.FC = () => {
             <h3 className={styles.dayPassTitle}>Day pass</h3>
             <p className={styles.dayPassSubtitle}>
               The price for a single class without a membership.
-              {!features?.day_passes && ' Day passes are currently turned off in the Features tab.'}
+              {!features?.day_passes && ' Day passes are currently turned off in the Site Builder Features accordion.'}
             </p>
           </div>
         </div>

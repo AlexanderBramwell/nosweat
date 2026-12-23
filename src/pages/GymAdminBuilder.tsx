@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { useTenant, useFeature } from '../contexts/TenantContext';
+import { useTenant, useFeature, useGymPath } from '../contexts/TenantContext';
 import { ViewAsProvider } from '../contexts/ViewAsContext';
 import { BrandingOverrideProvider } from '../contexts/BrandingOverrideContext';
 import { usePreviewTheme } from '../hooks/usePreviewTheme';
@@ -30,6 +30,7 @@ const PAGE_FEATURE_MAP: Partial<Record<PreviewPage, FeatureKey>> = {
 const GymAdminBuilder: React.FC = () => {
   const { user } = useAuth();
   const { gym } = useTenant();
+  const gymPath = useGymPath();
   const hasClassBooking = useFeature('class_booking');
   const hasCoachProfiles = useFeature('coach_profiles');
 
@@ -129,7 +130,7 @@ const GymAdminBuilder: React.FC = () => {
       <div className={styles.builderToolbar}>
         <div className={styles.toolbarLeft}>
           <Link
-            to="/dashboard"
+            to={gymPath('/gym-admin')}
             className={styles.builderBackLink}
             onClick={(e) => {
               if (isDirty && !window.confirm('You have unsaved changes. Leave the builder without saving?')) {

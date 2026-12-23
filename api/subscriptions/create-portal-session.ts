@@ -43,7 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // Return the member to their dashboard. Use the gym slug when we can resolve it.
     const origin = req.headers.origin || 'https://nosweat.fitness';
-    let returnUrl = `${origin}/dashboard`;
+    let returnUrl = `${origin}/login`;
     if (gymId) {
       const { data: gym } = await supabase.from('gyms').select('slug').eq('id', gymId).single();
       if (gym?.slug) returnUrl = `${origin}/gym/${gym.slug}/dashboard`;
