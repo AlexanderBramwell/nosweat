@@ -103,11 +103,15 @@ async function prepareStory(page, origin, storyId) {
 }
 
 async function screenshotStory(page) {
+  // Stripe draws the card placeholders inside its own iframe. That text is
+  // not our layout, and it rasterises differently across machines.
+  const cardFrames = page.locator('iframe[name^="__privateStripeFrame"]');
   const options = {
     fullPage: true,
     animations: 'disabled',
     caret: 'hide',
     timeout: 15000,
+    mask: (await cardFrames.count()) > 0 ? [cardFrames] : [],
   };
   let previous = await page.screenshot(options);
   if (await page.locator('iframe').count() === 0) return previous;

@@ -105,5 +105,6 @@ test('CI screenshots Storybook stories on the existing e2e job and waits for the
   assert.equal(previewHead.includes('family=Inter'), true);
   assert.equal(runner.includes('setFixedTime'), true);
   assert.equal(runner.includes('iframe'), true);
+  assert.equal(runner.includes('mask:'), true);
   assert.equal(manifest.stories.length > 0, true);
 });
