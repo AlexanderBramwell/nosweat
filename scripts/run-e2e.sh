@@ -20,7 +20,7 @@ export SUPABASE_SERVICE_ROLE_KEY="${SERVICE_ROLE_KEY:?Supabase did not print SER
 export VITE_SUPABASE_URL="$SUPABASE_URL"
 export VITE_SUPABASE_ANON_KEY="${ANON_KEY:?Supabase did not print ANON_KEY}"
 
-npx playwright test e2e/visitor-signup-booking.spec.ts
+npx playwright test e2e/visitor-signup-booking.spec.ts e2e/keyboard-accessibility.spec.ts
 
 if [[ -n "${PLAYWRIGHT_BASE_URL:-}" ]]; then
   echo "Skipping the 11-page axe check. It runs against this job's Supabase, not a preview."

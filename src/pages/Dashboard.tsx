@@ -14,6 +14,7 @@ import { subscriptionService, type MemberSubscription } from '../services/subscr
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import { useMessage } from '../hooks/useMessage';
 import { SAMPLE_WORKOUT } from '../data/sampleContent';
+import { nextTabIndex } from '../lib/modalFocus';
 import type { WorkoutDB } from '../types';
 import type { GymScheduleEntry } from '../types/tenant';
 import styles from './Dashboard.module.scss';
@@ -433,28 +434,48 @@ const Dashboard = () => {
             </div>
           )}
 
-          <div className={styles.navigationTabs}>
+          <div
+            className={styles.navigationTabs}
+            role="tablist"
+            tabIndex={0}
+            aria-label="Member dashboard"
+            onKeyDown={(event) => {
+              const tabs = ['wod', 'booking', 'services', 'profile'] as const;
+              const next = nextTabIndex(tabs.indexOf(activeTab), event.key, tabs.length);
+              if (next === null) return;
+              event.preventDefault();
+              setActiveTab(tabs[next]);
+            }}
+          >
             <button
               className={`${styles.navigationTab} ${activeTab === 'wod' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('wod')}
+              role="tab"
+              aria-selected={activeTab === 'wod'}
             >
               Daily WOD
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'booking' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('booking')}
+              role="tab"
+              aria-selected={activeTab === 'booking'}
             >
               Book Classes
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'services' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('services')}
+              role="tab"
+              aria-selected={activeTab === 'services'}
             >
               Services
             </button>
             <button
               className={`${styles.navigationTab} ${activeTab === 'profile' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('profile')}
+              role="tab"
+              aria-selected={activeTab === 'profile'}
             >
               Profile Settings
             </button>

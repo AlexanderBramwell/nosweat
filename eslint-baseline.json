@@ -71,13 +71,13 @@
       "file": "src/components/common/Modal/Modal.tsx",
       "rule": "jsx-a11y/click-events-have-key-events",
       "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "count": 2
+      "count": 1
     },
     {
       "file": "src/components/common/Modal/Modal.tsx",
       "rule": "jsx-a11y/no-static-element-interactions",
       "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "count": 2
+      "count": 1
     },
     {
       "file": "src/components/common/SectionNav/SectionNav.tsx",
@@ -156,18 +156,6 @@
       "rule": "react-hooks/exhaustive-deps",
       "message": "React Hook useEffect has a missing dependency: 'loadBookingInfo'. Either include it or remove the dependency array.",
       "count": 1
-    },
-    {
-      "file": "src/components/ServiceBookingModal/ServiceBookingModal.tsx",
-      "rule": "jsx-a11y/click-events-have-key-events",
-      "message": "Visible, non-interactive elements with click handlers must have at least one keyboard listener.",
-      "count": 2
-    },
-    {
-      "file": "src/components/ServiceBookingModal/ServiceBookingModal.tsx",
-      "rule": "jsx-a11y/no-static-element-interactions",
-      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
-      "count": 2
     },
     {
       "file": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx",

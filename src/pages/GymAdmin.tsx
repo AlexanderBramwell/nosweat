@@ -11,6 +11,7 @@ import PlatformBillingPanel from '../components/GymAdmin/PlatformBillingPanel';
 import StripeConnectPanel from '../components/GymAdmin/StripeConnectPanel';
 import { UserManagement } from '../components/UserManagement';
 import { DEMO_GYM_SLUG } from '../config/demo';
+import { nextTabIndex } from '../lib/modalFocus';
 import styles from './GymAdmin.module.scss';
 
 const TABS = ['members', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
@@ -130,10 +131,23 @@ const GymAdmin: React.FC = () => {
           </button>
         )}
 
-        <div className={styles.adminTabBar}>
+        <div
+          className={styles.adminTabBar}
+          role="tablist"
+          tabIndex={0}
+          aria-label="Owner area"
+          onKeyDown={(event) => {
+            const next = nextTabIndex(TABS.indexOf(activeTab), event.key, TABS.length);
+            if (next === null) return;
+            event.preventDefault();
+            showTab(TABS[next]);
+          }}
+        >
           <button
             className={`${styles.adminTab} ${activeTab === 'members' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('members')}
+            role="tab"
+            aria-selected={activeTab === 'members'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -148,6 +162,8 @@ const GymAdmin: React.FC = () => {
           <button
             className={`${styles.adminTab} ${activeTab === 'memberships' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('memberships')}
+            role="tab"
+            aria-selected={activeTab === 'memberships'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -159,6 +175,8 @@ const GymAdmin: React.FC = () => {
           <button
             className={`${styles.adminTab} ${activeTab === 'payments' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('payments')}
+            role="tab"
+            aria-selected={activeTab === 'payments'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -172,6 +190,8 @@ const GymAdmin: React.FC = () => {
           <button
             className={`${styles.adminTab} ${activeTab === 'settings' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('settings')}
+            role="tab"
+            aria-selected={activeTab === 'settings'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -184,6 +204,8 @@ const GymAdmin: React.FC = () => {
           <button
             className={`${styles.adminTab} ${activeTab === 'billing' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('billing')}
+            role="tab"
+            aria-selected={activeTab === 'billing'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -196,6 +218,8 @@ const GymAdmin: React.FC = () => {
           <button
             className={`${styles.adminTab} ${activeTab === 'data' ? styles.adminTabActive : ''}`}
             onClick={() => showTab('data')}
+            role="tab"
+            aria-selected={activeTab === 'data'}
           >
             <span className={styles.adminTabIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
