@@ -314,7 +314,7 @@ nosweat/
 
 ### Why Two API Folders?
 
-- **`/api`** - One Vercel catch-all function (`api/[...path].ts`) for production. Handlers live in `api/_lib/handlers` so Hobby stays within 12 functions.
+- **`/api`** - One Vercel function (`api/index.ts`) for production. Nested `/api` paths are rewritten to it. Handlers live in `api/_lib/handlers` so Hobby stays within 12 functions.
 - **`/server`** - Express server for local Docker development (same endpoints, better DX)
 
 ### Shared Utilities
