@@ -50,7 +50,6 @@ END $$;
 DO $$
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', 'e4000000-0000-0000-0000-0000000000a1', true);
-  SET ROLE authenticated;
   BEGIN
     PERFORM public.delete_own_account();
     RAISE EXCEPTION 'DP.4: gym owner deleted their account while the gym still exists';
@@ -59,6 +58,19 @@ BEGIN
       IF SQLERRM NOT LIKE '%Data tab%' THEN
         RAISE;
       END IF;
+  END;
+END $$;
+
+DO $$
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', 'e4000000-0000-0000-0000-0000000000a2', true);
+  SET ROLE authenticated;
+  BEGIN
+    PERFORM public.delete_own_account();
+    RAISE EXCEPTION 'DP.4: authenticated called delete_own_account';
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      NULL;
   END;
   RESET ROLE;
 EXCEPTION
@@ -82,9 +94,10 @@ DECLARE
   subscription_left integer;
   owner_auth integer;
 BEGIN
-  PERFORM set_config('request.jwt.claim.sub', 'e4000000-0000-0000-0000-0000000000a2', true);
-  SET ROLE authenticated;
-  PERFORM public.delete_own_account();
+  -- The app deletes the signed-in member through the API, which calls
+  -- remove_person_data as the service role.
+  SET ROLE service_role;
+  PERFORM public.remove_person_data('e4000000-0000-0000-0000-0000000000a2');
   RESET ROLE;
 
   SELECT count(*) INTO profile_left FROM public.profiles WHERE id = 'e4000000-0000-0000-0000-0000000000a2';

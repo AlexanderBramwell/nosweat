@@ -97,7 +97,8 @@ EXCEPTION
     RAISE;
 END $$;
 
--- update_user_role and delete_user refuse another gym.
+-- update_user_role refuses another gym. delete_user is not callable by
+-- authenticated: the owner tools delete through the API.
 DO $$
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-0000000000b1', true);
@@ -115,12 +116,10 @@ BEGIN
 
   BEGIN
     PERFORM public.delete_user('10000000-0000-0000-0000-0000000000a2');
-    RAISE EXCEPTION 'T3: gym B owner deleted a gym A user';
+    RAISE EXCEPTION 'T3: gym B owner called delete_user';
   EXCEPTION
-    WHEN OTHERS THEN
-      IF SQLERRM NOT LIKE '%own gym%' THEN
-        RAISE;
-      END IF;
+    WHEN insufficient_privilege THEN
+      NULL;
   END;
 
   RESET ROLE;
@@ -130,27 +129,30 @@ EXCEPTION
     RAISE;
 END $$;
 
--- The same owner can still change a role, and delete a member, in their own gym.
+-- The same owner can still change a role in their own gym.
 DO $$
 DECLARE
   changed boolean;
   member_role text;
-  deleted boolean;
   still_there integer;
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', '10000000-0000-0000-0000-0000000000a1', true);
   SET ROLE authenticated;
 
   SELECT public.update_user_role('10000000-0000-0000-0000-0000000000a2', 'coach', NULL) INTO changed;
-  SELECT public.delete_user('10000000-0000-0000-0000-0000000000a3') INTO deleted;
+
+  BEGIN
+    PERFORM public.delete_user('10000000-0000-0000-0000-0000000000a3');
+    RAISE EXCEPTION 'T3: gym A owner called delete_user';
+  EXCEPTION
+    WHEN insufficient_privilege THEN
+      NULL;
+  END;
 
   RESET ROLE;
 
   IF changed IS DISTINCT FROM true THEN
     RAISE EXCEPTION 'T3: gym A owner could not change a role in their gym';
-  END IF;
-  IF deleted IS DISTINCT FROM true THEN
-    RAISE EXCEPTION 'T3: gym A owner could not delete a member in their gym';
   END IF;
 
   SELECT role INTO member_role
@@ -163,8 +165,8 @@ BEGIN
   SELECT count(*) INTO still_there
   FROM public.profiles
   WHERE id = '10000000-0000-0000-0000-0000000000a3';
-  IF still_there <> 0 THEN
-    RAISE EXCEPTION 'T3: gym A member was not deleted';
+  IF still_there <> 1 THEN
+    RAISE EXCEPTION 'T3: gym A member was deleted through delete_user';
   END IF;
 EXCEPTION
   WHEN OTHERS THEN
