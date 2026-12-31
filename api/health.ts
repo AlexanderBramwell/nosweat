@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from './lib/supabase.js';
+import { supabase } from './_lib/supabase.js';
 
 /**
  * Health check for uptime monitoring and load balancers.

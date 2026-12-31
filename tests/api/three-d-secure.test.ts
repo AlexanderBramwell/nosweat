@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { cardAuthentication } from '../../api/lib/cardAuthentication.ts';
+import { cardAuthentication } from '../../api/_lib/cardAuthentication.ts';
 
 test('card payments let the bank ask for authentication', () => {
   assert.equal(cardAuthentication.payment_method_options.card.request_three_d_secure, 'automatic');

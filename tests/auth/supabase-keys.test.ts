@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { browserSupabaseKey, serverSupabaseKey } from '../../api/lib/supabaseKeys.ts';
+import { browserSupabaseKey, serverSupabaseKey } from '../../api/_lib/supabaseKeys.ts';
 
 test('the browser can use a publishable key alone', () => {
   assert.equal(browserSupabaseKey('sb_publishable_test'), 'sb_publishable_test');

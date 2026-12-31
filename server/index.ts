@@ -21,7 +21,7 @@ import { config } from 'dotenv';
 import { readdirSync } from 'fs';
 import { join, dirname, relative, sep } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
-import { captureError } from '../api/lib/sentry';
+import { captureError } from '../api/_lib/sentry';
 
 config();
 
@@ -29,7 +29,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const API_DIR = join(__dirname, '..', 'api');
 
 // Folders under api/ that hold shared modules, not HTTP endpoints.
-const NON_ENDPOINT_DIRS = new Set(['lib', 'utils', 'services']);
+const NON_ENDPOINT_DIRS = new Set(['lib', '_lib', 'utils', 'services']);
 
 const app = express();
 const PORT = process.env.API_PORT || 3001;

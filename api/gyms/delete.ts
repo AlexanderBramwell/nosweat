@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase.js';
-import { browserSupabaseKey } from '../lib/supabaseKeys.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
-import { decideGymDelete } from '../lib/deleteGym.js';
+import { supabase } from '../_lib/supabase.js';
+import { browserSupabaseKey } from '../_lib/supabaseKeys.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
+import { decideGymDelete } from '../_lib/deleteGym.js';
 
 async function listGymAssetPaths(gymId: string): Promise<string[]> {
   const { data, error } = await supabase.storage.from('gym-assets').list(gymId, { limit: 1000 });

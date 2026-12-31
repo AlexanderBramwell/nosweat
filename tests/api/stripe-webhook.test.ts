@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { planStripeEvent, type StripeEventLike } from '../../api/lib/stripeWebhookPlan.ts';
+import { planStripeEvent, type StripeEventLike } from '../../api/_lib/stripeWebhookPlan.ts';
 
 const secret = 'whsec_test_secret';
 

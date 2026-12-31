@@ -29,11 +29,11 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import Stripe from 'stripe';
-import { stripe } from '../lib/stripe.js';
-import { supabase } from '../lib/supabase.js';
-import { assertMethod } from '../lib/auth.js';
-import { captureError } from '../lib/sentry.js';
-import { planStripeEvent, type StripeEventLike } from '../lib/stripeWebhookPlan.js';
+import { stripe } from '../_lib/stripe.js';
+import { supabase } from '../_lib/supabase.js';
+import { assertMethod } from '../_lib/auth.js';
+import { captureError } from '../_lib/sentry.js';
+import { planStripeEvent, type StripeEventLike } from '../_lib/stripeWebhookPlan.js';
 import { buffer } from 'micro';
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;

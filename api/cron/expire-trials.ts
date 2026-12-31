@@ -12,7 +12,7 @@
 // =============================================================================
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
+import { supabase } from '../_lib/supabase.js';
 
 /** Null when the caller may run the job. Otherwise the response to send. */
 export function cronRejection(

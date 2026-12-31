@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { decideMemberDelete } from '../../api/lib/deleteMember.ts';
+import { decideMemberDelete } from '../../api/_lib/deleteMember.ts';
 
 const gym = 'gym-a';
 const owner = 'owner-1';

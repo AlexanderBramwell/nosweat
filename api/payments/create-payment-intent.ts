@@ -25,14 +25,14 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import Stripe from 'stripe';
-import { stripe } from '../lib/stripe.js';
-import { supabase } from '../lib/supabase.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { sanitizeMetadata, getOrCreateStripeCustomer } from '../lib/stripe-helpers.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
-import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../lib/connectCharge.js';
-import { cardAuthentication } from '../lib/cardAuthentication.js';
+import { stripe } from '../_lib/stripe.js';
+import { supabase } from '../_lib/supabase.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { sanitizeMetadata, getOrCreateStripeCustomer } from '../_lib/stripe-helpers.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
+import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../_lib/connectCharge.js';
+import { cardAuthentication } from '../_lib/cardAuthentication.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;

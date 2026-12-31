@@ -91,7 +91,7 @@ export default defineConfig([
         patterns: [{
           group: ['**/src/*', '**/src/**', '../**/src/**', '../../src/**'],
           message:
-            'Backend (api/, server/) must not import frontend code from src/. Put shared server code in api/lib/ or api/services/.',
+            'Backend (api/, server/) must not import frontend code from src/. Put shared server code in api/_lib/ or api/services/.',
         }],
       }],
       // Ban import.meta.env specifically (import.meta.url is fine for __dirname).

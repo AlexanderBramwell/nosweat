@@ -30,7 +30,7 @@ import { roleFromProfile } from '../lib/roleFromProfile';
 import { authReturnUrl } from '../lib/authRedirect';
 import { useTenant } from './TenantContext';
 import { defaultAuthStorageKey } from '../lib/authStorageKey';
-import { browserSupabaseKey } from '../../api/lib/supabaseKeys';
+import { browserSupabaseKey } from '../../api/_lib/supabaseKeys';
 import { supabase } from '../lib/supabase';
 
 export interface User {

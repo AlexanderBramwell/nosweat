@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
+import { supabase } from '../_lib/supabase.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
 import {
   MEMBER_EXPORT_SOURCES,
   buildMemberExport,
   exportUserId,
-} from '../lib/exportMemberData.js';
+} from '../_lib/exportMemberData.js';
 
 async function loadOwnRows(
   table: string,

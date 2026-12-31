@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { membershipReturnUrls } from '../../api/lib/membershipReturn.ts';
+import { membershipReturnUrls } from '../../api/_lib/membershipReturn.ts';
 
 const gym = {
   slug: 'comet',

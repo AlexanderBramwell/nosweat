@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
-import { decideOwnAccountDelete } from '../lib/deleteOwnAccount.js';
+import { supabase } from '../_lib/supabase.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
+import { decideOwnAccountDelete } from '../_lib/deleteOwnAccount.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;

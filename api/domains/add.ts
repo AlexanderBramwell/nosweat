@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { captureError } from '../lib/sentry.js';
+import { supabase } from '../_lib/supabase.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { captureError } from '../_lib/sentry.js';
 
 const VERCEL_API_TOKEN = process.env.VERCEL_API_TOKEN!;
 const VERCEL_PROJECT_ID = process.env.VERCEL_PROJECT_ID!;

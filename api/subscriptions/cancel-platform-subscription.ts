@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { stripe } from '../lib/stripe.js';
-import { supabase } from '../lib/supabase.js';
-import { assertMethod, verifyAuth } from '../lib/auth.js';
-import { captureError } from '../lib/sentry.js';
+import { stripe } from '../_lib/stripe.js';
+import { supabase } from '../_lib/supabase.js';
+import { assertMethod, verifyAuth } from '../_lib/auth.js';
+import { captureError } from '../_lib/sentry.js';
 
 // Cancel (or resume) a gym's noSweat platform subscription.
 //

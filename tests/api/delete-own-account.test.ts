@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { decideOwnAccountDelete, OWNER_DELETE_MESSAGE } from '../../api/lib/deleteOwnAccount.ts';
+import { decideOwnAccountDelete, OWNER_DELETE_MESSAGE } from '../../api/_lib/deleteOwnAccount.ts';
 
 const member = 'member-1';
 const other = 'member-2';

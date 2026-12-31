@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { stripe } from '../lib/stripe.js';
-import { assertMethod, verifyAuth } from '../lib/auth.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
+import { stripe } from '../_lib/stripe.js';
+import { assertMethod, verifyAuth } from '../_lib/auth.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;

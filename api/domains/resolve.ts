@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
-import { assertMethod } from '../lib/auth.js';
+import { supabase } from '../_lib/supabase.js';
+import { assertMethod } from '../_lib/auth.js';
 
 /**
  * Public endpoint: resolve a hostname to a gym slug.

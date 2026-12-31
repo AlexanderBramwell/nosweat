@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../../api/lib/connectCharge.ts';
+import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../../api/_lib/connectCharge.ts';
 
 const ready = {
   stripe_account_id: 'acct_gym',

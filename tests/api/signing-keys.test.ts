@@ -5,10 +5,10 @@ import { test } from 'node:test';
 process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
 
-const { verifyAuth } = await import('../../api/lib/auth.ts');
+const { verifyAuth } = await import('../../api/_lib/auth.ts');
 
 test('API auth does not use the legacy shared JWT secret', () => {
-  const auth = readFileSync(new URL('../../api/lib/auth.ts', import.meta.url), 'utf8');
+  const auth = readFileSync(new URL('../../api/_lib/auth.ts', import.meta.url), 'utf8');
   assert.equal(auth.includes('supabase.auth.getUser'), true);
   assert.equal(auth.includes('JWT_SECRET'), false);
   assert.equal(auth.includes('jwt.verify'), false);

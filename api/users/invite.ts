@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
-import { verifyAuth, assertMethod } from '../lib/auth.js';
-import { checkRateLimit } from '../lib/rateLimit.js';
-import { captureError } from '../lib/sentry.js';
+import { supabase } from '../_lib/supabase.js';
+import { verifyAuth, assertMethod } from '../_lib/auth.js';
+import { checkRateLimit } from '../_lib/rateLimit.js';
+import { captureError } from '../_lib/sentry.js';
 import {
   decideCoachInvite,
   inviteResetUrl,
   safeCoachLabel,
   temporaryPassword,
-} from '../lib/inviteCoach.js';
+} from '../_lib/inviteCoach.js';
 
 function cleanName(value: unknown): string {
   if (typeof value !== 'string') return '';

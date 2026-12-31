@@ -5,7 +5,7 @@ import {
   decideCoachInvite,
   inviteResetUrl,
   temporaryPassword,
-} from '../../api/lib/inviteCoach.ts';
+} from '../../api/_lib/inviteCoach.ts';
 
 const ownerGym = 'gym-a';
 

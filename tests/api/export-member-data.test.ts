@@ -5,7 +5,7 @@ import {
   buildMemberExport,
   exportUserId,
   onlyOwnRows,
-} from '../../api/lib/exportMemberData.ts';
+} from '../../api/_lib/exportMemberData.ts';
 
 const member = 'member-1';
 const other = 'member-2';

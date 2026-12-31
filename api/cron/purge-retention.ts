@@ -14,7 +14,7 @@
 // =============================================================================
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { supabase } from '../lib/supabase.js';
+import { supabase } from '../_lib/supabase.js';
 import { cronRejection } from './expire-trials.js';
 
 export type RetentionCleanupCounts = {

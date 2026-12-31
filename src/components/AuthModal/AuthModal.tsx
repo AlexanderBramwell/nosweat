@@ -8,7 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { defaultAuthStorageKey } from '../../lib/authStorageKey';
 import { secondFactorRequired } from '../../lib/ownerMfa';
 import OwnerMfaChallenge from '../OwnerMfa/OwnerMfaChallenge';
-import { browserSupabaseKey } from '../../../api/lib/supabaseKeys';
+import { browserSupabaseKey } from '../../../api/_lib/supabaseKeys';
 import { Modal, Button, modalStyles as m } from '../common';
 import { checkPasswordCompromised, sanitizeInput, isValidEmail, validatePassword, calculatePasswordStrength } from '../../utils/security';
 import PasswordVisibilityToggle from './PasswordVisibilityToggle';
