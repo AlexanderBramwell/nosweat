@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { browserSupabaseKey } from '../../api/lib/supabaseKeys';
+import { browserSupabaseKey } from '../../api/_lib/supabaseKeys';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = browserSupabaseKey(

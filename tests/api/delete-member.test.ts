@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { decideMemberDelete } from '../../api/lib/deleteMember.ts';
+import { decideMemberDelete } from '../../api/_lib/deleteMember.ts';
 
 const gym = 'gym-a';
 const owner = 'owner-1';
@@ -56,7 +56,7 @@ test('delete stays inside this gym and removes someone else', () => {
 
 test('the member list is scoped to one gym and delete goes through the server', () => {
   const client = readFileSync(new URL('../../src/services/userManagementService.ts', import.meta.url), 'utf8');
-  const server = readFileSync(new URL('../../api/users/delete.ts', import.meta.url), 'utf8');
+  const server = readFileSync(new URL('../../api/_lib/handlers/users/delete.ts', import.meta.url), 'utf8');
   assert.equal(client.includes(".eq('gym_id', gymId)"), true);
   assert.equal(client.includes('/api/users/delete'), true);
   assert.equal(client.includes("rpc('delete_user'"), false);
@@ -67,7 +67,7 @@ process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 
 test('a logged-out delete is refused', async () => {
-  const { default: remove } = await import('../../api/users/delete.ts');
+  const { default: remove } = await import('../../api/_lib/handlers/users/delete.ts');
   const res = {
     statusCode: 0,
     payload: undefined as unknown,

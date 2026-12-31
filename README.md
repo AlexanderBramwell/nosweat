@@ -210,7 +210,7 @@ Both services mount the project directory for live reloading. Node modules live 
 
 ```
 nosweat/
-├── api/                              # Vercel serverless functions (production)
+├── api/                              # One Vercel catch-all function (production)
 │   ├── lib/                         # Shared API utilities
 │   │   ├── supabase.ts              # Singleton Supabase service client
 │   │   └── auth.ts                  # verifyAuth() + assertMethod() helpers
@@ -314,18 +314,18 @@ nosweat/
 
 ### Why Two API Folders?
 
-- **`/api`** - Vercel serverless functions for production deployment
+- **`/api`** - One Vercel catch-all function (`api/[...path].ts`) for production. Handlers live in `api/_lib/handlers` so Hobby stays within 12 functions.
 - **`/server`** - Express server for local Docker development (same endpoints, better DX)
 
 ### Shared Utilities
 
-**Backend (`api/lib/`)**
+**Backend (`api/_lib/`)**
 
 All API endpoints import from shared utilities rather than duplicating boilerplate:
 
 ```typescript
-import { supabase } from '../lib/supabase';        // Singleton Supabase service client
-import { verifyAuth, assertMethod } from '../lib/auth';  // Auth + method guards
+import { supabase } from '../../supabase';        // Singleton Supabase service client
+import { verifyAuth, assertMethod } from '../../auth';  // Auth + method guards
 
 export default async function handler(req, res) {
   if (!assertMethod(req, res, 'POST')) return;       // 405 if wrong method
@@ -602,7 +602,7 @@ Events: `payment_intent.succeeded`, `payment_intent.payment_failed`, `setup_inte
 `vercel.json` sends HSTS, X-Content-Type-Options, X-Frame-Options (SAMEORIGIN), Referrer-Policy, Permissions-Policy and a Content-Security-Policy on every response. The CSP allowlists the app's third parties (Stripe, Supabase, Google Fonts); `script`/`style` still allow `'unsafe-inline'` for the Vite bundle and runtime theme injection - tighten to nonces later if desired.
 
 ### API rate limiting
-Abuse-prone endpoints are throttled by a Postgres-backed sliding-window limiter (`api/lib/rateLimit.ts` + migration `080_rate_limits.sql`, no external service):
+Abuse-prone endpoints are throttled by a Postgres-backed sliding-window limiter (`api/_lib/rateLimit.ts` + migration `080_rate_limits.sql`, no external service):
 - payment-intent / setup-intent / service-payment: **10 requests/min per user**
 - contact form: **5 requests / 10 min per IP**
 
@@ -615,7 +615,7 @@ Returns `429` when exceeded; fails open if the limiter itself errors.
 Point an uptime monitor at the `?deep=1` URL.
 
 ### Error tracking (Sentry)
-Optional, off by default. Set `VITE_SENTRY_DSN` (frontend) and `SENTRY_DSN` (backend) to enable - the SDK is a no-op without them. Frontend uses `@sentry/react` (init + ErrorBoundary in `src/main.tsx`); backend uses `@sentry/node` via `api/lib/sentry.ts` `captureError()`, wired into the payment and Stripe-webhook handlers. Free hosted tier at sentry.io, or self-host GlitchTip (same SDK). **New API handlers should call `captureError(err, { endpoint })` in their catch block.**
+Optional, off by default. Set `VITE_SENTRY_DSN` (frontend) and `SENTRY_DSN` (backend) to enable - the SDK is a no-op without them. Frontend uses `@sentry/react` (init + ErrorBoundary in `src/main.tsx`); backend uses `@sentry/node` via `api/_lib/sentry.ts` `captureError()`, wired into the payment and Stripe-webhook handlers. Free hosted tier at sentry.io, or self-host GlitchTip (same SDK). **New API handlers should call `captureError(err, { endpoint })` in their catch block.**
 
 ### Backups & recovery
 - **Schema**: every change is a migration in `supabase/migrations/`, auto-applied on merge to `main`.

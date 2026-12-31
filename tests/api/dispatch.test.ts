@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+process.env.STRIPE_SECRET_KEY = 'sk_test_placeholder';
+process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
+process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
+process.env.RESEND_API_KEY = 're_test_placeholder';
+
+const { API_ROUTES, routeFromRequest } = await import('../../api/_lib/dispatch.ts');
+
+test('every former API file path is still registered', () => {
+  const expected = [
+    'health',
+    'cron/expire-trials',
+    'cron/purge-retention',
+    'contact/send',
+    'connect/account-status',
+    'connect/create-account',
+    'connect/dashboard-link',
+    'connect/onboarding-link',
+    'domains/add',
+    'domains/remove',
+    'domains/resolve',
+    'domains/verify',
+    'gyms/delete',
+    'members/delete-account',
+    'members/export-data',
+    'payments/create-payment-intent',
+    'payments/create-service-payment-intent',
+    'payments/create-setup-intent',
+    'payments/refund-service-booking',
+    'subscriptions/cancel-platform-subscription',
+    'subscriptions/cancel-subscription',
+    'subscriptions/create-checkout-session',
+    'subscriptions/create-gym-subscription',
+    'subscriptions/create-portal-session',
+    'subscriptions/create-promo-code',
+    'subscriptions/deactivate-promo-code',
+    'subscriptions/session-status',
+    'users/delete',
+    'users/invite',
+    'webhooks/stripe',
+  ];
+  assert.deepEqual(Object.keys(API_ROUTES).sort(), expected.sort());
+});
+
+test('the catch-all keeps the public /api paths, including health, cron and Stripe', () => {
+  assert.equal(routeFromRequest({ url: '/api/health?deep=1' }), 'health');
+  assert.equal(routeFromRequest({ url: '/api/webhooks/stripe' }), 'webhooks/stripe');
+  assert.equal(routeFromRequest({ url: '/api/cron/expire-trials' }), 'cron/expire-trials');
+  assert.equal(routeFromRequest({ url: '/api/cron/purge-retention' }), 'cron/purge-retention');
+  assert.equal(
+    routeFromRequest({ url: '/api/members/delete-account', query: { path: ['members', 'delete-account'] } }),
+    'members/delete-account',
+  );
+});

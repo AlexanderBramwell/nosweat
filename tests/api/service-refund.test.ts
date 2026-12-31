@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { serviceRefundCreateParams, serviceRefundParams } from '../../api/lib/serviceRefund.ts';
+import { serviceRefundCreateParams, serviceRefundParams } from '../../api/_lib/serviceRefund.ts';
 
 test('a service refund reverses the transfer to the gym', () => {
   const params = serviceRefundCreateParams('pi_service');

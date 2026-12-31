@@ -73,7 +73,7 @@ jobs:
       - name: Backend does not import frontend (src/)
         run: |
           if grep -rnE "from ['\"].*/src/|from ['\"]\.\./\.\./src" api server --include="*.ts"; then
-            echo "::error::api/ and server/ must not import from src/. Put shared code in api/lib or api/services."
+            echo "::error::api/ and server/ must not import from src/. Put shared code in api/_lib or api/services."
             exit 1
           fi
 
@@ -84,6 +84,10 @@ jobs:
             echo "::error::import.meta.env is Vite-only; use process.env in api/ and server/."
             exit 1
           fi
+
+      # Hobby allows 12 Serverless Functions. Count the files Vercel would deploy.
+      - name: API function count stays within the Hobby limit
+        run: node scripts/check-api-function-count.mjs
 
   rls:
     name: RLS tests T1 to T8

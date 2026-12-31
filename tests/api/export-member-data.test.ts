@@ -5,7 +5,7 @@ import {
   buildMemberExport,
   exportUserId,
   onlyOwnRows,
-} from '../../api/lib/exportMemberData.ts';
+} from '../../api/_lib/exportMemberData.ts';
 
 const member = 'member-1';
 const other = 'member-2';
@@ -59,7 +59,7 @@ test('the export uses the signed-in user and ignores a requested id', () => {
 
 test('Profile Settings downloads from the member export endpoint', () => {
   const client = readFileSync(new URL('../../src/components/ProfileSettings/ProfileSettings.tsx', import.meta.url), 'utf8');
-  const server = readFileSync(new URL('../../api/members/export-data.ts', import.meta.url), 'utf8');
+  const server = readFileSync(new URL('../../api/_lib/handlers/members/export-data.ts', import.meta.url), 'utf8');
   assert.equal(client.includes('Download my data'), true);
   assert.equal(client.includes('/api/members/export-data'), true);
   assert.equal(server.includes('verifyAuth'), true);
@@ -71,7 +71,7 @@ process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 
 test('a logged-out data download is refused', async () => {
-  const { default: exportData } = await import('../../api/members/export-data.ts');
+  const { default: exportData } = await import('../../api/_lib/handlers/members/export-data.ts');
   const res = {
     statusCode: 0,
     payload: undefined as unknown,

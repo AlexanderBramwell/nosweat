@@ -6,10 +6,10 @@ process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 delete process.env.CRON_SECRET;
 
-const { rateLimitAllowed } = await import('../../api/lib/rateLimit.ts');
-const { cronRejection, default: expireTrials } = await import('../../api/cron/expire-trials.ts');
-const { default: createCheckout } = await import('../../api/subscriptions/create-checkout-session.ts');
-const { default: sessionStatus } = await import('../../api/subscriptions/session-status.ts');
+const { rateLimitAllowed } = await import('../../api/_lib/rateLimit.ts');
+const { cronRejection, default: expireTrials } = await import('../../api/_lib/handlers/cron/expire-trials.ts');
+const { default: createCheckout } = await import('../../api/_lib/handlers/subscriptions/create-checkout-session.ts');
+const { default: sessionStatus } = await import('../../api/_lib/handlers/subscriptions/session-status.ts');
 
 type MockResponse = {
   statusCode: number;

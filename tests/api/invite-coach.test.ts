@@ -5,7 +5,7 @@ import {
   decideCoachInvite,
   inviteResetUrl,
   temporaryPassword,
-} from '../../api/lib/inviteCoach.ts';
+} from '../../api/_lib/inviteCoach.ts';
 
 const ownerGym = 'gym-a';
 
@@ -54,7 +54,7 @@ test('the reset link stays on the gym', () => {
 
 test('the browser invite does not use the service key', () => {
   const client = readFileSync(new URL('../../src/services/userManagementService.ts', import.meta.url), 'utf8');
-  const server = readFileSync(new URL('../../api/users/invite.ts', import.meta.url), 'utf8');
+  const server = readFileSync(new URL('../../api/_lib/handlers/users/invite.ts', import.meta.url), 'utf8');
   assert.equal(client.includes('auth.admin'), false);
   assert.equal(client.includes('SUPABASE_SERVICE_KEY'), false);
   assert.equal(client.includes('service_role'), false);
@@ -67,7 +67,7 @@ process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 
 test('a logged-out invite is refused', async () => {
-  const { default: invite } = await import('../../api/users/invite.ts');
+  const { default: invite } = await import('../../api/_lib/handlers/users/invite.ts');
   const res = {
     statusCode: 0,
     payload: undefined as unknown,
