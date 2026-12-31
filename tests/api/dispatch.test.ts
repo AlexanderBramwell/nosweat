@@ -54,3 +54,33 @@ test('the catch-all keeps the public /api paths, including health, cron and Stri
     'members/delete-account',
   );
 });
+
+test('nested /api paths resolve from the rewrite query, headers, or original URL', () => {
+  assert.equal(
+    routeFromRequest({ url: '/api?path=domains/resolve', query: { path: 'domains/resolve' } }),
+    'domains/resolve',
+  );
+  assert.equal(
+    routeFromRequest({ url: '/api?path=connect/account-status', query: { path: 'connect/account-status' } }),
+    'connect/account-status',
+  );
+  assert.equal(
+    routeFromRequest({
+      url: '/api?path=subscriptions/session-status',
+      query: { path: 'subscriptions/session-status' },
+    }),
+    'subscriptions/session-status',
+  );
+  assert.equal(
+    routeFromRequest({
+      url: '/api',
+      headers: { 'x-matched-path': '/api/domains/resolve' },
+    }),
+    'domains/resolve',
+  );
+  assert.equal(routeFromRequest({ url: '/api/connect/account-status' }), 'connect/account-status');
+  assert.equal(
+    routeFromRequest({ originalUrl: '/api/subscriptions/session-status?session_id=cs_test' }),
+    'subscriptions/session-status',
+  );
+});
