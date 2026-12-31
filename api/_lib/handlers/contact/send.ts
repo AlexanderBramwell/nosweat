@@ -3,7 +3,11 @@ import { Resend } from 'resend';
 import { assertMethod } from '../../auth.js';
 import { checkRateLimit, clientIp } from '../../rateLimit.js';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function resendClient(): Resend | null {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) return null;
+  return new Resend(key);
+}
 
 const RECIPIENTS = [
   'alex@nosweat.fitness',
@@ -29,6 +33,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({ error: 'Invalid email address' });
+    }
+
+    const resend = resendClient();
+    if (!resend) {
+      return res.status(503).json({ error: 'RESEND_API_KEY is not configured' });
     }
 
     if (!(await checkRateLimit(`contact:${clientIp(req)}`, 5, 600))) {

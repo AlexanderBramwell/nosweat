@@ -3,8 +3,12 @@ import { supabase } from '../../supabase.js';
 import { verifyAuth, assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 
-const VERCEL_API_TOKEN = process.env.VERCEL_API_TOKEN!;
-const VERCEL_PROJECT_ID = process.env.VERCEL_PROJECT_ID!;
+function vercelDomainConfig(): { token: string; projectId: string } | null {
+  const token = process.env.VERCEL_API_TOKEN?.trim();
+  const projectId = process.env.VERCEL_PROJECT_ID?.trim();
+  if (!token || !projectId) return null;
+  return { token, projectId };
+}
 
 /**
  * Add a custom domain to a gym.
@@ -80,13 +84,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(409).json({ error: 'This domain is already in use by another gym' });
     }
 
+    const vercelConfig = vercelDomainConfig();
+    if (!vercelConfig) {
+      return res.status(503).json({ error: 'Vercel domain settings are not configured' });
+    }
+
     // Add domain to Vercel project
     const vercelRes = await fetch(
-      `https://api.vercel.com/v10/projects/${VERCEL_PROJECT_ID}/domains`,
+      `https://api.vercel.com/v10/projects/${vercelConfig.projectId}/domains`,
       {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${VERCEL_API_TOKEN}`,
+          Authorization: `Bearer ${vercelConfig.token}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ name: domainClean }),

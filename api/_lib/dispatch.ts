@@ -31,6 +31,7 @@ import subscriptionsSessionStatus from './handlers/subscriptions/session-status.
 import usersDelete from './handlers/users/delete.js';
 import usersInvite from './handlers/users/invite.js';
 import stripeWebhook from './handlers/webhooks/stripe.js';
+import { missingConfigMessage } from './missingConfig.js';
 
 export type ApiHandler = (
   req: VercelRequest,
@@ -71,21 +72,71 @@ export const API_ROUTES: Record<string, ApiHandler> = {
   'webhooks/stripe': stripeWebhook,
 };
 
+function headerValue(
+  headers: Record<string, string | string[] | undefined> | undefined,
+  name: string,
+): string {
+  const value = headers?.[name] ?? headers?.[name.toLowerCase()];
+  if (Array.isArray(value)) return value[0] || '';
+  return value || '';
+}
+
+function pathFromUrl(raw: string): string {
+  const withoutQuery = (raw.split('?')[0] || '').trim();
+  if (!withoutQuery) return '';
+
+  let pathname = withoutQuery;
+  if (pathname.startsWith('http://') || pathname.startsWith('https://')) {
+    try {
+      pathname = new URL(pathname).pathname;
+    } catch {
+      // Keep the original string when it is not a valid URL.
+    }
+  }
+
+  pathname = decodeURIComponent(pathname).replace(/\/+$/, '');
+  if (pathname.startsWith('/api/')) pathname = pathname.slice('/api/'.length);
+  else if (pathname === '/api' || pathname === '/api/index' || pathname === '/') pathname = '';
+  else if (pathname.startsWith('/')) pathname = pathname.slice(1);
+
+  if (pathname === 'index' || pathname === '[...path]') return '';
+  return pathname;
+}
+
+function pathFromQuery(path: string | string[] | undefined): string {
+  if (!path) return '';
+  const joined = Array.isArray(path) ? path.join('/') : path;
+  return joined.replace(/^\/+/, '').replace(/\/+$/, '');
+}
+
+/**
+ * Resolve the public /api route.
+ *
+ * On Vercel, nested paths reach `api/index` through a rewrite. The original
+ * path may arrive as `query.path`, `x-matched-path`, or the request URL.
+ */
 export function routeFromRequest(req: {
   url?: string;
   originalUrl?: string;
+  headers?: Record<string, string | string[] | undefined>;
   query?: { path?: string | string[] };
 }): string {
-  if (req.query?.path) {
-    return Array.isArray(req.query.path) ? req.query.path.join('/') : req.query.path;
-  }
+  const fromQuery = pathFromQuery(req.query?.path);
+  if (fromQuery) return fromQuery;
 
-  const pathname = decodeURIComponent(((req.originalUrl || req.url || '').split('?')[0]) || '');
-  let path = pathname.replace(/\/+$/, '');
-  if (path.startsWith('/api/')) path = path.slice('/api/'.length);
-  else if (path === '/api' || path === '/') path = '';
-  else if (path.startsWith('/')) path = path.slice(1);
-  return path;
+  const candidates = [
+    headerValue(req.headers, 'x-matched-path'),
+    headerValue(req.headers, 'x-invoke-path'),
+    headerValue(req.headers, 'x-forwarded-uri'),
+    req.originalUrl || '',
+    req.url || '',
+  ];
+
+  for (const candidate of candidates) {
+    const route = pathFromUrl(candidate);
+    if (route) return route;
+  }
+  return '';
 }
 
 async function ensureParsedBody(req: VercelRequest, route: string): Promise<void> {
@@ -106,6 +157,14 @@ export default async function dispatch(req: VercelRequest, res: VercelResponse) 
   if (!handler) {
     return res.status(404).json({ error: 'Not found' });
   }
-  await ensureParsedBody(req, route);
-  return handler(req, res);
+  try {
+    await ensureParsedBody(req, route);
+    return await handler(req, res);
+  } catch (error) {
+    const missing = missingConfigMessage(error);
+    if (missing) {
+      return res.status(503).json({ error: missing });
+    }
+    throw error;
+  }
 }

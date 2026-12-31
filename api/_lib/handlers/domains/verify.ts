@@ -2,8 +2,12 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { supabase } from '../../supabase.js';
 import { verifyAuth, assertMethod } from '../../auth.js';
 
-const VERCEL_API_TOKEN = process.env.VERCEL_API_TOKEN!;
-const VERCEL_PROJECT_ID = process.env.VERCEL_PROJECT_ID!;
+function vercelDomainConfig(): { token: string; projectId: string } | null {
+  const token = process.env.VERCEL_API_TOKEN?.trim();
+  const projectId = process.env.VERCEL_PROJECT_ID?.trim();
+  if (!token || !projectId) return null;
+  return { token, projectId };
+}
 
 /**
  * Check domain verification status.
@@ -51,12 +55,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'No custom domain configured' });
     }
 
+    const vercelConfig = vercelDomainConfig();
+    if (!vercelConfig) {
+      return res.status(503).json({ error: 'Vercel domain settings are not configured' });
+    }
+
     // Check domain status with Vercel
     const vercelRes = await fetch(
-      `https://api.vercel.com/v9/projects/${VERCEL_PROJECT_ID}/domains/${gym.custom_domain}`,
+      `https://api.vercel.com/v9/projects/${vercelConfig.projectId}/domains/${gym.custom_domain}`,
       {
         headers: {
-          Authorization: `Bearer ${VERCEL_API_TOKEN}`,
+          Authorization: `Bearer ${vercelConfig.token}`,
         },
       }
     );

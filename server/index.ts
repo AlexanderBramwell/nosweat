@@ -5,7 +5,7 @@
  * mounts the same catch-all dispatcher that Vercel runs, so local dev uses
  * byte-for-byte the same handler code that ships to production.
  *
- * Production keeps using `/api/[...path]` via Vercel; this file is only the
+ * Production keeps using `/api` via Vercel (`api/index.ts`); this file is only the
  * local adapter.
  */
 
