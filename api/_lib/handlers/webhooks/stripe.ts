@@ -36,8 +36,6 @@ import { captureError } from '../../sentry.js';
 import { planStripeEvent, type StripeEventLike } from '../../stripeWebhookPlan.js';
 import { buffer } from 'micro';
 
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET!;
-
 // The catch-all function disables body parsing so this handler can read the
 // raw request body for Stripe signature verification. Without that, the
 // signature check fails because the body gets parsed and re-serialized.
@@ -56,7 +54,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let event: Stripe.Event;
 
     try {
-      event = stripe.webhooks.constructEvent(buf, sig, webhookSecret);
+      event = stripe.webhooks.constructEvent(buf, sig, process.env.STRIPE_WEBHOOK_SECRET!);
     } catch (err) {
       console.error('Webhook signature verification failed:', err);
       return res.status(400).json({ error: 'Webhook signature verification failed' });
