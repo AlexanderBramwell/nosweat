@@ -85,6 +85,10 @@ jobs:
             exit 1
           fi
 
+      # Hobby allows 12 Serverless Functions. Count the files Vercel would deploy.
+      - name: API function count stays within the Hobby limit
+        run: node scripts/check-api-function-count.mjs
+
   rls:
     name: RLS tests T1 to T8
     runs-on: ubuntu-latest

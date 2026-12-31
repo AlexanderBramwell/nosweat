@@ -210,7 +210,7 @@ Both services mount the project directory for live reloading. Node modules live 
 
 ```
 nosweat/
-├── api/                              # Vercel serverless functions (production)
+├── api/                              # One Vercel catch-all function (production)
 │   ├── lib/                         # Shared API utilities
 │   │   ├── supabase.ts              # Singleton Supabase service client
 │   │   └── auth.ts                  # verifyAuth() + assertMethod() helpers
@@ -314,7 +314,7 @@ nosweat/
 
 ### Why Two API Folders?
 
-- **`/api`** - Vercel serverless functions for production deployment
+- **`/api`** - One Vercel catch-all function (`api/[...path].ts`) for production. Handlers live in `api/_lib/handlers` so Hobby stays within 12 functions.
 - **`/server`** - Express server for local Docker development (same endpoints, better DX)
 
 ### Shared Utilities
@@ -324,8 +324,8 @@ nosweat/
 All API endpoints import from shared utilities rather than duplicating boilerplate:
 
 ```typescript
-import { supabase } from '../lib/supabase';        // Singleton Supabase service client
-import { verifyAuth, assertMethod } from '../lib/auth';  // Auth + method guards
+import { supabase } from '../../supabase';        // Singleton Supabase service client
+import { verifyAuth, assertMethod } from '../../auth';  // Auth + method guards
 
 export default async function handler(req, res) {
   if (!assertMethod(req, res, 'POST')) return;       // 405 if wrong method
