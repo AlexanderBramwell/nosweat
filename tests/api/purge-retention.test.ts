@@ -7,8 +7,8 @@ process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:9';
 process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 delete process.env.CRON_SECRET;
 
-const { cronRejection } = await import('../../api/cron/expire-trials.ts');
-const { default: purgeRetention, purgeExpiredRetention } = await import('../../api/cron/purge-retention.ts');
+const { cronRejection } = await import('../../api/_lib/handlers/cron/expire-trials.ts');
+const { default: purgeRetention, purgeExpiredRetention } = await import('../../api/_lib/handlers/cron/purge-retention.ts');
 
 type MockResponse = {
   statusCode: number;

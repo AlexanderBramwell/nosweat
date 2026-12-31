@@ -24,7 +24,7 @@ test('only the gym owner can delete that gym', () => {
 
 test('gym deletion goes through the server and removes auth users and storage files', () => {
   const client = readFileSync(new URL('../../src/components/GymAdmin/DataManagement.tsx', import.meta.url), 'utf8');
-  const server = readFileSync(new URL('../../api/gyms/delete.ts', import.meta.url), 'utf8');
+  const server = readFileSync(new URL('../../api/_lib/handlers/gyms/delete.ts', import.meta.url), 'utf8');
   assert.equal(client.includes('/api/gyms/delete'), true);
   assert.equal(client.includes("rpc('delete_gym_data')"), false);
   assert.equal(server.includes('auth.admin.deleteUser'), true);
@@ -37,7 +37,7 @@ process.env.SUPABASE_SERVICE_KEY = 'test-service-key';
 process.env.VITE_SUPABASE_ANON_KEY = 'test-anon-key';
 
 test('a logged-out gym delete is refused', async () => {
-  const { default: remove } = await import('../../api/gyms/delete.ts');
+  const { default: remove } = await import('../../api/_lib/handlers/gyms/delete.ts');
   const res = {
     statusCode: 0,
     payload: undefined as unknown,

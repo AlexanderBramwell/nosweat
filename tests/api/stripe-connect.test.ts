@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 test('Connect stays on Accounts v1', () => {
-  const dir = new URL('../../api/connect/', import.meta.url);
+  const dir = new URL('../../api/_lib/handlers/connect/', import.meta.url);
   const files = readdirSync(dir).filter((name) => name.endsWith('.ts'));
   const source = files.map((name) => readFileSync(join(dir.pathname, name), 'utf8')).join('\n');
   assert.equal(source.includes('stripe.accounts.'), true);
