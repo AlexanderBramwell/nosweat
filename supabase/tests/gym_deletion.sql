@@ -98,16 +98,16 @@ INSERT INTO storage.objects (bucket_id, name) VALUES
   ('gym-assets', 'd1a00000-0000-0000-0000-00000000000a/logo.png'),
   ('gym-assets', 'd1b00000-0000-0000-0000-00000000000b/logo.png');
 
--- delete_user now removes the profile and the auth user, and keeps anonymised payments.
+-- delete_user still removes the profile and the auth user when the owner
+-- calls it. Authenticated clients cannot execute it; the API uses the
+-- service role. The jwt claim is what the function checks.
 DO $$
 DECLARE
   profile_left integer;
   auth_left integer;
 BEGIN
   PERFORM set_config('request.jwt.claim.sub', 'd1000000-0000-0000-0000-0000000000b1', true);
-  SET ROLE authenticated;
   PERFORM public.delete_user('d1000000-0000-0000-0000-0000000000b2');
-  RESET ROLE;
 
   SELECT count(*) INTO profile_left
   FROM public.profiles

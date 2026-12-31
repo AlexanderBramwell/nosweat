@@ -294,7 +294,7 @@ EXCEPTION
     RAISE;
 END $$;
 
--- SEC-09
+-- SEC-09: every public function pins search_path, not only SECURITY DEFINER.
 DO $$
 DECLARE
   missing text;
@@ -306,8 +306,7 @@ BEGIN
   INTO missing
   FROM pg_proc p
   JOIN pg_namespace n ON n.oid = p.pronamespace
-  WHERE p.prosecdef
-    AND n.nspname = 'public'
+  WHERE n.nspname = 'public'
     AND NOT EXISTS (
       SELECT 1
       FROM unnest(COALESCE(p.proconfig, ARRAY[]::text[])) AS cfg
@@ -319,6 +318,6 @@ BEGIN
     );
 
   IF missing IS NOT NULL THEN
-    RAISE EXCEPTION 'SECURITY DEFINER functions missing search_path = public, pg_temp: %', missing;
+    RAISE EXCEPTION 'public functions missing search_path = public, pg_temp: %', missing;
   END IF;
 END $$;
