@@ -276,7 +276,7 @@ async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
 // can't sign up for multiple free trials at the same gym.
 async function handleSetupIntentSucceeded(setupIntent: Stripe.SetupIntent) {
   try {
-    const userId = setupIntent.metadata.user_id;
+    const userId = setupIntent.metadata?.user_id;
 
     // Update trial membership with payment method
     await supabase
@@ -304,18 +304,17 @@ async function handleSetupIntentSucceeded(setupIntent: Stripe.SetupIntent) {
   }
 }
 
-// The current period end moved from the top-level subscription onto the
-// subscription item in recent Stripe API versions. Read the item first and fall
-// back to the legacy top-level field, returning an ISO string (or null).
+// The current period end lives on the subscription item in this Stripe API
+// version. Read the first item and return an ISO string, or null.
 function subscriptionPeriodEnd(subscription: Stripe.Subscription): string | null {
   const item = subscription.items?.data?.[0] as { current_period_end?: number } | undefined;
-  const ts = item?.current_period_end ?? subscription.current_period_end;
+  const ts = item?.current_period_end;
   return ts ? new Date(ts * 1000).toISOString() : null;
 }
 
 function subscriptionPeriodStart(subscription: Stripe.Subscription): string | null {
   const item = subscription.items?.data?.[0] as { current_period_start?: number } | undefined;
-  const ts = item?.current_period_start ?? subscription.current_period_start;
+  const ts = item?.current_period_start;
   return ts ? new Date(ts * 1000).toISOString() : null;
 }
 

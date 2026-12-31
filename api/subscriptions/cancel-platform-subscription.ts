@@ -48,10 +48,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       cancel_at_period_end: cancelAtPeriodEnd,
     });
 
-    // current_period_end moved onto the subscription item in recent API
-    // versions; read the item first, fall back to the legacy top-level field.
+    // current_period_end lives on the subscription item in this Stripe API version.
     const item = subscription.items?.data?.[0] as { current_period_end?: number } | undefined;
-    const periodEndTs = item?.current_period_end ?? subscription.current_period_end;
+    const periodEndTs = item?.current_period_end;
     const currentPeriodEnd = periodEndTs ? new Date(periodEndTs * 1000).toISOString() : null;
 
     // Reflect the change immediately for instant UI feedback; the

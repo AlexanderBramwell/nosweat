@@ -49,7 +49,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       targetGymId: target?.gym_id ?? null,
       gymId,
     });
-    if (!decision.ok) {
+    if (decision.ok === false) {
       return res.status(decision.status).json({ error: decision.error });
     }
 
