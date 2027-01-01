@@ -5,6 +5,7 @@ import { verifyAuth, assertMethod } from '../../auth.js';
 import { sanitizeMetadata, getOrCreateStripeCustomer } from '../../stripe-helpers.js';
 import { checkRateLimit } from '../../rateLimit.js';
 import { captureError } from '../../sentry.js';
+import { TRIAL_SETUP, trialRefusal } from '../../memberTrial.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -32,38 +33,39 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
     }
 
-    // Check if user already used their trial
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('trial_used')
-      .eq('id', userId)
-      .single();
+    const [profile, feature, trial] = await Promise.all([
+      supabase.from('profiles').select('gym_id, trial_used').eq('id', userId).single(),
+      supabase.from('gym_features').select('enabled').eq('gym_id', gymId)
+        .eq('feature_key', 'trial_memberships').maybeSingle(),
+      supabase.from('trial_memberships').select('stripe_payment_method_id').eq('user_id', userId).maybeSingle(),
+    ]);
+    const lookupError = profile.error ?? feature.error ?? trial.error;
+    if (lookupError) throw lookupError;
 
-    if (profile && profile.trial_used) {
-      return res.status(400).json({ error: 'Trial already used' });
+    const refusal = trialRefusal({
+      memberGymId: profile.data?.gym_id ?? null,
+      gymId,
+      trialsOn: feature.data?.enabled === true,
+      trialUsed: profile.data?.trial_used === true,
+      hasConfirmedTrial: Boolean(trial.data?.stripe_payment_method_id),
+    });
+    if (refusal) {
+      return res.status(400).json({ error: refusal });
     }
 
     // Get or create Stripe customer
     const stripeCustomerId = await getOrCreateStripeCustomer(userId, user.email);
 
-    // Create setup intent for future payments (no charge now)
+    // Save a card without charging it. The trial itself starts in the webhook,
+    // once Stripe confirms the card (see memberTrial.ts).
     const setupIntent = await stripe.setupIntents.create({
       customer: stripeCustomerId,
       payment_method_types: ['card'],
       metadata: {
         user_id: sanitizeMetadata(userId),
-        payment_type: 'trial-setup',
+        gym_id: sanitizeMetadata(gymId),
+        payment_type: TRIAL_SETUP,
       },
-    });
-
-    // Create trial membership record. gym_id is required: trial_memberships has
-    // a NOT NULL gym_id on a freshly-provisioned database.
-    await supabase.from('trial_memberships').insert({
-      user_id: userId,
-      gym_id: gymId,
-      stripe_setup_intent_id: setupIntent.id,
-      status: 'active',
-      auto_convert_enabled: true,
     });
 
     return res.status(200).json({

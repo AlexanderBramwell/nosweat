@@ -1,7 +1,7 @@
 // =============================================================================
 // Trial Expiry Sweep - Scheduled Cron Job
 //
-// PURPOSE: Member free trials run for 7 days (see create-setup-intent.ts and the
+// PURPOSE: Member free trials run for 7 days (see memberTrial.ts and the
 // trial_memberships table). When a trial period ends we simply mark it expired -
 // no automatic charge is taken. Members are prompted to subscribe manually.
 //

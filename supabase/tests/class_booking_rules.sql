@@ -121,3 +121,21 @@ BEGIN
     RAISE EXCEPTION 'places: more bookings than places';
   END IF;
 END $$;
+
+-- A member can read their own trial but cannot extend it.
+DO $$
+DECLARE
+  changed integer;
+BEGIN
+  PERFORM set_config('request.jwt.claim.sub', '7e31c000-0000-4000-8000-000000000003', true);
+  SET LOCAL ROLE authenticated;
+  IF NOT EXISTS (SELECT 1 FROM public.trial_memberships) THEN
+    RAISE EXCEPTION 'trial: a member could not read their own trial';
+  END IF;
+  UPDATE public.trial_memberships SET trial_end_date = now() + interval '1 year';
+  GET DIAGNOSTICS changed = ROW_COUNT;
+  RESET ROLE;
+  IF changed <> 0 THEN
+    RAISE EXCEPTION 'trial: a member extended their own trial';
+  END IF;
+END $$;

@@ -29,7 +29,7 @@ const SetupForm: React.FC<SetupFormProps> = ({ userId, clientSecret, onSuccess, 
         .from('trial_memberships')
         .select('status, stripe_payment_method_id')
         .eq('user_id', userId)
-        .single();
+        .maybeSingle();
 
       if (trialMembership && trialMembership.stripe_payment_method_id) {
         return;
