@@ -10,36 +10,6 @@ interface PlatformLayoutProps {
   children: ReactNode;
 }
 
-const DropletIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 40 44" className={className} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="dropToggleGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#2563eb" />
-        <stop offset="100%" stopColor="#7c3aed" />
-      </linearGradient>
-    </defs>
-    <path
-      d="M20,3 C20,3 8,18 8,27 A12,12 0 0 0 32,27 C32,18 20,3 20,3 Z"
-      fill="url(#dropToggleGrad)"
-      opacity="0.15"
-    />
-    <path
-      d="M20,3 C20,3 8,18 8,27 A12,12 0 0 0 32,27 C32,18 20,3 20,3 Z"
-      fill="none"
-      stroke="url(#dropToggleGrad)"
-      strokeWidth="2"
-      strokeLinejoin="round"
-    />
-    <line
-      x1="11" y1="12"
-      x2="29" y2="36"
-      stroke="url(#dropToggleGrad)"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 const ChevronIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 12 12" width="12" height="12" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M3 5l3 3 3-3" />
@@ -258,7 +228,11 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
             aria-expanded={mobileMenuOpen}
           >
             <span className={styles.mobileToggleLabel}>Menu</span>
-            <DropletIcon className={styles.mobileToggleIcon} />
+            <span className={styles.mobileToggleIcon} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         </div>
 
