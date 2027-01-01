@@ -23,6 +23,9 @@ const VIEWPORT = { width: 1280, height: 720 };
 const FIXED_TIME = new Date('2026-01-15T12:00:00.000Z');
 const BASELINE_DIR = new URL('../tests/visual/baselines/', import.meta.url);
 const DIFF_DIR = new URL('../tests/visual/diffs/', import.meta.url);
+// New screenshots for stories that are new or changed. Browsers rasterise text
+// differently across machines, so a baseline has to come from the CI run.
+const ACTUAL_DIR = new URL('../tests/visual/actual/', import.meta.url);
 const UPDATE = process.argv.includes('--update') || process.env.UPDATE_STORYBOOK_BASELINE === '1';
 
 function serve(root) {
@@ -142,7 +145,10 @@ function listBaselines() {
 const storybookRoot = new URL('../storybook-static', import.meta.url).pathname;
 ensureStorybookBuild(storybookRoot);
 mkdirSync(BASELINE_DIR, { recursive: true });
-if (!UPDATE) mkdirSync(DIFF_DIR, { recursive: true });
+if (!UPDATE) {
+  mkdirSync(DIFF_DIR, { recursive: true });
+  mkdirSync(ACTUAL_DIR, { recursive: true });
+}
 
 const storybook = await serve(storybookRoot);
 const browser = await chromium.launch();
@@ -178,6 +184,9 @@ try {
         if (!error || error.code !== 'ENOENT') throw error;
       }
       const comparison = compareStoryScreenshot({ actualPng: png, baselinePng });
+      if (!comparison.ok) {
+        writeFileSync(new URL(`${story.id}.png`, ACTUAL_DIR), png);
+      }
       if (!comparison.ok && comparison.diffPng) {
         writeFileSync(new URL(`${story.id}.png`, DIFF_DIR), comparison.diffPng);
       }
