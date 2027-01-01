@@ -146,7 +146,15 @@ const BookingConfirmation: React.FC = () => {
                   </svg>
                   Day
                 </div>
-                <div className={styles.detailValue}>{booking.classDay}</div>
+                <div className={styles.detailValue}>
+                  {booking.classDate
+                    ? new Date(booking.classDate).toLocaleDateString('en-GB', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                      })
+                    : booking.classDay}
+                </div>
               </div>
 
               <div className={styles.detailRow}>

@@ -19,6 +19,7 @@
 //     the userId in the request body (prevents paying on behalf of others)
 //   - sanitizeMetadata() strips HTML tags from class details before storing
 //     in Stripe metadata (prevents XSS in the Stripe dashboard)
+//   - The class, its date and its free places are read from the database
 //   - All class details are stored in payment metadata so the webhook handler
 //     can create the booking without additional DB lookups
 // =============================================================================
@@ -32,15 +33,16 @@ import { sanitizeMetadata, getOrCreateStripeCustomer } from '../../stripe-helper
 import { checkRateLimit } from '../../rateLimit.js';
 import { captureError } from '../../sentry.js';
 import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../../connectCharge.js';
+import { dayPassRefusal, type DayPassClass } from '../../dayPassClass.js';
 import { cardAuthentication } from '../../cardAuthentication.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
 
   try {
-    const { userId, classId, classDetails, gymId } = req.body;
+    const { userId, classId, gymId } = req.body;
 
-    if (!userId || !classId || !classDetails) {
+    if (!userId || !classId) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
@@ -58,6 +60,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (!(await checkRateLimit(`payment-intent:${userId}`, 10, 60))) {
       return res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
+    }
+
+    // Read the class from the timetable, never from the browser, and refuse a
+    // class that is full or has started before any money is taken.
+    const { data: booked, error: classError } = await supabase
+      .rpc('day_pass_class', { p_gym_id: gymId, p_user_id: userId, p_class_id: String(classId) })
+      .maybeSingle<DayPassClass>();
+    // 22xxx means the class id itself was not valid.
+    if (classError && !classError.code?.startsWith('22')) throw classError;
+
+    const refusal = dayPassRefusal(booked);
+    if (refusal || !booked) {
+      return res.status(409).json({ error: refusal });
     }
 
     // Get or create the Stripe customer for this user (idempotent).
@@ -95,10 +110,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       metadata: {
         user_id: sanitizeMetadata(userId),
         class_id: sanitizeMetadata(classId),
-        class_day: sanitizeMetadata(classDetails.day),
-        class_time: sanitizeMetadata(classDetails.time),
-        class_name: sanitizeMetadata(classDetails.className),
-        coach_name: sanitizeMetadata(classDetails.coach || ''),
+        class_day: sanitizeMetadata(booked.class_day),
+        class_time: sanitizeMetadata(booked.class_time),
+        class_name: sanitizeMetadata(booked.class_name),
+        class_date: booked.class_date,
         payment_type: 'day-pass',
         gym_id: sanitizeMetadata(gymId || ''),
       },
@@ -123,7 +138,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       payment_type: 'day-pass',
       metadata: {
         class_id: classId,
-        class_details: classDetails,
+        class_date: booked.class_date,
       },
     });
 

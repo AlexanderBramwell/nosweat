@@ -120,13 +120,17 @@ export interface DatedClass {
 }
 
 /**
- * The classes that run on one date. A weekly slot has no date of its own, so
- * each date gets an id of `<slot id>__<year>-<month>-<day>`. Members book that
- * id and coaches read it back, so both must build it here.
+ * A weekly slot has no date of its own, so each date gets an id of
+ * `<slot id>__<year>-<month>-<day>`. Members and day pass visitors book that id,
+ * coaches read it back and the database checks it, so always build it here.
  */
+export function datedClassId(slotId: string, date: Date): string {
+  return `${slotId}__${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+/** The classes that run on one date. */
 export function classesOnDate(schedule: GymScheduleEntry[], date: Date): DatedClass[] {
   const day = SCHEDULE_DAYS[(date.getDay() + 6) % 7];
-  const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 
   return schedule
     .filter((slot) => slot.is_active && slot.day_of_week === day)
@@ -136,7 +140,7 @@ export function classesOnDate(schedule: GymScheduleEntry[], date: Date): DatedCl
       const startsAt = new Date(date);
       startsAt.setHours(hour, minute, 0, 0);
       return {
-        classId: `${slot.id}__${dateKey}`,
+        classId: datedClassId(slot.id, date),
         time: formatClassTime(slot.start_time),
         className: slot.class_name,
         maxCapacity: slot.max_capacity,

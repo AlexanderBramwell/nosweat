@@ -11,6 +11,7 @@ import type { User } from '@supabase/supabase-js';
 import type { ClassSchedule } from '../../types';
 import { createDayPassPaymentIntent, pollForBooking } from '../../services/dayPassService';
 import { isPrimaryClass, getClassTypes, classifyClass } from '../../utils/classType';
+import { datedClassId } from '../../lib/classSchedule';
 import { formatDayPassTime, isPastClassToday } from './dayPassTimes';
 import styles from './DayPassModal.module.scss';
 
@@ -186,7 +187,6 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
       const clientSecret = await createDayPassPaymentIntent({
         userId: user?.id,
         classId: classInfo.id,
-        classDetails: classInfo,
         gymId: gym?.id,
       });
       setClientSecret(clientSecret);
@@ -248,7 +248,10 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
   const next7Days = getNext7Days();
 
   const getClassesByDay = (dayName: string, day: Date) => {
-    return weeklySchedule.filter(cls => cls.day === dayName && !isPastClassToday(day, cls.time));
+    // The id carries the date, so the pass is for that day and not every week.
+    return weeklySchedule
+      .filter(cls => cls.day === dayName && !isPastClassToday(day, cls.time))
+      .map(cls => ({ ...cls, id: datedClassId(cls.id, day) }));
   };
 
   // Map the shared class-type classification to this modal's card styles.
@@ -430,7 +433,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
 
                           return (
                             <button
-                              key={`${classInfo.id}-${date}`}
+                              key={classInfo.id}
                               className={`${styles.classCard} ${getClassTypeStyle(matchingType)}`}
                               onClick={() => handleClassSelection(classInfo, date, matchingType)}
                               type="button"
@@ -459,7 +462,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
 
                           return (
                             <button
-                              key={classInfo.id + date}
+                              key={classInfo.id}
                               className={`${styles.classCard} ${getClassTypeStyle(classInfo.className)}`}
                               onClick={() => handleClassSelection(classInfo, date, classInfo.className)}
                               type="button"

@@ -139,3 +139,59 @@ BEGIN
     RAISE EXCEPTION 'trial: a member extended their own trial';
   END IF;
 END $$;
+
+-- A day pass is for one class on one date. It uses up a place, and the server is
+-- told when a class is full or already booked before it takes any money.
+DO $$
+DECLARE
+  day date := current_date + 7;
+  evening text := '7e31d000-0000-4000-8000-000000000001__' || to_char(day, 'YYYY-FMMM-FMDD');
+  gym uuid := '7e31a000-0000-4000-8000-00000000000a';
+  visitor uuid := '7e31c000-0000-4000-8000-000000000004';
+  other uuid := '7e31c000-0000-4000-8000-000000000003';
+  pass record;
+  got text;
+BEGIN
+  DELETE FROM public.bookings WHERE class_id = evening;
+
+  SET LOCAL ROLE service_role;
+  SELECT * INTO pass FROM public.day_pass_class(gym, visitor, evening);
+  RESET ROLE;
+  IF pass.is_full OR pass.already_booked OR pass.class_name <> 'Evening'
+     OR pass.class_date <> (day + time '18:30') AT TIME ZONE 'Europe/London' THEN
+    RAISE EXCEPTION 'day pass: an open class came back as %', pass;
+  END IF;
+
+  -- What the Stripe webhook saves.
+  INSERT INTO public.bookings (user_id, gym_id, class_id, class_day, class_time, class_name, class_date, booking_type, status)
+  VALUES (visitor, gym, evening, pass.class_day, pass.class_time, pass.class_name, pass.class_date, 'day-pass', 'confirmed');
+
+  got := pg_temp.try_booking(1, evening);
+  IF got NOT LIKE 'A class you chose is now full%' THEN
+    RAISE EXCEPTION 'day pass: it did not use up the place, "%"', got;
+  END IF;
+
+  SELECT * INTO pass FROM public.day_pass_class(gym, visitor, evening);
+  IF NOT pass.already_booked THEN
+    RAISE EXCEPTION 'day pass: a second pass for the same class was allowed';
+  END IF;
+  SELECT * INTO pass FROM public.day_pass_class(gym, other, evening);
+  IF NOT pass.is_full OR pass.already_booked THEN
+    RAISE EXCEPTION 'day pass: a full class came back as %', pass;
+  END IF;
+
+  BEGIN
+    PERFORM public.day_pass_class(gym, visitor, '7e31d000-0000-4000-8000-000000000001');
+    RAISE EXCEPTION 'day pass: a class with no date was accepted';
+  EXCEPTION WHEN invalid_parameter_value THEN NULL;
+  END;
+
+  -- The function can see who is booked, so only the server may call it.
+  SET LOCAL ROLE authenticated;
+  BEGIN
+    PERFORM public.day_pass_class(gym, other, evening);
+    RAISE EXCEPTION 'day pass: a signed-in person called the server function';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+END $$;
