@@ -1,0 +1,63 @@
+.rosterHeader,
+.rosterClassHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rosterDate,
+.rosterClassName {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.rosterDate {
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.rosterClassName {
+  font-size: 1rem;
+}
+
+.rosterClass {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.rosterCount {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.rosterNote,
+.rosterEmpty {
+  color: var(--color-muted);
+}
+
+.rosterNote {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.rosterEmpty {
+  margin: 0.5rem 0 0;
+}
+
+.rosterPeople {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+
+.rosterPerson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  color: var(--color-text);
+}

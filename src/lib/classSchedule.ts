@@ -100,3 +100,47 @@ export function groupClassesByDay(entries: GymScheduleEntry[]): Record<ScheduleD
   }
   return grouped;
 }
+
+// Convert a 'HH:MM:SS' time string into a friendly '6:00 AM' label.
+export function formatClassTime(time: string): string {
+  const [hourStr, minuteStr] = time.split(':');
+  const hour = Number(hourStr);
+  const minute = Number(minuteStr);
+  const period = hour >= 12 ? 'PM' : 'AM';
+  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
+}
+
+export interface DatedClass {
+  classId: string;
+  time: string;
+  className: string;
+  maxCapacity: number;
+  classDateISO: string;
+}
+
+/**
+ * The classes that run on one date. A weekly slot has no date of its own, so
+ * each date gets an id of `<slot id>__<year>-<month>-<day>`. Members book that
+ * id and coaches read it back, so both must build it here.
+ */
+export function classesOnDate(schedule: GymScheduleEntry[], date: Date): DatedClass[] {
+  const day = SCHEDULE_DAYS[(date.getDay() + 6) % 7];
+  const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+
+  return schedule
+    .filter((slot) => slot.is_active && slot.day_of_week === day)
+    .sort((a, b) => a.start_time.localeCompare(b.start_time))
+    .map((slot) => {
+      const [hour, minute] = slot.start_time.split(':').map(Number);
+      const startsAt = new Date(date);
+      startsAt.setHours(hour, minute, 0, 0);
+      return {
+        classId: `${slot.id}__${dateKey}`,
+        time: formatClassTime(slot.start_time),
+        className: slot.class_name,
+        maxCapacity: slot.max_capacity,
+        classDateISO: startsAt.toISOString(),
+      };
+    });
+}

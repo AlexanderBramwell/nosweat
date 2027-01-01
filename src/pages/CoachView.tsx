@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Section, Container, Button, Card } from '../components/common';
+import { ClassRoster } from '../components/ClassRoster';
 import { WorkoutViewDrawer } from '../components/WODEditor/WorkoutViewDrawer';
 import { CoachProfileEditor } from '../components/CoachProfileEditor';
 import { workoutService } from '../services/workoutService';
@@ -63,7 +64,6 @@ const CoachView = () => {
   const [activeTab, setActiveTab] = useState<TabType>('today');
   const [workouts, setWorkouts] = useState<WorkoutDB[]>([]);
   const [todaysWorkout, setTodaysWorkout] = useState<WorkoutDB | null>(null);
-  const [todaysBookings, setTodaysBookings] = useState<BookingWithUser[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedWorkout, setSelectedWorkout] = useState<WorkoutDB | null>(null);
@@ -211,13 +211,6 @@ const CoachView = () => {
     }
   };
 
-  // Load bookings when today's workout changes
-  useEffect(() => {
-    if (todaysWorkout) {
-      loadTodaysBookings(todaysWorkout.id);
-    }
-  }, [todaysWorkout]);
-
   // Load bookings when selected workout changes
   useEffect(() => {
     if (selectedWorkout) {
@@ -248,15 +241,6 @@ const CoachView = () => {
       console.error('Error loading workouts:', error);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const loadTodaysBookings = async (workoutId: string) => {
-    try {
-      const bookings = await wodBookingService.getWorkoutBookings(workoutId);
-      setTodaysBookings(bookings);
-    } catch (error) {
-      console.error('Error loading bookings:', error);
     }
   };
 
@@ -429,117 +413,84 @@ const CoachView = () => {
                 {/* Today's Class Tab */}
                 {activeTab === 'today' && (
                   <div className={styles.tabPanel}>
-                    {todaysWorkout ? (
-                      <div className={styles.todayGrid}>
+                    <div className={styles.todayGrid}>
+                        <ClassRoster />
+
                         {/* Workout Details */}
-                        <Card variant="raised">
-                          <div className={styles.todayWorkout}>
-                            <div className={styles.todayWorkoutHeader}>
-                              <span className={styles.todayWorkoutType}>{todaysWorkout.type.toUpperCase()}</span>
-                              <h2 className={styles.todayWorkoutTitle}>{todaysWorkout.title}</h2>
-                              <p className={styles.todayWorkoutDate}>
-                                {new Date(todaysWorkout.date).toLocaleDateString('en-US', {
-                                  weekday: 'long',
-                                  year: 'numeric',
-                                  month: 'long',
-                                  day: 'numeric'
-                                })}
-                              </p>
+                        {todaysWorkout ? (
+                          <Card variant="raised">
+                            <div className={styles.todayWorkout}>
+                              <div className={styles.todayWorkoutHeader}>
+                                <span className={styles.todayWorkoutType}>{todaysWorkout.type.toUpperCase()}</span>
+                                <h2 className={styles.todayWorkoutTitle}>{todaysWorkout.title}</h2>
+                                <p className={styles.todayWorkoutDate}>
+                                  {new Date(todaysWorkout.date).toLocaleDateString('en-US', {
+                                    weekday: 'long',
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric'
+                                  })}
+                                </p>
+                              </div>
+
+                              {todaysWorkout.description && (
+                                <p className={styles.todayWorkoutDescription}>{todaysWorkout.description}</p>
+                              )}
+
+                              {todaysWorkout.warmup && todaysWorkout.warmup.length > 0 && (
+                                <div className={styles.todaySection}>
+                                  <h4>Warmup</h4>
+                                  <ul>
+                                    {todaysWorkout.warmup.map((item, i) => (
+                                      <li key={i}>{item}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {todaysWorkout.strength && todaysWorkout.strength.length > 0 && (
+                                <div className={styles.todaySection}>
+                                  <h4>Strength</h4>
+                                  <ul>
+                                    {todaysWorkout.strength.map((item, i) => (
+                                      <li key={i}>{item}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {todaysWorkout.metcon && todaysWorkout.metcon.length > 0 && (
+                                <div className={styles.todaySection}>
+                                  <h4>MetCon</h4>
+                                  <ul>
+                                    {todaysWorkout.metcon.map((item, i) => (
+                                      <li key={i}>{item}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {todaysWorkout.cooldown && todaysWorkout.cooldown.length > 0 && (
+                                <div className={styles.todaySection}>
+                                  <h4>Cooldown</h4>
+                                  <ul>
+                                    {todaysWorkout.cooldown.map((item, i) => (
+                                      <li key={i}>{item}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
                             </div>
-
-                            {todaysWorkout.description && (
-                              <p className={styles.todayWorkoutDescription}>{todaysWorkout.description}</p>
-                            )}
-
-                            {todaysWorkout.warmup && todaysWorkout.warmup.length > 0 && (
-                              <div className={styles.todaySection}>
-                                <h4>Warmup</h4>
-                                <ul>
-                                  {todaysWorkout.warmup.map((item, i) => (
-                                    <li key={i}>{item}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-
-                            {todaysWorkout.strength && todaysWorkout.strength.length > 0 && (
-                              <div className={styles.todaySection}>
-                                <h4>Strength</h4>
-                                <ul>
-                                  {todaysWorkout.strength.map((item, i) => (
-                                    <li key={i}>{item}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-
-                            {todaysWorkout.metcon && todaysWorkout.metcon.length > 0 && (
-                              <div className={styles.todaySection}>
-                                <h4>MetCon</h4>
-                                <ul>
-                                  {todaysWorkout.metcon.map((item, i) => (
-                                    <li key={i}>{item}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-
-                            {todaysWorkout.cooldown && todaysWorkout.cooldown.length > 0 && (
-                              <div className={styles.todaySection}>
-                                <h4>Cooldown</h4>
-                                <ul>
-                                  {todaysWorkout.cooldown.map((item, i) => (
-                                    <li key={i}>{item}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                          </div>
-                        </Card>
-
-                        {/* Bookings List */}
-                        <Card variant="raised">
-                          <div className={styles.todayBookings}>
-                            <div className={styles.todayBookingsHeader}>
-                              <h3>Class Roster</h3>
-                              <span className={styles.todayBookingsCount}>
-                                {todaysBookings.length} / {MAX_WORKOUT_CAPACITY}
-                              </span>
+                          </Card>
+                        ) : (
+                          <Card variant="raised">
+                            <div className={styles.noWorkout}>
+                              <h3>No Workout Scheduled</h3>
+                              <p>There's no workout published for today.</p>
                             </div>
-
-                            <div className={styles.todayCapacityBar}>
-                              <div
-                                className={styles.todayCapacityFill}
-                                style={{ width: `${(todaysBookings.length / MAX_WORKOUT_CAPACITY) * 100}%` }}
-                              />
-                            </div>
-
-                            {todaysBookings.length === 0 ? (
-                              <p className={styles.noBookings}>No bookings yet for today's class.</p>
-                            ) : (
-                              <ul className={styles.todayBookingList}>
-                                {todaysBookings.map((booking, index) => (
-                                  <li key={booking.id} className={styles.todayBookingItem}>
-                                    <span className={styles.todayBookingNumber}>{index + 1}</span>
-                                    <div className={styles.todayBookingInfo}>
-                                      <span className={styles.todayBookingName}>{booking.userName}</span>
-                                      <span className={styles.todayBookingEmail}>{booking.userEmail}</span>
-                                    </div>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        </Card>
-                      </div>
-                    ) : (
-                      <Card variant="raised">
-                        <div className={styles.noWorkout}>
-                          <h3>No Workout Scheduled</h3>
-                          <p>There's no workout published for today.</p>
-                        </div>
-                      </Card>
-                    )}
+                          </Card>
+                        )}
+                    </div>
                   </div>
                 )}
 

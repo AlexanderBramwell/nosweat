@@ -75,3 +75,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: The database tests check is called "Logged-out RLS tests" again, the name the `develop` branch rule waits for. It still runs the whole suite.
 - 2027-01-01: The published Storybook builds on Node 22 again. It had failed to publish since 16 December.
 - 2027-01-01: CI keeps the Storybook screenshots that differ, so a design change is reviewed from the same images the check uses.
+- 2027-01-01: Coach View lists the real bookings for each class, by day. Before this, it read a separate booking table that members' class bookings never reach.
