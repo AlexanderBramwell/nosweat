@@ -6,6 +6,8 @@ import { useStripePayment } from '../../hooks/useStripePayment';
 import { stripePromise } from '../../lib/stripe';
 import { supabase } from '../../lib/supabase';
 import { formatCurrency, formatPriceShort, friendlyPaymentError, DAY_PASS_PRICE_PENCE } from '../../utils/payment';
+import { useAuth } from '../../contexts/AuthContext';
+import { sanitizeInput } from '../../utils/security';
 import { useTenant, useGymPath } from '../../contexts/TenantContext';
 import type { User } from '@supabase/supabase-js';
 import type { ClassSchedule } from '../../types';
@@ -69,6 +71,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
   const gymPath = useGymPath();
   const { schedule, gym, isDemoGym } = useTenant();
+  const { login, signup } = useAuth();
   const dayPassPence = gym?.day_pass_price_pence ?? DAY_PASS_PRICE_PENCE;
   const dayPassLabel = formatPriceShort(dayPassPence);
 
@@ -91,7 +94,9 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
   const [hasAgreedToDisclaimer, setHasAgreedToDisclaimer] = useState(false);
   const [selectedClassType, setSelectedClassType] = useState<'crossfit' | 'opengym'>('crossfit');
 
@@ -108,6 +113,8 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
       setClientSecret(null);
       setError(null);
       setAuthError(null);
+      setAuthNotice(null);
+      setName('');
       setEmail('');
       setPassword('');
       setHasAgreedToDisclaimer(false);
@@ -138,28 +145,26 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
+    setAuthNotice(null);
     setIsLoading(true);
 
     try {
+      // The shared sign-up saves their name and joins them to this gym.
       if (authMode === 'login') {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
-        setIsAuthenticated(true);
-        setUser(data.user);
-        setCurrentStep('class-selection');
+        await login(email.trim(), password);
       } else {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-        });
-        if (error) throw error;
-        setIsAuthenticated(true);
-        setUser(data.user);
-        setCurrentStep('class-selection');
+        await signup(email.trim(), password, sanitizeInput(name), gym?.slug);
       }
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        setAuthMode('login');
+        setAuthNotice('Check your email to confirm your account, then sign in here to carry on.');
+        return;
+      }
+      setIsAuthenticated(true);
+      setUser(session.user);
+      setCurrentStep('class-selection');
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
@@ -311,6 +316,22 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
             </div>
 
             <form onSubmit={handleAuth} className={styles.authForm}>
+              {authNotice && <p role="status" className={styles.dayPassSubtitle}>{authNotice}</p>}
+
+              {authMode === 'signup' && (
+                <div className={styles.dayPassFieldGroup}>
+                  <label htmlFor="day-pass-name">Full Name</label>
+                  <input
+                    type="text"
+                    id="day-pass-name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                    autoComplete="name"
+                  />
+                </div>
+              )}
+
               <div className={styles.dayPassFieldGroup}>
                 <label htmlFor="email">Email</label>
                 <input

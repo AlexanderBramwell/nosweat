@@ -139,3 +139,38 @@ EXCEPTION
     RESET ROLE;
     RAISE;
 END $$;
+
+-- The class list names everyone booked at the coach's gym, even a day pass
+-- visitor whose account is at another gym. It never shows another gym's list.
+INSERT INTO public.bookings (user_id, gym_id, class_id, class_day, class_time, class_name, booking_type, status)
+VALUES (
+  '7e21c000-0000-4000-8000-000000000006', '7e21a000-0000-4000-8000-00000000000a',
+  'roster-visitor', 'Monday', '6:00 AM', 'Group Training', 'day-pass', 'confirmed'
+);
+
+DO $$
+DECLARE
+  viewer record;
+  listed text;
+  refused boolean;
+BEGIN
+  FOR viewer IN SELECT id, email FROM public.profiles WHERE email LIKE 'roster-%' LOOP
+    PERFORM set_config('request.jwt.claim.sub', viewer.id::text, true);
+    SET LOCAL ROLE authenticated;
+    refused := false;
+    listed := NULL;
+    BEGIN
+      SELECT string_agg(full_name, ',') INTO listed
+      FROM public.class_roster(ARRAY['roster-visitor']);
+    EXCEPTION WHEN insufficient_privilege THEN
+      refused := true;
+    END;
+    RESET ROLE;
+
+    IF refused <> (viewer.email LIKE 'roster-member%')
+       OR listed IS DISTINCT FROM
+         (CASE WHEN viewer.email IN ('roster-coach@example.com', 'roster-admin@example.com') THEN 'Other Coach' END) THEN
+      RAISE EXCEPTION 'roster names: % refused % saw %', viewer.email, refused, listed;
+    END IF;
+  END LOOP;
+END $$;
