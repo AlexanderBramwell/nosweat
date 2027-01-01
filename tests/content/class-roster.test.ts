@@ -39,3 +39,11 @@ test('members and coaches build the class id in the same place, from the same bo
   assert.equal(read('services/classRosterService.ts').includes(".from('bookings')"), true);
   assert.equal(read('pages/CoachView.tsx').includes('<ClassRoster />'), true);
 });
+
+test('attendance is saved through the checked function, and only once the day has come', () => {
+  const service = readFileSync(new URL('../../src/services/classRosterService.ts', import.meta.url), 'utf8');
+  const roster = readFileSync(new URL('../../src/components/ClassRoster/ClassRoster.tsx', import.meta.url), 'utf8');
+  assert.equal(service.includes("rpc('mark_class_attendance'"), true);
+  assert.equal(service.includes('.update('), false);
+  assert.equal(roster.includes('date <= new Date() ? markAttendance : undefined'), true);
+});
