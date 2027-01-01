@@ -19,6 +19,8 @@ export const EXPORT_TABLES = [
   { table: 'payments', label: 'Payments', idColumn: 'gym_id' },
   { table: 'trial_memberships', label: 'Trial Memberships', idColumn: 'gym_id' },
   { table: 'coach_services', label: 'Coach Services', idColumn: 'gym_id' },
+  { table: 'coach_availability', label: 'Provider Hours', idColumn: 'gym_id' },
+  { table: 'coach_days_off', label: 'Provider Days Off', idColumn: 'gym_id' },
   { table: 'service_bookings', label: 'Service Bookings', idColumn: 'gym_id' },
   { table: 'stripe_customers', label: 'Stripe Customers', idColumn: 'gym_id' },
   { table: 'member_subscriptions', label: 'Member Subscriptions', idColumn: 'gym_id' },
