@@ -4,6 +4,7 @@ import { supabase } from '../../supabase.js';
 import { verifyAuth, assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
+import { reverseSplitPayout } from '../../serviceSplitTransfers.js';
 import { refundEligibleUntil } from '../../serviceBookingHold.js';
 import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 
@@ -66,7 +67,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       if (refundEligible) {
         try {
-          await stripe.refunds.create(serviceRefundCreateParams(booking.payment_intent_id));
+          await reverseSplitPayout(booking);
+          await stripe.refunds.create(serviceRefundCreateParams(booking.payment_intent_id, booking.payout_mode));
           refundProcessed = true;
         } catch (stripeError) {
           console.error('Stripe refund error:', stripeError);

@@ -11,4 +11,5 @@ test('a service refund reverses the transfer to the gym', () => {
 test('the application fee is an explicit refund choice', () => {
   assert.equal(serviceRefundParams.refund_application_fee, true);
   assert.equal(serviceRefundCreateParams('pi_service').refund_application_fee, true);
+  assert.equal(serviceRefundCreateParams('pi_split', 'split').refund_application_fee, undefined);
 });
