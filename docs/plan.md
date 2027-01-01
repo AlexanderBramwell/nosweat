@@ -71,3 +71,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 
 - 2027-01-01: #167 to #179 merged. Coach services, provider hours, booking emails and payouts.
 - 2027-01-01: This plan added and reordered after the platform read-through.
+- 2027-01-01: Workouts are saved with their gym. Before this, the database refused every new workout.
