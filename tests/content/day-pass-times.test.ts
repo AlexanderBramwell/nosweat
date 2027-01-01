@@ -27,3 +27,9 @@ test('the day pass class list uses the 24-hour time and hides classes that have 
   assert.equal(page.includes('formatDayPassTime(entry.start_time)'), true);
   assert.equal(page.includes('isPastClassToday'), true);
 });
+
+test('the day pass confirmation shows what was paid, not a fixed price', () => {
+  const page = readFileSync(new URL('../../src/pages/BookingConfirmation.tsx', import.meta.url), 'utf8');
+  assert.equal(page.includes('DAY_PASS_PRICE_PENCE'), false);
+  assert.match(page, /formatCurrency\(paidPence, 'gbp'\)/);
+});
