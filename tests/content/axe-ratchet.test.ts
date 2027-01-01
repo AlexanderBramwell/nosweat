@@ -76,7 +76,7 @@ test('the stored ratchet lists 49 failing story IDs and CI runs it on the existi
   assert.equal(workflow.includes('node-version: 22'), true);
   assert.equal(workflow.includes('name: Typecheck, lint, unit tests and build'), true);
   assert.equal(workflow.includes('name: Anti-tech-debt guardrails'), true);
-  assert.equal(workflow.includes('name: RLS tests T1 to T8'), true);
+  assert.equal(workflow.includes('name: Logged-out RLS tests'), true);
   assert.equal(workflow.includes('name: Role seed on disposable Postgres'), true);
 });
 

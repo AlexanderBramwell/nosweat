@@ -63,11 +63,12 @@ export const workoutService = {
     return data.map(this.mapDbToWorkout);
   },
 
-  // Create new workout
-  async createWorkout(workout: WorkoutFormData): Promise<WorkoutDB | null> {
+  // Create new workout. The database refuses a workout without a gym.
+  async createWorkout(gymId: string, workout: WorkoutFormData): Promise<WorkoutDB | null> {
     const { data, error } = await supabase
       .from('workouts')
       .insert({
+        gym_id: gymId,
         date: workout.date,
         title: workout.title,
         description: workout.description,

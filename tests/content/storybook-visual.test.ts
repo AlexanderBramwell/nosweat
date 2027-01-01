@@ -96,7 +96,7 @@ test('CI screenshots Storybook stories on the existing e2e job and waits for the
   assert.equal(workflow.includes('node-version: 22'), true);
   assert.equal(workflow.includes('name: Typecheck, lint, unit tests and build'), true);
   assert.equal(workflow.includes('name: Anti-tech-debt guardrails'), true);
-  assert.equal(workflow.includes('name: RLS tests T1 to T8'), true);
+  assert.equal(workflow.includes('name: Logged-out RLS tests'), true);
   assert.equal(workflow.includes('name: Role seed on disposable Postgres'), true);
   const previewHead = readFileSync(new URL('../../.storybook/preview-head.html', import.meta.url), 'utf8');
   assert.equal(runner.includes('link[rel="stylesheet"][href*="fonts.googleapis.com"]'), true);

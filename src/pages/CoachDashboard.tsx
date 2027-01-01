@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useTenant } from '../contexts/TenantContext';
 import { usePermissions } from '../hooks/usePermissions';
 import { useIsBuilder } from '../contexts/BrandingOverrideContext';
 import { Section, Container, Card, Button, Modal, EmptyStatePreview, StatusBadge } from '../components/common';
@@ -57,6 +58,7 @@ const isSameDay = (date1: Date, date2: Date): boolean => {
 
 const CoachDashboard = () => {
   const { user, logout } = useAuth();
+  const { gym } = useTenant();
   const permissions = usePermissions();
   const isBuilder = useIsBuilder();
   const sampleData = useMemo(() => isBuilder ? generateSampleMonth() : null, [isBuilder]);
@@ -130,7 +132,8 @@ const CoachDashboard = () => {
 
   const handleCreateWorkout = async (workout: WorkoutFormData) => {
     try {
-      await workoutService.createWorkout(workout);
+      if (!gym) throw new Error('Gym not loaded');
+      await workoutService.createWorkout(gym.id, workout);
       await loadWorkouts();
       setActiveTab('overview');
     } catch (error) {
@@ -230,7 +233,8 @@ const CoachDashboard = () => {
       if (modalEditingWorkout) {
         await workoutService.updateWorkout(modalEditingWorkout.id, workout);
       } else {
-        await workoutService.createWorkout(workout);
+        if (!gym) throw new Error('Gym not loaded');
+        await workoutService.createWorkout(gym.id, workout);
       }
       await loadWorkouts();
       closeEditorModal();
