@@ -6,7 +6,6 @@ import { WorkoutViewDrawer } from '../components/WODEditor/WorkoutViewDrawer';
 import { CoachProfileEditor } from '../components/CoachProfileEditor';
 import { workoutService } from '../services/workoutService';
 import { analyticsService } from '../services/analyticsService';
-import { wodBookingService, type BookingWithUser, MAX_WORKOUT_CAPACITY } from '../services/wodBookingService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import { availabilityService, WEEKDAY_LABELS, type DayOff } from '../services/availabilityService';
 import { ProviderPayoutPanel } from '../components/ProviderPayoutPanel/ProviderPayoutPanel';
@@ -67,7 +66,6 @@ const CoachView = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedWorkout, setSelectedWorkout] = useState<WorkoutDB | null>(null);
-  const [selectedWorkoutBookings, setSelectedWorkoutBookings] = useState<BookingWithUser[]>([]);
   const [workoutMuscleGroups, setWorkoutMuscleGroups] = useState<Record<string, MuscleGroup[]>>({});
   const [myServices, setMyServices] = useState<CoachService[]>([]);
   const [servicesLoading, setServicesLoading] = useState(false);
@@ -211,13 +209,6 @@ const CoachView = () => {
     }
   };
 
-  // Load bookings when selected workout changes
-  useEffect(() => {
-    if (selectedWorkout) {
-      loadSelectedWorkoutBookings(selectedWorkout.id);
-    }
-  }, [selectedWorkout]);
-
   const loadWorkouts = async () => {
     setIsLoading(true);
     try {
@@ -241,15 +232,6 @@ const CoachView = () => {
       console.error('Error loading workouts:', error);
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const loadSelectedWorkoutBookings = async (workoutId: string) => {
-    try {
-      const bookings = await wodBookingService.getWorkoutBookings(workoutId);
-      setSelectedWorkoutBookings(bookings);
-    } catch (error) {
-      console.error('Error loading bookings:', error);
     }
   };
 
@@ -661,8 +643,6 @@ const CoachView = () => {
                     {selectedWorkout && (
                       <WorkoutViewDrawer
                         workout={selectedWorkout}
-                        bookings={selectedWorkoutBookings}
-                        maxCapacity={MAX_WORKOUT_CAPACITY}
                         onClose={() => setSelectedWorkout(null)}
                       />
                     )}

@@ -1,5 +1,5 @@
 {
-  "failingCount": 49,
+  "failingCount": 47,
   "stories": 150,
   "failingStoryIds": [
     "modals-authmodal--login",
@@ -28,8 +28,6 @@
     "coach-wodeditor--new-workout",
     "coach-wodeditor--editing-workout",
     "coach-workoutsummarydrawer--default",
-    "coach-workoutviewdrawer--with-bookings",
-    "coach-workoutviewdrawer--no-bookings",
     "coach-workoutviewdrawer--read-only",
     "common-button--outline",
     "common-button--all-variants",

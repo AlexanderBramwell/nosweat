@@ -2,14 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { ChevronUpIcon, ChevronDownIcon } from '../common/Icons';
 import { Button } from '../common';
 import type { WorkoutDB } from '../../types';
-import type { BookingWithUser } from '../../services/wodBookingService';
 import styles from './WorkoutSummaryDrawer.module.scss';
 import viewStyles from './WorkoutViewDrawer.module.scss';
 
 interface WorkoutViewDrawerProps {
   workout: WorkoutDB;
-  bookings?: BookingWithUser[];
-  maxCapacity?: number;
   canEdit?: boolean;
   onEdit?: () => void;
   onClose?: () => void;
@@ -17,8 +14,6 @@ interface WorkoutViewDrawerProps {
 
 export const WorkoutViewDrawer: React.FC<WorkoutViewDrawerProps> = ({
   workout,
-  bookings = [],
-  maxCapacity = 16,
   canEdit = false,
   onEdit,
   onClose
@@ -119,31 +114,6 @@ export const WorkoutViewDrawer: React.FC<WorkoutViewDrawerProps> = ({
           {renderSection('Strength', workout.strength)}
           {renderSection('MetCon', workout.metcon)}
           {renderSection('Cooldown', workout.cooldown)}
-
-          {/* Bookings */}
-          <div className={viewStyles.bookings}>
-            <h4 className={styles.workoutDrawerSectionTitle}>
-              Bookings
-              <span className={viewStyles.bookingCount}>
-                {bookings.length} / {maxCapacity}
-              </span>
-            </h4>
-            {bookings.length === 0 ? (
-              <p className={viewStyles.noBookings}>No bookings for this workout.</p>
-            ) : (
-              <ul className={viewStyles.bookingList}>
-                {bookings.map((booking, index) => (
-                  <li key={booking.id} className={viewStyles.bookingItem}>
-                    <span className={viewStyles.bookingNumber}>{index + 1}</span>
-                    <div className={viewStyles.bookingInfo}>
-                      <span className={viewStyles.bookingName}>{booking.userName}</span>
-                      <span className={viewStyles.bookingEmail}>{booking.userEmail}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </div>
       )}
     </div>

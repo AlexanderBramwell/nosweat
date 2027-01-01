@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { Section, Container, Card, Button, EmptyStatePreview } from '../../common';
 import { WeeklyVolume } from '../../WeeklyVolume';
 import { workoutService } from '../../../services/workoutService';
-import { wodBookingService, MAX_WORKOUT_CAPACITY } from '../../../services/wodBookingService';
 import { useAuth } from '../../../contexts/AuthContext';
-import { useGymPath, useTenant } from '../../../contexts/TenantContext';
+import { useFeature, useGymPath, useTenant } from '../../../contexts/TenantContext';
 import { useIsBuilder } from '../../../contexts/BrandingOverrideContext';
 import { SAMPLE_WORKOUT, SAMPLE_STATS } from '../../../data/sampleContent';
 import type { WorkoutDB } from '../../../types';
@@ -15,21 +14,13 @@ const WOD = () => {
   const { gym, stats, isDemoGym } = useTenant();
   const gymPath = useGymPath();
   const isBuilder = useIsBuilder();
+  const hasClassBooking = useFeature('class_booking');
   const [workout, setWorkout] = useState<WorkoutDB | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [bookingCount, setBookingCount] = useState(0);
-  const [isUserBooked, setIsUserBooked] = useState(false);
-  const [bookingLoading, setBookingLoading] = useState(false);
 
   useEffect(() => {
     loadTodaysWorkout();
   }, []);
-
-  useEffect(() => {
-    if (workout) {
-      loadBookingInfo(workout.id);
-    }
-  }, [workout, user]);
 
   const loadTodaysWorkout = async () => {
     try {
@@ -43,54 +34,8 @@ const WOD = () => {
     }
   };
 
-  const loadBookingInfo = async (workoutId: string) => {
-    try {
-      const count = await wodBookingService.getBookingCount(workoutId);
-      setBookingCount(count);
-
-      if (user) {
-        const booked = await wodBookingService.isUserBooked(workoutId, user.id);
-        setIsUserBooked(booked);
-      }
-    } catch (error) {
-      console.error('Error loading booking info:', error);
-    }
-  };
-
-  const handleBook = async () => {
-    if (!workout || !user) return;
-
-    setBookingLoading(true);
-    try {
-      await wodBookingService.bookWorkout(workout.id, user.id);
-      setIsUserBooked(true);
-      setBookingCount(prev => prev + 1);
-    } catch (error) {
-      console.error('Error booking workout:', error);
-      alert(error instanceof Error ? error.message : 'Failed to book workout');
-    } finally {
-      setBookingLoading(false);
-    }
-  };
-
-  const handleCancelBooking = async () => {
-    if (!workout || !user) return;
-
-    setBookingLoading(true);
-    try {
-      await wodBookingService.cancelBooking(workout.id, user.id);
-      setIsUserBooked(false);
-      setBookingCount(prev => prev - 1);
-    } catch (error) {
-      console.error('Error cancelling booking:', error);
-      alert(error instanceof Error ? error.message : 'Failed to cancel booking');
-    } finally {
-      setBookingLoading(false);
-    }
-  };
-
-  const spotsRemaining = MAX_WORKOUT_CAPACITY - bookingCount;
-  const isFull = spotsRemaining <= 0;
+  // Classes are booked from the timetable, the same way as on the schedule page.
+  const bookingHref = user ? `${gymPath('/dashboard')}?tab=booking` : gymPath('/schedule');
 
   const wodTypeLabels: Record<string, string> = {
     amrap: 'AMRAP',
@@ -197,60 +142,13 @@ const WOD = () => {
               </p>
             </div>
 
-            {/* Booking Section */}
-            <div className={styles.bookingSection}>
-              <div className={styles.bookingInfo}>
-                <div className={styles.spotsInfo}>
-                  <span className={`${styles.spotsCount} ${isFull ? styles.spotsFull : ''}`}>
-                    {spotsRemaining}
-                  </span>
-                  <span className={styles.spotsLabel}>
-                    {spotsRemaining === 1 ? 'spot' : 'spots'} remaining
-                  </span>
-                </div>
-                <div className={styles.capacityBar}>
-                  <div
-                    className={styles.capacityFill}
-                    style={{ width: `${(bookingCount / MAX_WORKOUT_CAPACITY) * 100}%` }}
-                  />
-                </div>
-                <span className={styles.capacityText}>
-                  {bookingCount} / {MAX_WORKOUT_CAPACITY} booked
-                </span>
+            {hasClassBooking && (
+              <div className={styles.bookingSection}>
+                <Button variant="primary" as="a" href={bookingHref}>
+                  Book a Class
+                </Button>
               </div>
-
-              {user ? (
-                isUserBooked ? (
-                  <div className={styles.bookedState}>
-                    <span className={styles.bookedBadge}>You&apos;re booked!</span>
-                    <Button
-                      variant="outline"
-                      size="compact"
-                      onClick={handleCancelBooking}
-                      disabled={bookingLoading}
-                    >
-                      {bookingLoading ? 'Cancelling...' : 'Cancel Booking'}
-                    </Button>
-                  </div>
-                ) : (
-                  <Button
-                    variant="primary"
-                    onClick={handleBook}
-                    disabled={bookingLoading || isFull}
-                    className={styles.bookButton}
-                  >
-                    {bookingLoading ? 'Booking...' : isFull ? 'Class Full' : 'Book This WOD'}
-                  </Button>
-                )
-              ) : (
-                <div className={styles.loginPrompt}>
-                  <p>Log in to book your spot</p>
-                  <Button variant="primary" as="a" href="/login">
-                    Log In
-                  </Button>
-                </div>
-              )}
-            </div>
+            )}
           </div>
           </Card>
           </div>
@@ -290,7 +188,7 @@ const WOD = () => {
               )}
 
               {/* Learn Our Story CTA at bottom */}
-              <Button variant="primary" as="a" href="/about" className={styles.wodSidebarAction}>
+              <Button variant="primary" as="a" href={gymPath('/about')} className={styles.wodSidebarAction}>
                 Learn Our Story
               </Button>
             </div>
@@ -304,7 +202,7 @@ const WOD = () => {
     return (
       <EmptyStatePreview
         title="Workout of the Day"
-        description="Display today's workout with movements, time caps, and member booking. Coaches can create workouts from the Coach Dashboard."
+        description="Display today's workout with movements and time caps. Coaches can create workouts from the Coach Dashboard."
       >
         {wodContent}
       </EmptyStatePreview>
