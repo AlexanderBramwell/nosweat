@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react';
 import { Modal, Button, modalStyles as m } from '../../components/common';
+import { readFailedResponseMessage, readableErrorMessage } from '../../lib/apiErrorMessage';
 import styles from './PlatformHome.module.scss';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
@@ -67,14 +68,14 @@ const ContactCta = ({ missionRef, isOpen, onOpen, onClose }: ContactCtaProps) =>
       });
 
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'Something went wrong');
+        setError(await readFailedResponseMessage(res));
+        return;
       }
 
       setSent(true);
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to send message. Please try again.');
+      setError(readableErrorMessage(err));
     } finally {
       setSending(false);
     }
