@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, Link } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import { useGymPath, useTenant } from '../contexts/TenantContext';
+import { gymSignInRedirect } from '../lib/gymPath';
 import { Section, Container, Card, Button, EmptyStatePreview } from '../components/common';
 import { coachProfileService, type CoachProfile } from '../services/coachProfileService';
 import { SERVICE_LABELS } from '../services/coachServicesService';
@@ -11,6 +13,7 @@ import styles from './Coaches.module.scss';
 const Coaches = () => {
   const location = useLocation();
   const gymPath = useGymPath();
+  const { isAuthenticated } = useAuth();
   const { isDemoGym, gym } = useTenant();
   const isBuilder = useIsBuilder();
   const coachRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
@@ -216,14 +219,24 @@ const Coaches = () => {
             <h2 className={styles.ctaTitle}>Ready to Train with Our Coaches?</h2>
             <p className={styles.ctaText}>
               Our coaches offer personal training, specialty classes, nutrition coaching, and more.
-              Log in to your account to book a session or explore available services.
+              {isAuthenticated
+                ? ' Book a session or explore available services from your dashboard.'
+                : ' Sign in to your account to book a session or explore available services.'}
             </p>
             <div className={styles.ctaButtons}>
-              <Link to="/login">
-                <Button variant="primary" size="prominent">
-                  Login for My Services
-                </Button>
-              </Link>
+              {isAuthenticated ? (
+                <Link to={gymPath('/dashboard')}>
+                  <Button variant="primary" size="prominent">
+                    My Services
+                  </Button>
+                </Link>
+              ) : (
+                <Link to={gymSignInRedirect(gymPath('/'), gymPath('/coaches'))}>
+                  <Button variant="primary" size="prominent">
+                    Sign in for My Services
+                  </Button>
+                </Link>
+              )}
               <Link to={gymPath('/schedule')}>
                 <Button variant="outline" size="prominent">
                   View Class Schedule
