@@ -13,7 +13,7 @@ export interface CoachService {
   updatedAt: string;
   // Joined data
   coachName?: string;
-  coachEmail?: string;
+  coachSpecialties?: string[];
 }
 
 export interface ServiceBooking {
@@ -77,6 +77,25 @@ export const SERVICE_DESCRIPTIONS: Record<ServiceType, string> = {
   physio: 'Physiotherapy services for injury rehabilitation and prevention',
 };
 
+async function providerNames(ids: string[]): Promise<Map<string, { name: string; specialties: string[] }>> {
+  const names = new Map<string, { name: string; specialties: string[] }>();
+  const unique = [...new Set(ids.filter(Boolean))];
+  if (unique.length === 0) return names;
+
+  const { data } = await supabase
+    .from('service_providers')
+    .select('id, full_name, specialties')
+    .in('id', unique);
+
+  for (const person of data || []) {
+    names.set(person.id, {
+      name: person.full_name || 'Unknown',
+      specialties: person.specialties || [],
+    });
+  }
+  return names;
+}
+
 export const coachServicesService = {
   /**
    * Get all services for a specific coach
@@ -121,13 +140,7 @@ export const coachServicesService = {
   async getAllActiveServices(): Promise<CoachService[]> {
     const { data, error } = await supabase
       .from('coach_services')
-      .select(`
-        *,
-        profiles!coach_id (
-          full_name,
-          email
-        )
-      `)
+      .select('*')
       .eq('is_active', true)
       .order('service_type');
 
@@ -136,10 +149,13 @@ export const coachServicesService = {
       throw error;
     }
 
-    return (data || []).map((item) => ({
+    const rows = data || [];
+    const providers = await providerNames(rows.map((item) => item.coach_id));
+
+    return rows.map((item) => ({
       ...mapToCoachService(item),
-      coachName: item.profiles?.full_name || 'Unknown',
-      coachEmail: item.profiles?.email || '',
+      coachName: providers.get(item.coach_id)?.name || 'Unknown',
+      coachSpecialties: providers.get(item.coach_id)?.specialties || [],
     }));
   },
 
@@ -243,7 +259,6 @@ export const coachServicesService = {
       .from('service_bookings')
       .select(`
         *,
-        profiles!coach_id (full_name),
         coach_services!service_id (service_type)
       `)
       .eq('member_id', memberId)
@@ -254,9 +269,12 @@ export const coachServicesService = {
       throw error;
     }
 
-    return (data || []).map((item) => ({
+    const rows = data || [];
+    const providers = await providerNames(rows.map((item) => item.coach_id));
+
+    return rows.map((item) => ({
       ...mapToServiceBooking(item),
-      coachName: item.profiles?.full_name || 'Unknown',
+      coachName: providers.get(item.coach_id)?.name || 'Unknown',
       serviceType: item.coach_services?.service_type,
     }));
   },
@@ -372,13 +390,7 @@ export const coachServicesService = {
   async getServiceById(serviceId: string): Promise<CoachService | null> {
     const { data, error } = await supabase
       .from('coach_services')
-      .select(`
-        *,
-        profiles!coach_id (
-          full_name,
-          email
-        )
-      `)
+      .select('*')
       .eq('id', serviceId)
       .single();
 
@@ -387,10 +399,11 @@ export const coachServicesService = {
       return null;
     }
 
+    const providers = await providerNames([data.coach_id]);
     return {
       ...mapToCoachService(data),
-      coachName: data.profiles?.full_name || 'Unknown',
-      coachEmail: data.profiles?.email || '',
+      coachName: providers.get(data.coach_id)?.name || 'Unknown',
+      coachSpecialties: providers.get(data.coach_id)?.specialties || [],
     };
   },
 };
