@@ -35,6 +35,7 @@ import { assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { planStripeEvent, type StripeEventLike } from '../../stripeWebhookPlan.js';
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
+import { reverseSplitPayout, settleSplitPayout } from '../../serviceSplitTransfers.js';
 import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 import { buffer } from 'micro';
 
@@ -217,7 +218,7 @@ async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
   const bookingId = paymentIntent.metadata?.booking_id;
   let query = supabase
     .from('service_bookings')
-    .select('id, status, payment_status, payment_intent_id, member_id, coach_id, booking_date, start_time, end_time');
+    .select('id, status, payment_status, payment_intent_id, member_id, coach_id, booking_date, start_time, end_time, payout_mode, coach_stripe_account_id, gym_stripe_account_id, coach_amount_pence, gym_amount_pence, coach_transfer_id, gym_transfer_id');
 
   query = bookingId
     ? query.eq('id', bookingId)
@@ -237,7 +238,8 @@ async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
 
   if (booking.status === 'cancelled') {
     try {
-      await stripe.refunds.create(serviceRefundCreateParams(paymentIntent.id));
+      await reverseSplitPayout(booking);
+      await stripe.refunds.create(serviceRefundCreateParams(paymentIntent.id, booking.payout_mode));
     } catch (refundError) {
       console.error(`Could not refund a cancelled service hold for ${paymentIntent.id}`);
       await captureError(refundError, { endpoint: 'webhooks/stripe', step: 'service-booking-refund-cancelled' });
@@ -245,6 +247,8 @@ async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
     }
     return;
   }
+
+  await settleSplitPayout(booking, paymentIntent);
 
   const { data, error } = await supabase
     .from('service_bookings')

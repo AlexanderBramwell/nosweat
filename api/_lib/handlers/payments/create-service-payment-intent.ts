@@ -6,9 +6,9 @@ import { verifyAuth, assertMethod } from '../../auth.js';
 import { sanitizeMetadata, getOrCreateStripeCustomer } from '../../stripe-helpers.js';
 import { checkRateLimit } from '../../rateLimit.js';
 import { captureError } from '../../sentry.js';
-import { ConnectNotReadyError, paymentIntentShare } from '../../connectCharge.js';
+import { ConnectNotReadyError } from '../../connectCharge.js';
 import { cardAuthentication } from '../../cardAuthentication.js';
-import { servicePaymentDestination } from '../../servicePayout.js';
+import { paymentIntentPayout, planServicePayout } from '../../servicePayout.js';
 import {
   bookingMatchesService,
   holdExpired,
@@ -231,9 +231,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .eq('id', service.gym_id)
       .single();
 
-    let charge;
+    const { data: provider } = await supabase
+      .from('provider_payouts')
+      .select('coach_id, gym_id, payout_mode, gym_split_percent, stripe_account_id, stripe_account_status, stripe_onboarding_complete')
+      .eq('coach_id', coachId)
+      .maybeSingle();
+
+    let plan;
     try {
-      charge = servicePaymentDestination(gym, amountInPence);
+      plan = planServicePayout(gym, provider, amountInPence);
     } catch (error) {
       await supabase
         .from('service_bookings')
@@ -262,12 +268,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         service_type: sanitizeMetadata(service.service_type),
         coach_name: sanitizeMetadata(service.profiles?.full_name || ''),
         payment_type: 'service-booking',
+        payout_mode: sanitizeMetadata(plan.mode),
       },
       automatic_payment_methods: cardAuthentication.automatic_payment_methods,
       payment_method_options: cardAuthentication.payment_method_options,
     };
 
-    Object.assign(paymentIntentParams, paymentIntentShare(charge));
+    Object.assign(paymentIntentParams, paymentIntentPayout(plan));
+    if (plan.charge === 'separate') {
+      paymentIntentParams.transfer_group = booking.id;
+    }
+
+    const { error: payoutError } = await supabase
+      .from('service_bookings')
+      .update({
+        payout_mode: plan.mode,
+        coach_stripe_account_id: plan.coachAccountId,
+        gym_stripe_account_id: plan.gymAccountId,
+        coach_amount_pence: plan.coachAmount,
+        gym_amount_pence: plan.gymAmount,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', booking.id);
+    if (payoutError) throw payoutError;
 
     let paymentIntent: Stripe.PaymentIntent;
     try {
