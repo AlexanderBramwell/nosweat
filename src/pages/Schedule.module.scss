@@ -641,6 +641,11 @@
   font-style: italic;
 }
 
+.scheduleGrid.noClasses {
+  background: var(--color-surface);
+  border-radius: var(--border-radius, 0.75rem);
+}
+
 // Footer
 .scheduleFooter {
   background: var(--color-surface);
