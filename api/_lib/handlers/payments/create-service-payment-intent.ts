@@ -16,6 +16,7 @@ import {
 } from '../../serviceBookingHold.js';
 import { endTimeFromStart, serviceDurationMinutes, servicePricePence } from '../../servicePrice.js';
 import { freeSlotsForDate } from '../../serviceSlots.js';
+import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 
 async function releaseStaleHolds(coachId: string): Promise<void> {
   const { data: holds } = await supabase
@@ -200,6 +201,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       serviceType: service.service_type,
       hourlyRate: service.hourly_rate,
     };
+
+    try {
+      await sendServiceBookingMail('held', {
+        member_id: memberId,
+        coach_id: coachId,
+        booking_date: bookingDate,
+        start_time: startTime,
+        end_time: sessionEndTime,
+      });
+    } catch (mailError) {
+      console.error('Could not send the booking email:', mailError);
+    }
 
     if (!service.hourly_rate || service.hourly_rate <= 0) {
       return res.status(200).json({
