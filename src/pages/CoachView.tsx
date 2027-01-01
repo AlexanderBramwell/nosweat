@@ -7,6 +7,7 @@ import { workoutService } from '../services/workoutService';
 import { analyticsService } from '../services/analyticsService';
 import { wodBookingService, type BookingWithUser, MAX_WORKOUT_CAPACITY } from '../services/wodBookingService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
+import { availabilityService, WEEKDAY_LABELS, type DayOff } from '../services/availabilityService';
 import type { WorkoutDB, MuscleGroup } from '../types';
 import { nextTabIndex } from '../lib/modalFocus';
 import styles from './CoachDashboard.module.scss';
@@ -76,6 +77,9 @@ const CoachView = () => {
   const [savingRate, setSavingRate] = useState(false);
   const [allServiceBookings, setAllServiceBookings] = useState<ServiceBooking[]>([]);
   const [selectedServiceBooking, setSelectedServiceBooking] = useState<ServiceBooking | null>(null);
+  const [daysOff, setDaysOff] = useState<DayOff[]>([]);
+  const [dayOffInput, setDayOffInput] = useState('');
+  const [hoursDraft, setHoursDraft] = useState<Record<number, { startTime: string; endTime: string }>>({});
 
   useEffect(() => {
     loadWorkouts();
@@ -86,8 +90,27 @@ const CoachView = () => {
     if (user?.id) {
       loadMyServices();
       loadServiceBookings();
+      loadAvailability();
     }
   }, [user?.id]);
+
+  const loadAvailability = async () => {
+    if (!user?.id) return;
+    try {
+      const [hours, off] = await Promise.all([
+        availabilityService.getWeeklyHours(user.id),
+        availabilityService.getDaysOff(user.id),
+      ]);
+      setDaysOff(off);
+      const draft: Record<number, { startTime: string; endTime: string }> = {};
+      for (const row of hours) {
+        draft[row.weekday] = { startTime: row.startTime, endTime: row.endTime };
+      }
+      setHoursDraft(draft);
+    } catch (error) {
+      console.error('Error loading availability:', error);
+    }
+  };
 
   const loadMyServices = async () => {
     if (!user?.id) return;
@@ -807,6 +830,91 @@ const CoachView = () => {
                         Services enabled for you by the admin. Members can book these services with you.
                       </p>
                     </div>
+
+                    <Card variant="raised">
+                      <div className={styles.servicesHeader}>
+                        <h3>Weekly hours</h3>
+                        <p className={styles.servicesSubtitle}>
+                          Set the hours you are free. Leave a day blank if you do not work that day.
+                        </p>
+                      </div>
+                      {WEEKDAY_LABELS.map((label, weekday) => (
+                        <div key={label} className={styles.serviceRateSection}>
+                          <span>{label}</span>
+                          <input
+                            type="time"
+                            aria-label={`${label} start`}
+                            value={hoursDraft[weekday]?.startTime || ''}
+                            onChange={(event) => setHoursDraft(prev => ({
+                              ...prev,
+                              [weekday]: { startTime: event.target.value, endTime: prev[weekday]?.endTime || '' },
+                            }))}
+                          />
+                          <input
+                            type="time"
+                            aria-label={`${label} end`}
+                            value={hoursDraft[weekday]?.endTime || ''}
+                            onChange={(event) => setHoursDraft(prev => ({
+                              ...prev,
+                              [weekday]: { startTime: prev[weekday]?.startTime || '', endTime: event.target.value },
+                            }))}
+                          />
+                          <Button
+                            variant="secondary"
+                            size="compact"
+                            onClick={() => {
+                              if (!user?.id) return;
+                              void availabilityService.saveDayHours(
+                                user.id,
+                                weekday,
+                                hoursDraft[weekday]?.startTime || '',
+                                hoursDraft[weekday]?.endTime || '',
+                              ).then(loadAvailability).catch((error) => {
+                                alert(error instanceof Error ? error.message : 'Could not save those hours.');
+                              });
+                            }}
+                          >
+                            Save
+                          </Button>
+                        </div>
+                      ))}
+                      <div className={styles.servicesHeader}>
+                        <h3>Days off</h3>
+                      </div>
+                      <div className={styles.serviceRateSection}>
+                        <input
+                          type="date"
+                          aria-label="Day off"
+                          value={dayOffInput}
+                          onChange={(event) => setDayOffInput(event.target.value)}
+                        />
+                        <Button
+                          variant="secondary"
+                          size="compact"
+                          onClick={() => {
+                            if (!user?.id || !dayOffInput) return;
+                            void availabilityService.addDayOff(user.id, dayOffInput).then(() => {
+                              setDayOffInput('');
+                              return loadAvailability();
+                            });
+                          }}
+                        >
+                          Add day off
+                        </Button>
+                      </div>
+                      {daysOff.map((day) => (
+                        <div key={day.id} className={styles.serviceRateSection}>
+                          <span>{new Date(`${day.offDate}T00:00:00`).toLocaleDateString('en-GB')}</span>
+                          <Button
+                            variant="secondary"
+                            size="compact"
+                            onClick={() => void availabilityService.removeDayOff(day.id).then(loadAvailability)}
+                          >
+                            Remove
+                          </Button>
+                        </div>
+                      ))}
+                    </Card>
 
                     {servicesLoading ? (
                       <p>Loading services...</p>

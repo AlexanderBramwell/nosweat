@@ -20,6 +20,8 @@ The privacy notice at `/privacy` and `/gym/:slug/privacy` lists what is kept, wh
 | `stripe_customers` | Stripe customer id | Member | Deleted for that gym |
 | `member_subscriptions` | Stripe subscription and customer ids | Member | Deleted for that gym |
 | `coach_services` | Which coach offers a service | Coach | Deleted for that gym |
+| `coach_availability` | Weekly hours a provider is free | Coach or owner | Deleted for that gym |
+| `coach_days_off` | One-off days a provider is away | Coach or owner | Deleted for that gym |
 | `workouts` | `created_by` and `updated_by` | Coach or owner | Deleted for that gym |
 | `gym_schedule` | `coach_id` | Coach | Deleted when the gym row is deleted |
 | `gyms` | Owner id, contact email, contact phone, address | Owner | Deleted |
@@ -72,6 +74,6 @@ A signed-in member can delete their own account from Profile Settings. `POST /ap
 
 ## What the owner export includes
 
-The owner Data tab exports every gym-owned table in the list above as a CSV file, scoped to that gym: `gyms`, `gym_branding`, `gym_features`, `gym_feature_billing`, `gym_programs`, `gym_stats`, `gym_memberships`, `gym_schedule`, `gym_promo_codes`, `profiles`, `bookings`, `workout_bookings`, `workouts`, `payments`, `trial_memberships`, `coach_services`, `service_bookings`, `stripe_customers` and `member_subscriptions`.
+The owner Data tab exports every gym-owned table in the list above as a CSV file, scoped to that gym: `gyms`, `gym_branding`, `gym_features`, `gym_feature_billing`, `gym_programs`, `gym_stats`, `gym_memberships`, `gym_schedule`, `gym_promo_codes`, `profiles`, `bookings`, `workout_bookings`, `workouts`, `payments`, `trial_memberships`, `coach_services`, `coach_availability`, `coach_days_off`, `service_bookings`, `stripe_customers` and `member_subscriptions`.
 
 `auth.users` is not exported, because it holds password hashes. `feature_votes`, `rate_limits` and `stripe_webhook_events` are not tied to one gym, so they are not in that export. CSV cells that start with `=`, `+`, `-` or `@` are prefixed so a spreadsheet does not treat them as formulas.
