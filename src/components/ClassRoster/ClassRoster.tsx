@@ -14,6 +14,8 @@ export const ClassRoster = () => {
     status: 'ready' | 'error';
   } | null>(null);
 
+  const [saveFailed, setSaveFailed] = useState(false);
+
   const classes = useMemo(() => classesOnDate(schedule, date), [schedule, date]);
 
   useEffect(() => {
@@ -36,7 +38,23 @@ export const ClassRoster = () => {
   // Names loaded for another day are never shown against this one.
   const view = loaded?.classes === classes ? loaded : null;
 
+  const markAttendance = async (bookingId: string, attended: boolean | null) => {
+    setSaveFailed(false);
+    try {
+      await classRosterService.markAttendance(bookingId, attended);
+      setLoaded((previous) => previous && {
+        ...previous,
+        entries: previous.entries.map((entry) =>
+          entry.bookingId === bookingId ? { ...entry, attended } : entry),
+      });
+    } catch (error) {
+      console.error('Error saving attendance:', error);
+      setSaveFailed(true);
+    }
+  };
+
   const moveDay = (days: number) => {
+    setSaveFailed(false);
     setDate((previous) => {
       const next = new Date(previous);
       next.setDate(previous.getDate() + days);
@@ -50,6 +68,8 @@ export const ClassRoster = () => {
       classes={classes}
       entries={view?.entries ?? []}
       status={view?.status ?? 'loading'}
+      saveFailed={saveFailed}
+      onMark={date <= new Date() ? markAttendance : undefined}
       onPreviousDay={() => moveDay(-1)}
       onNextDay={() => moveDay(1)}
     />

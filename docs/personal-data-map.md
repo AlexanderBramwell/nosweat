@@ -12,7 +12,7 @@ The privacy notice at `/privacy` and `/gym/:slug/privacy` lists what is kept, wh
 | --- | --- | --- | --- |
 | `auth.users` | Email, password hash, sign-in metadata | Owner, coach, staff, member | Deleted for people in that gym. Member self-delete and `delete_user` also remove the auth user. |
 | `profiles` | Name, email, phone, avatar, role, gym, Stripe customer id, coach title, bio, certifications, specialties. The app also reads and writes `emergency_contact` and `emergency_phone`; those columns are not in the numbered migrations. | Owner, coach, staff, member | Deleted for that gym |
-| `bookings` | Who booked which class | Member | Deleted for that gym |
+| `bookings` | Who booked which class, and whether they turned up | Member | Deleted for that gym |
 | `workout_bookings` | Who booked a workout, and attended or no-show | Member | Deleted for that gym |
 | `service_bookings` | Member, coach, notes, payment status | Member and coach | Deleted for that gym |
 | `trial_memberships` | Trial dates and Stripe setup ids | Member | Deleted for that gym |

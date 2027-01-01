@@ -60,3 +60,75 @@ EXCEPTION
     RESET ROLE;
     RAISE;
 END $$;
+
+-- Attendance: a coach and the owner can mark it in their own gym. Nobody else
+-- can, and a member cannot write it on their own booking.
+DO $$
+DECLARE
+  viewer record;
+  target uuid;
+  refused boolean;
+  saved boolean;
+BEGIN
+  SELECT id INTO target FROM public.bookings WHERE class_id = 'roster-class';
+
+  FOR viewer IN
+    SELECT id, email, email IN ('roster-coach@example.com', 'roster-admin@example.com') AS allowed
+    FROM public.profiles WHERE email LIKE 'roster-%'
+  LOOP
+    UPDATE public.bookings SET attended = NULL WHERE id = target;
+    PERFORM set_config('request.jwt.claim.sub', viewer.id::text, true);
+    SET ROLE authenticated;
+    refused := false;
+    BEGIN
+      PERFORM public.mark_class_attendance(target, true);
+    EXCEPTION WHEN insufficient_privilege OR no_data_found THEN
+      refused := true;
+    END;
+    RESET ROLE;
+    SELECT attended IS TRUE INTO saved FROM public.bookings WHERE id = target;
+    IF refused = viewer.allowed OR saved <> viewer.allowed THEN
+      RAISE EXCEPTION 'attendance: % refused % saved %', viewer.email, refused, saved;
+    END IF;
+  END LOOP;
+
+  PERFORM set_config('request.jwt.claim.sub', '7e21c000-0000-4000-8000-000000000001', true);
+
+  UPDATE public.bookings SET attended = NULL WHERE id = target;
+  SET ROLE authenticated;
+  BEGIN
+    UPDATE public.bookings SET attended = true WHERE id = target;
+    RAISE EXCEPTION 'attendance: a member marked their own booking';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  BEGIN
+    INSERT INTO public.bookings (user_id, gym_id, class_id, class_day, class_time, class_name, booking_type, status, attended)
+    VALUES ('7e21c000-0000-4000-8000-000000000001', '7e21a000-0000-4000-8000-00000000000a',
+      'roster-class-2', 'Monday', '6:00 AM', 'Group Training', 'membership', 'confirmed', true);
+    RAISE EXCEPTION 'attendance: a member booked as already attended';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  UPDATE public.bookings SET attended = false WHERE id = target;
+  SET ROLE authenticated;
+  BEGIN
+    UPDATE public.bookings SET status = 'cancelled' WHERE id = target;
+    RAISE EXCEPTION 'attendance: a member cancelled a class already marked as missed';
+  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  END;
+  RESET ROLE;
+
+  -- An unmarked booking can still be cancelled by its member.
+  UPDATE public.bookings SET attended = NULL WHERE id = target;
+  SET ROLE authenticated;
+  UPDATE public.bookings SET status = 'cancelled' WHERE id = target;
+  RESET ROLE;
+  IF NOT EXISTS (SELECT 1 FROM public.bookings WHERE id = target AND status = 'cancelled') THEN
+    RAISE EXCEPTION 'attendance: a member could not cancel an unmarked booking';
+  END IF;
+EXCEPTION
+  WHEN OTHERS THEN
+    RESET ROLE;
+    RAISE;
+END $$;

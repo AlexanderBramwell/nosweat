@@ -8,6 +8,9 @@ interface ClassRosterListProps {
   classes: DatedClass[];
   entries: RosterEntry[];
   status: 'loading' | 'ready' | 'error';
+  saveFailed?: boolean;
+  /** Leave out for a day that has not happened yet. */
+  onMark?: (bookingId: string, attended: boolean | null) => void;
   onPreviousDay: () => void;
   onNextDay: () => void;
 }
@@ -22,6 +25,8 @@ export const ClassRosterList = ({
   classes,
   entries,
   status,
+  saveFailed = false,
+  onMark,
   onPreviousDay,
   onNextDay,
 }: ClassRosterListProps) => (
@@ -43,6 +48,11 @@ export const ClassRosterList = ({
       {status === 'error' && (
         <p className={styles.rosterNote} role="alert">
           We could not load the bookings. Please refresh the page.
+        </p>
+      )}
+      {saveFailed && (
+        <p className={styles.rosterNote} role="alert">
+          We could not save that. Please try again.
         </p>
       )}
       {status === 'ready' && classes.length === 0 && (
@@ -70,8 +80,25 @@ export const ClassRosterList = ({
                     const typeLabel = TYPE_LABELS[entry.bookingType];
                     return (
                       <li key={entry.bookingId} className={styles.rosterPerson}>
-                        <span>{entry.name}</span>
-                        {typeLabel && <StatusBadge label={typeLabel} />}
+                        <div className={styles.rosterName}>
+                          <span>{entry.name}</span>
+                          {typeLabel && <StatusBadge label={typeLabel} />}
+                        </div>
+                        {onMark && (
+                          <div className={styles.rosterMarks} role="group" aria-label={`Attendance for ${entry.name}`}>
+                            {([[true, 'Here'], [false, 'Missed']] as const).map(([value, label]) => (
+                              <Button
+                                key={label}
+                                variant={entry.attended === value ? 'primary' : 'ghost'}
+                                size="compact"
+                                aria-pressed={entry.attended === value}
+                                onClick={() => onMark(entry.bookingId, entry.attended === value ? null : value)}
+                              >
+                                {label}
+                              </Button>
+                            ))}
+                          </div>
+                        )}
                       </li>
                     );
                   })}
