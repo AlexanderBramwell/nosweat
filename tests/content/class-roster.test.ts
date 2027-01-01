@@ -36,7 +36,7 @@ test('members and coaches build the class id in the same place, from the same bo
   const read = (path: string) => readFileSync(new URL(`../../src/${path}`, import.meta.url), 'utf8');
   assert.equal(read('pages/Dashboard.tsx').includes('classesOnDate('), true);
   assert.equal(read('components/ClassRoster/ClassRoster.tsx').includes('classesOnDate('), true);
-  assert.equal(read('services/classRosterService.ts').includes(".from('bookings')"), true);
+  assert.equal(read('services/classRosterService.ts').includes("rpc('class_roster'"), true);
   assert.equal(read('pages/CoachView.tsx').includes('<ClassRoster />'), true);
 });
 

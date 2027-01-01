@@ -22,7 +22,7 @@ export const ClassRoster = () => {
     if (!gym) return;
     let current = true;
     classRosterService
-      .getRoster(gym.id, classes.map((item) => item.classId))
+      .getRoster(classes.map((item) => item.classId))
       .then((entries) => {
         if (current) setLoaded({ classes, entries, status: 'ready' });
       })

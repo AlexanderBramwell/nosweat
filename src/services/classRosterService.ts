@@ -11,35 +11,25 @@ export interface RosterEntry {
 
 export const classRosterService = {
   /**
-   * Who is booked into these classes, in booking order. Row-level security
-   * limits the names to coaches and the owner, in their own gym.
+   * Who is booked into these classes, in booking order. The database function
+   * answers only a coach or the owner, and only for their own gym.
    */
-  async getRoster(gymId: string, classIds: string[]): Promise<RosterEntry[]> {
+  async getRoster(classIds: string[]): Promise<RosterEntry[]> {
     if (classIds.length === 0) return [];
 
-    const { data: bookings, error } = await supabase
-      .from('bookings')
-      .select('id, class_id, user_id, booking_type, attended')
-      .eq('gym_id', gymId)
-      .in('class_id', classIds)
-      .in('status', ['pending', 'confirmed'])
-      .order('booked_at', { ascending: true });
+    const { data, error } = await supabase.rpc('class_roster', { p_class_ids: classIds });
     if (error) throw error;
-    if (!bookings?.length) return [];
 
-    // user_id points at auth.users, not profiles, so the names cannot be
-    // embedded in the query above.
-    const { data: people, error: peopleError } = await supabase
-      .from('profiles')
-      .select('id, full_name')
-      .in('id', [...new Set(bookings.map((row) => row.user_id))]);
-    if (peopleError) throw peopleError;
-
-    const names = new Map((people ?? []).map((person) => [person.id, person.full_name]));
-    return bookings.map((row) => ({
-      bookingId: row.id,
+    return (data ?? []).map((row: {
+      booking_id: string;
+      class_id: string;
+      full_name: string | null;
+      booking_type: RosterEntry['bookingType'];
+      attended: boolean | null;
+    }) => ({
+      bookingId: row.booking_id,
       classId: row.class_id,
-      name: names.get(row.user_id) || 'Name not given',
+      name: row.full_name || 'Name not given',
       bookingType: row.booking_type,
       attended: row.attended,
     }));
