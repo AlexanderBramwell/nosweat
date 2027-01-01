@@ -280,6 +280,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
     serviceType: ServiceType,
     hourlyRate: string,
     description: string,
+    durationMinutes: string,
   ) => {
     const current = serviceFor(coachId, serviceType);
     if (!current) return;
@@ -289,6 +290,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
         throw new Error('Enter a valid hourly rate.');
       }
       if (rate !== null) await coachServicesService.updateServiceRate(current.id, rate);
+      await coachServicesService.updateServiceDuration(current.id, Number(durationMinutes) || 60);
       await coachServicesService.updateServiceDescription(current.id, description);
       const services = await coachServicesService.getCoachServices(coachId);
       setCoachServices(prev => ({ ...prev, [coachId]: services }));
@@ -626,6 +628,18 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                                 step="0.01"
                                 defaultValue={current.hourlyRate ?? ''}
                               />
+                              <label className={styles.serviceDetailLabel} htmlFor={`duration-${current.id}`}>
+                                Duration (minutes)
+                              </label>
+                              <input
+                                id={`duration-${current.id}`}
+                                className={styles.serviceDetailInput}
+                                type="number"
+                                min="15"
+                                max="240"
+                                step="15"
+                                defaultValue={current.durationMinutes || 60}
+                              />
                               <label className={styles.serviceDetailLabel} htmlFor={`description-${current.id}`}>
                                 Description
                               </label>
@@ -641,7 +655,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                                 onClick={() => {
                                   const rate = (document.getElementById(`rate-${current.id}`) as HTMLInputElement | null)?.value || '';
                                   const description = (document.getElementById(`description-${current.id}`) as HTMLTextAreaElement | null)?.value || '';
-                                  void handleSaveServiceDetails(servicesModalCoach.id, serviceType, rate, description);
+                                  const duration = (document.getElementById(`duration-${current.id}`) as HTMLInputElement | null)?.value || '60';
+                                  void handleSaveServiceDetails(servicesModalCoach.id, serviceType, rate, description, duration);
                                 }}
                               >
                                 Save price and description

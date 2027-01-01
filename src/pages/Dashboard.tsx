@@ -869,7 +869,9 @@ const Dashboard = () => {
                                     <p className={styles.coachServiceDescription}>{service.description}</p>
                                   )}
                                   {service.hourlyRate && (
-                                    <p className={styles.coachRate}>£{service.hourlyRate}/hour</p>
+                                    <p className={styles.coachRate}>
+                                      £{((service.hourlyRate * (service.durationMinutes || 60)) / 60).toFixed(2)} · {service.durationMinutes || 60} minutes
+                                    </p>
                                   )}
                                 </div>
                                 <Button
