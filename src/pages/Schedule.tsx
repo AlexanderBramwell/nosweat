@@ -275,6 +275,11 @@ const Schedule = () => {
       <Section spacing="relaxed">
         <Container size="contentWide">
           {/* Desktop/Tablet Grid View */}
+          {weeklySchedule.length === 0 ? (
+            <div className={`${styles.scheduleGrid} ${styles.noClasses}`}>
+              No classes scheduled
+            </div>
+          ) : (
           <div className={styles.scheduleGrid}>
             <div className={styles.scheduleHeader}>
               <div className={styles.timeHeaderCell}></div>
@@ -338,6 +343,7 @@ const Schedule = () => {
               </div>
             ))}
           </div>
+          )}
 
           {/* Mobile Card View */}
           <div className={styles.scheduleMobile}>
