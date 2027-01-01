@@ -228,7 +228,7 @@ const DayPassModal: React.FC<DayPassModalProps> = ({ isOpen, onClose }) => {
       const date = new Date(today);
       date.setDate(today.getDate() + i);
 
-      const dayName = date.toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
+      const dayName = date.toLocaleDateString('en-GB', { weekday: 'long' }).toLowerCase();
       const formattedDate = date.toLocaleDateString('en-GB', {
         day: 'numeric',
         month: 'short',

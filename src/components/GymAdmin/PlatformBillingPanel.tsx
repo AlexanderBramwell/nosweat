@@ -10,7 +10,7 @@ import styles from './PlatformBillingPanel.module.scss';
 
 const formatDate = (iso: string | null): string =>
   iso
-    ? new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
+    ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : '-';
 
 const PlatformBillingPanel: React.FC = () => {

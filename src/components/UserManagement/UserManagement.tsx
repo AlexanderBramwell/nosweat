@@ -530,7 +530,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                     <span className={styles.userCoachId}>Coach ID: {user.coachId}</span>
                   )}
                   <span className={styles.joinDate}>
-                    Joined: {new Date(user.joinDate).toLocaleDateString()}
+                    Joined: {new Date(user.joinDate).toLocaleDateString('en-GB')}
                   </span>
                 </div>
 
