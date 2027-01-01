@@ -141,7 +141,7 @@ export const DOCS_SECTIONS: DocsSection[] = [
           'Build a weekly timetable with class types, coaches, and capacity limits.',
         illustrationKey: 'schedule',
         steps: [
-          { text: 'Navigate to "Schedule" in the Admin panel.' },
+          { text: 'Open the owner Dashboard and choose the Schedule tab.' },
           {
             text: 'Click "Add Class" to create a new class slot.',
             detail: 'Set the class name, day, time, duration, and assign a coach.',

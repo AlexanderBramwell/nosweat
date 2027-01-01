@@ -10,8 +10,8 @@ test('Invite a coach in Getting Started opens the invite form in the owner area'
 
   assert.equal(checklist.includes("id: 'coach', label: 'Invite a coach'"), true);
   assert.equal(checklist.includes('openInvite: true'), true);
-  assert.equal(checklist.includes("tab: 'settings'"), true);
-  assert.equal(checklist.includes("id: 'coach', label: 'Invite a coach', completed: (coachResult.count ?? 0) > 0, tab: 'settings'"), false);
+  assert.equal(checklist.includes("tab: 'schedule'"), true);
+  assert.equal(checklist.includes("id: 'schedule', label: 'Add your first class', completed: ownerHasSetSchedule(schedule), tab: 'settings'"), false);
 
   assert.equal(dashboard.includes('setOpenCoachInvite(Boolean(options?.openInvite))'), true);
   assert.equal(dashboard.includes('openInvite={openCoachInvite}'), true);

@@ -20,6 +20,7 @@ const Schedule = () => {
   const { schedule, isDemoGym, gym } = useTenant();
   const gymPath = useGymPath();
   const navigate = useNavigate();
+  const isOwner = Boolean(user && gym && (user.id === gym.owner_id || user.role === 'admin'));
   const dayPassLabel = formatPriceShort(gym?.day_pass_price_pence ?? DAY_PASS_PRICE_PENCE);
   const isBuilder = useIsBuilder();
   // On the demo gym, class names are genericised to "Group Training".
@@ -206,6 +207,13 @@ const Schedule = () => {
                 </Button>
               </div>
             )}
+            {isOwner && (
+              <div className={styles.ownerScheduleActions}>
+                <Button as="a" href={gymPath('/gym-admin?tab=schedule')} variant="primary" size="compact">
+                  Add Class
+                </Button>
+              </div>
+            )}
             <div className={styles.legend}>
               <div className={styles.legendItem}>
                 <span className={`${styles.legendColor} ${styles.legendCrossFit}`}></span>
@@ -277,6 +285,11 @@ const Schedule = () => {
       <Section spacing="relaxed">
         <Container size="contentWide">
           {/* Desktop/Tablet Grid View */}
+          {weeklySchedule.length === 0 ? (
+            <div className={`${styles.scheduleGrid} ${styles.noClasses}`}>
+              No classes scheduled
+            </div>
+          ) : (
           <div className={styles.scheduleGrid}>
             <div className={styles.scheduleHeader}>
               <div className={styles.timeHeaderCell}></div>
@@ -340,6 +353,7 @@ const Schedule = () => {
               </div>
             ))}
           </div>
+          )}
 
           {/* Mobile Card View */}
           <div className={styles.scheduleMobile}>

@@ -62,7 +62,7 @@ Do not weaken these checks to make a change pass.
 
 The profile roles are `member`, `staff`, `coach` and `admin`. There is no separate owner role: the owner is the admin who owns the gym (`gyms.owner_id`). There is no platform super-admin role.
 
-`npm run db:seed-roles` creates the demo gym `role-demo` and one account for each of those roles. The owner account is the admin. Emails and passwords come from environment variables (`SEED_OWNER_EMAIL`, `SEED_OWNER_PASSWORD`, and the same pair for `COACH`, `STAFF` and `MEMBER`). Do not commit them.
+`npm run db:seed-roles` creates the demo gym `role-demo` and one account for each of those roles. The owner account is the admin. The same run writes a weekly class timetable, one membership plan, and an active trial for the member account. Emails and passwords come from environment variables (`SEED_OWNER_EMAIL`, `SEED_OWNER_PASSWORD`, and the same pair for `COACH`, `STAFF` and `MEMBER`). Do not commit them.
 
 The script refuses to run unless `NOSWEAT_SEED_TARGET` is `local` (a localhost database) or `staging`. A staging run must set `NOSWEAT_STAGING_PROJECT_REF` and `SUPABASE_PROD_PROJECT_REF`, and those refs must differ. The database URL has to match the staging ref and must not be the production project. Production is never seeded.
 

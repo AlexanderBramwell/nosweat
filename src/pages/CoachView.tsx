@@ -8,6 +8,7 @@ import { analyticsService } from '../services/analyticsService';
 import { wodBookingService, type BookingWithUser, MAX_WORKOUT_CAPACITY } from '../services/wodBookingService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import type { WorkoutDB, MuscleGroup } from '../types';
+import { nextTabIndex } from '../lib/modalFocus';
 import styles from './CoachDashboard.module.scss';
 
 // Calendar helper functions
@@ -333,10 +334,10 @@ const CoachView = () => {
     <Section spacing="relaxed" background="default">
       <Container>
         <div className={styles.coachDashboard}>
-          <div className={styles.header}>
+          <div className={styles.coachDashboardHeader}>
             <div>
-              <h1 className={styles.title}>Coach View</h1>
-              <p className={styles.subtitle}>
+              <h1 className={styles.coachDashboardTitle}>Coach View</h1>
+              <p className={styles.coachDashboardSubtitle}>
                 Welcome back, {user.name}!
               </p>
             </div>
@@ -345,46 +346,65 @@ const CoachView = () => {
             </Button>
           </div>
 
-          {/* Tabs */}
-          <div className={styles.tabs}>
+          <div
+            className={styles.navigationTabs}
+            role="tablist"
+            tabIndex={0}
+            aria-label="Coach View"
+            onKeyDown={(event) => {
+              const tabs = ['today', 'calendar', 'services', 'profile'] as const;
+              const next = nextTabIndex(tabs.indexOf(activeTab), event.key, tabs.length);
+              if (next === null) return;
+              event.preventDefault();
+              setActiveTab(tabs[next]);
+            }}
+          >
             <button
               type="button"
-              className={`${styles.tab} ${activeTab === 'today' ? styles.tabActive : ''}`}
+              className={`${styles.navigationTab} ${activeTab === 'today' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('today')}
+              role="tab"
+              aria-selected={activeTab === 'today'}
             >
               Today's Class
             </button>
             <button
               type="button"
-              className={`${styles.tab} ${activeTab === 'calendar' ? styles.tabActive : ''}`}
+              className={`${styles.navigationTab} ${activeTab === 'calendar' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('calendar')}
+              role="tab"
+              aria-selected={activeTab === 'calendar'}
             >
               Calendar
             </button>
             <button
               type="button"
-              className={`${styles.tab} ${activeTab === 'services' ? styles.tabActive : ''}`}
+              className={`${styles.navigationTab} ${activeTab === 'services' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('services')}
+              role="tab"
+              aria-selected={activeTab === 'services'}
             >
               My Services
             </button>
             <button
               type="button"
-              className={`${styles.tab} ${activeTab === 'profile' ? styles.tabActive : ''}`}
+              className={`${styles.navigationTab} ${activeTab === 'profile' ? styles.navigationTabActive : ''}`}
               onClick={() => setActiveTab('profile')}
+              role="tab"
+              aria-selected={activeTab === 'profile'}
             >
               My Profile
             </button>
           </div>
 
-          <div className={styles.content}>
+          <div className={styles.tabPanelContainer}>
             {isLoading ? (
               <p>Loading...</p>
             ) : (
               <>
                 {/* Today's Class Tab */}
                 {activeTab === 'today' && (
-                  <div className={styles.tabContent}>
+                  <div className={styles.tabPanel}>
                     {todaysWorkout ? (
                       <div className={styles.todayGrid}>
                         {/* Workout Details */}
@@ -501,7 +521,7 @@ const CoachView = () => {
 
                 {/* Calendar Tab */}
                 {activeTab === 'calendar' && (
-                  <div className={styles.tabContent}>
+                  <div className={styles.tabPanel}>
                     <div className={styles.calendarDesktop}>
                       <div className={styles.calendarHeader}>
                         <Button variant="ghost" size="compact" onClick={() => navigateMonth('prev')}>
@@ -780,7 +800,7 @@ const CoachView = () => {
 
                 {/* My Services Tab */}
                 {activeTab === 'services' && (
-                  <div className={styles.tabContent}>
+                  <div className={styles.tabPanel}>
                     <div className={styles.servicesHeader}>
                       <h2>My Services</h2>
                       <p className={styles.servicesSubtitle}>
@@ -947,7 +967,7 @@ const CoachView = () => {
 
                 {/* My Profile Tab */}
                 {activeTab === 'profile' && (
-                  <div className={styles.tabContent}>
+                  <div className={styles.tabPanel}>
                     <CoachProfileEditor />
                   </div>
                 )}
