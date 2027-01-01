@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Modal } from '../common';
 import { ServicePaymentForm } from '../ServicePaymentForm';
 import { type CoachService, SERVICE_LABELS, type ServiceType } from '../../services/coachServicesService';
@@ -34,33 +34,18 @@ interface PaymentData {
   };
 }
 
-// Generate time slots from 6am to 8pm
-const TIME_SLOTS = [
-  '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
-  '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
-  '18:00', '19:00', '20:00'
-];
+interface DayAvailability {
+  date: string;
+  slots: string[];
+}
 
-const formatTimeSlot = (time: string): string => {
-  const [hours] = time.split(':');
-  const hour = parseInt(hours, 10);
-  if (hour === 0) return '12:00 AM';
-  if (hour === 12) return '12:00 PM';
-  if (hour < 12) return `${hour}:00 AM`;
-  return `${hour - 12}:00 PM`;
-};
+const formatTimeSlot = (time: string): string => time.slice(0, 5);
 
-const getNextSevenDays = (): Date[] => {
-  const days: Date[] = [];
-  const today = new Date();
-  // Start from tomorrow
-  for (let i = 1; i <= 7; i++) {
-    const date = new Date(today);
-    date.setDate(today.getDate() + i);
-    days.push(date);
-  }
-  return days;
-};
+const monthKey = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+
+const isoDate = (date: Date): string =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 export const ServiceBookingModal = ({
   service,
@@ -75,9 +60,34 @@ export const ServiceBookingModal = ({
   const [error, setError] = useState<string | null>(null);
   const [step, setStep] = useState<'select' | 'payment' | 'success'>('select');
   const [paymentData, setPaymentData] = useState<PaymentData | null>(null);
+  const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const [days, setDays] = useState<DayAvailability[]>([]);
+  const [loadingDays, setLoadingDays] = useState(true);
 
-  const availableDays = getNextSevenDays();
   const hasRate = service.hourlyRate && service.hourlyRate > 0;
+  const selectedKey = selectedDate ? isoDate(selectedDate) : '';
+  const selectedSlots = days.find((day) => day.date === selectedKey)?.slots || [];
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoadingDays(true);
+    authFetch<{ days: DayAvailability[] }>('/api/payments/service-availability', {
+      serviceId: service.id,
+      month: monthKey(month),
+    })
+      .then((data) => {
+        if (!cancelled) setDays(data.days || []);
+      })
+      .catch(() => {
+        if (!cancelled) setDays([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingDays(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [service.id, month]);
 
   const releaseHold = async (bookingId: string) => {
     try {
@@ -97,7 +107,7 @@ export const ServiceBookingModal = ({
     setError(null);
 
     try {
-      const bookingDate = selectedDate.toISOString().split('T')[0];
+      const bookingDate = isoDate(selectedDate);
       const startTime = selectedTime;
       const durationMinutes = service.durationMinutes || 60;
       const [hours, minutes] = selectedTime.split(':').map(Number);
@@ -177,47 +187,77 @@ export const ServiceBookingModal = ({
         {step === 'select' && (
           <>
             <div className={styles.serviceBookingSection}>
-              <h3>Select a Date</h3>
-              <div className={styles.dateGrid}>
-                {availableDays.map((date) => {
-                  const isSelected = selectedDate?.toDateString() === date.toDateString();
-                  return (
-                    <button
-                      key={date.toISOString()}
-                      type="button"
-                      className={`${styles.dateButton} ${isSelected ? styles.selected : ''}`}
-                      onClick={() => setSelectedDate(date)}
-                    >
-                      <span className={styles.dayName}>
-                        {date.toLocaleDateString('en-US', { weekday: 'short' })}
-                      </span>
-                      <span className={styles.dayNumber}>{date.getDate()}</span>
-                      <span className={styles.monthName}>
-                        {date.toLocaleDateString('en-US', { month: 'short' })}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className={styles.calendarHeader}>
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
+                >
+                  Previous month
+                </Button>
+                <h3>{month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}</h3>
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
+                >
+                  Next month
+                </Button>
               </div>
+              {loadingDays ? (
+                <p>Loading free days...</p>
+              ) : (
+                <div className={styles.dateGrid}>
+                  {days.map((day) => {
+                    const date = new Date(`${day.date}T00:00:00`);
+                    const isSelected = selectedKey === day.date;
+                    const hasSlots = day.slots.length > 0;
+                    return (
+                      <button
+                        key={day.date}
+                        type="button"
+                        disabled={!hasSlots}
+                        className={`${styles.dateButton} ${isSelected ? styles.selected : ''} ${hasSlots ? styles.hasSlots : ''}`}
+                        onClick={() => {
+                          setSelectedDate(date);
+                          setSelectedTime(null);
+                        }}
+                      >
+                        <span className={styles.dayName}>
+                          {date.toLocaleDateString('en-GB', { weekday: 'short' })}
+                        </span>
+                        <span className={styles.dayNumber}>{date.getDate()}</span>
+                        <span className={styles.monthName}>
+                          {hasSlots ? `${day.slots.length} free` : 'None'}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className={styles.serviceBookingSection}>
               <h3>Select a Time</h3>
-              <div className={styles.timeGrid}>
-                {TIME_SLOTS.map((time) => {
-                  const isSelected = selectedTime === time;
-                  return (
-                    <button
-                      key={time}
-                      type="button"
-                      className={`${styles.timeButton} ${isSelected ? styles.selected : ''}`}
-                      onClick={() => setSelectedTime(time)}
-                    >
-                      {formatTimeSlot(time)}
-                    </button>
-                  );
-                })}
-              </div>
+              {selectedDate && selectedSlots.length === 0 ? (
+                <p>No free times on this day.</p>
+              ) : (
+                <div className={styles.timeGrid}>
+                  {selectedSlots.map((time) => {
+                    const isSelected = selectedTime === time;
+                    return (
+                      <button
+                        key={time}
+                        type="button"
+                        className={`${styles.timeButton} ${isSelected ? styles.selected : ''}`}
+                        onClick={() => setSelectedTime(time)}
+                      >
+                        {formatTimeSlot(time)}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className={styles.serviceBookingSection}>
