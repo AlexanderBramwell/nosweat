@@ -35,6 +35,7 @@ import { assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { planStripeEvent, type StripeEventLike } from '../../stripeWebhookPlan.js';
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
+import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 import { buffer } from 'micro';
 
 // The catch-all function disables body parsing so this handler can read the
@@ -216,7 +217,7 @@ async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
   const bookingId = paymentIntent.metadata?.booking_id;
   let query = supabase
     .from('service_bookings')
-    .select('id, status, payment_status, payment_intent_id');
+    .select('id, status, payment_status, payment_intent_id, member_id, coach_id, booking_date, start_time, end_time');
 
   query = bookingId
     ? query.eq('id', bookingId)
@@ -265,6 +266,12 @@ async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent
 
   if (!data || data.length === 0) {
     throw new Error(`No service booking for payment intent ${paymentIntent.id}`);
+  }
+
+  try {
+    await sendServiceBookingMail('confirmed', booking);
+  } catch (mailError) {
+    console.error('Could not send the confirmation email:', mailError);
   }
 }
 

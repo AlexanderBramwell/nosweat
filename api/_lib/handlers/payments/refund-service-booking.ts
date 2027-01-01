@@ -5,6 +5,7 @@ import { verifyAuth, assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
 import { refundEligibleUntil } from '../../serviceBookingHold.js';
+import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -95,6 +96,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (updateError) {
       console.error('Error updating booking:', updateError);
       return res.status(500).json({ error: 'Failed to cancel booking' });
+    }
+
+    try {
+      await sendServiceBookingMail(refundProcessed ? 'refunded' : 'cancelled', booking);
+    } catch (mailError) {
+      console.error('Could not send the cancellation email:', mailError);
     }
 
     return res.status(200).json({

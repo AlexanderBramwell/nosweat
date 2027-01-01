@@ -396,7 +396,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                   />
                   <span className={styles.checkboxVisual} />
                 </div>
-                Send password reset email to user
+                Send password reset email to their personal address
               </label>
               <small>User will receive an email to set their password</small>
             </div>
