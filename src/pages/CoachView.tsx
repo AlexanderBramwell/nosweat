@@ -90,7 +90,6 @@ const CoachView = () => {
     if (user?.id) {
       loadMyServices();
       loadServiceBookings();
-      loadAvailability();
     }
   }, [user?.id]);
 
@@ -114,6 +113,7 @@ const CoachView = () => {
 
   const loadMyServices = async () => {
     if (!user?.id) return;
+    void loadAvailability();
     setServicesLoading(true);
     try {
       const services = await coachServicesService.getCoachServices(user.id);
