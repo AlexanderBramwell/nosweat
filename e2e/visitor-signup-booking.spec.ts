@@ -79,4 +79,10 @@ test('a visitor signs up and books a class', async ({ page }) => {
   await page.locator('[class*="bookingClassName"]').first().click();
   await page.getByRole('button', { name: 'Book Selected (1)' }).click();
   await expect(page.getByText('Booked 1 class')).toBeVisible();
+
+  await page.goto(`/gym/${GYM_SLUG}/schedule`);
+  await page.getByRole('button', { name: 'Book a Class' }).click();
+  await expect(page).toHaveURL(new RegExp(`/gym/${GYM_SLUG}/dashboard\\?tab=booking`));
+  await expect(page.getByRole('heading', { name: 'Book Your Classes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome Back' })).toHaveCount(0);
 });

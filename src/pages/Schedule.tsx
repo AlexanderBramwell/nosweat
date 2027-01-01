@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Section, Container, Button, EmptyStatePreview } from '../components/common';
 import { AuthModal } from '../components/AuthModal';
 import { TrialModal } from '../components/TrialModal';
 import { DayPassPaymentModal } from '../components/DayPassPaymentModal';
 import { useAuth } from '../contexts/AuthContext';
 import { useRegistrationIntent } from '../contexts/RegistrationContext';
-import { useTenant } from '../contexts/TenantContext';
+import { useTenant, useGymPath } from '../contexts/TenantContext';
 import { useIsBuilder } from '../contexts/BrandingOverrideContext';
 import { SAMPLE_SCHEDULE } from '../data/sampleContent';
 import type { ClassSchedule } from '../types';
@@ -17,12 +18,17 @@ const Schedule = () => {
   const { isAuthenticated, user, isLoading } = useAuth();
   const { intent, updateStep } = useRegistrationIntent();
   const { schedule, isDemoGym, gym } = useTenant();
+  const gymPath = useGymPath();
+  const navigate = useNavigate();
   const dayPassLabel = formatPriceShort(gym?.day_pass_price_pence ?? DAY_PASS_PRICE_PENCE);
   const isBuilder = useIsBuilder();
   // On the demo gym, class names are genericised to "Group Training".
   const groupLabel = isDemoGym ? 'Group Training' : 'CrossFit';
 
-  const displaySchedule = schedule.length > 0 ? schedule : (isBuilder ? SAMPLE_SCHEDULE : []);
+  const displaySchedule = useMemo(
+    () => (schedule.length > 0 ? schedule : (isBuilder ? SAMPLE_SCHEDULE : [])),
+    [schedule, isBuilder],
+  );
   const isSample = schedule.length === 0 && isBuilder;
 
   const weeklySchedule: ClassSchedule[] = useMemo(() =>
@@ -110,6 +116,14 @@ const Schedule = () => {
       setSelectedClass(classInfo);
       updateStep('payment');
     }
+  };
+
+  const handleBookClass = () => {
+    if (isAuthenticated) {
+      navigate(`${gymPath('/dashboard')}?tab=booking`);
+      return;
+    }
+    setIsAuthModalOpen(true);
   };
 
   const handleContinueToPayment = () => {
@@ -396,7 +410,7 @@ const Schedule = () => {
               <h3>Ready to Join a Class?</h3>
               <p>Book your spot or start with a free trial class today!</p>
               <div className={styles.footerActions}>
-                <Button variant="primary" size="prominent" onClick={() => setIsAuthModalOpen(true)}>
+                <Button variant="primary" size="prominent" onClick={handleBookClass}>
                   Book a Class
                 </Button>
                 <Button variant="outline" size="prominent" onClick={() => setIsTrialModalOpen(true)}>

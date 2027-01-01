@@ -184,6 +184,10 @@ const Dashboard = () => {
     }
   }, [user?.id, loadSubscription, loadClassAccess]);
 
+  useEffect(() => {
+    if (searchParams.get('tab') === 'booking') setActiveTab('booking');
+  }, [searchParams]);
+
   // Handle returns from the membership flow: a "Join" link from the public site
   // (?plan=) lands on the Membership panel; a Stripe Checkout return (?subscription=)
   // shows the outcome and refreshes. We then strip the params so a refresh is clean.
