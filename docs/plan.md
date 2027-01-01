@@ -79,3 +79,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: The homepage workout links to the timetable instead of taking its own bookings. Classes are now booked in one place.
 - 2027-01-01: Coaches and owners can mark who turned up, in Today's Class. Members cannot change it. Needs migration 111.
 - 2027-01-01: Dates read in British order across the app, such as Thursday 15 January.
+- 2027-01-01: The database checks membership, the timetable and free places on every class booking. The last place can only go once. Needs migration 112.

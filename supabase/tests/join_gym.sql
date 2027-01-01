@@ -38,6 +38,12 @@ WHERE id = '60000000-0000-0000-0000-0000000000d1';
 INSERT INTO public.coach_services (coach_id, service_type, is_active, gym_id)
 VALUES ('60000000-0000-0000-0000-0000000000d1', 'pt', true, 'a6000000-0000-0000-0000-00000000000a');
 
+-- A member needs a membership, and a class on the timetable, to book.
+INSERT INTO public.gym_schedule (id, gym_id, day_of_week, start_time, class_name)
+VALUES ('7e34d000-0000-4000-8000-000000000001', 'a6000000-0000-0000-0000-00000000000a', to_char(current_date + 7, 'FMday'), '06:00', 'Morning');
+INSERT INTO public.member_subscriptions (gym_id, user_id, stripe_subscription_id, status)
+VALUES ('a6000000-0000-0000-0000-00000000000a', '60000000-0000-0000-0000-0000000000a1', 'sub_join', 'active');
+
 DO $$
 DECLARE
   new_role text;
@@ -58,14 +64,15 @@ BEGIN
   PERFORM set_config('request.jwt.claim.sub', '60000000-0000-0000-0000-0000000000a1', true);
   SET ROLE authenticated;
   BEGIN
-    INSERT INTO public.bookings (user_id, class_id, class_day, class_time, class_name, booking_type, gym_id)
+    INSERT INTO public.bookings (user_id, class_id, class_day, class_time, class_name, booking_type, status, gym_id)
     VALUES (
       '60000000-0000-0000-0000-0000000000a1',
-      'class-1',
+      '7e34d000-0000-4000-8000-000000000001__' || to_char(current_date + 7, 'YYYY-FMMM-FMDD'),
       'monday',
       '06:00',
       'Morning',
       'membership',
+      'confirmed',
       'a6000000-0000-0000-0000-00000000000a'
     );
     RAISE EXCEPTION 'JRN-01: booking succeeded before the member joined';
@@ -121,14 +128,15 @@ BEGIN
       END IF;
   END;
 
-  INSERT INTO public.bookings (user_id, class_id, class_day, class_time, class_name, booking_type, gym_id)
+  INSERT INTO public.bookings (user_id, class_id, class_day, class_time, class_name, booking_type, status, gym_id)
   VALUES (
     '60000000-0000-0000-0000-0000000000a1',
-    'class-1',
+    '7e34d000-0000-4000-8000-000000000001__' || to_char(current_date + 7, 'YYYY-FMMM-FMDD'),
     'monday',
     '06:00',
     'Morning',
     'membership',
+    'confirmed',
     'a6000000-0000-0000-0000-00000000000a'
   );
 
