@@ -47,7 +47,8 @@ test('member, owner and workouts tabs expose tab roles and arrow-key movement', 
   const dashboard = readFileSync(new URL('../../src/pages/Dashboard.tsx', import.meta.url), 'utf8');
   const owner = readFileSync(new URL('../../src/pages/GymAdmin.tsx', import.meta.url), 'utf8');
   const workouts = readFileSync(new URL('../../src/pages/CoachDashboard.tsx', import.meta.url), 'utf8');
-  for (const source of [dashboard, owner, workouts]) {
+  const coachView = readFileSync(new URL('../../src/pages/CoachView.tsx', import.meta.url), 'utf8');
+  for (const source of [dashboard, owner, workouts, coachView]) {
     assert.equal(source.includes('role="tablist"'), true);
     assert.equal(source.includes('role="tab"'), true);
     assert.equal(source.includes('nextTabIndex'), true);

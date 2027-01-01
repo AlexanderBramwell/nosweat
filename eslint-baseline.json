@@ -375,12 +375,6 @@
     },
     {
       "file": "src/pages/Schedule.tsx",
-      "rule": "react-hooks/exhaustive-deps",
-      "message": "The 'displaySchedule' conditional could make the dependencies of useMemo Hook (at line 36) change on every render. Move it inside the useMemo callback. Alternatively, wrap the initialization of 'displaySchedule' in its own useMemo() Hook.",
-      "count": 1
-    },
-    {
-      "file": "src/pages/Schedule.tsx",
       "rule": "react-hooks/set-state-in-effect",
       "message": "Error: Calling setState synchronously within an effect can trigger cascading renders",
       "count": 1

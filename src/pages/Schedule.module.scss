@@ -74,6 +74,12 @@
   }
 }
 
+.ownerScheduleActions {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 1.5rem;
+}
+
 .infoCard {
   display: flex;
   align-items: center;
@@ -639,6 +645,11 @@
   padding: 2rem 1rem;
   color: var(--color-muted);
   font-style: italic;
+}
+
+.scheduleGrid.noClasses {
+  background: var(--color-surface);
+  border-radius: var(--border-radius, 0.75rem);
 }
 
 // Footer

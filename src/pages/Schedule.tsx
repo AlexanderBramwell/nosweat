@@ -5,7 +5,7 @@ import { TrialModal } from '../components/TrialModal';
 import { DayPassPaymentModal } from '../components/DayPassPaymentModal';
 import { useAuth } from '../contexts/AuthContext';
 import { useRegistrationIntent } from '../contexts/RegistrationContext';
-import { useTenant } from '../contexts/TenantContext';
+import { useTenant, useGymPath } from '../contexts/TenantContext';
 import { useIsBuilder } from '../contexts/BrandingOverrideContext';
 import { SAMPLE_SCHEDULE } from '../data/sampleContent';
 import type { ClassSchedule } from '../types';
@@ -17,12 +17,17 @@ const Schedule = () => {
   const { isAuthenticated, user, isLoading } = useAuth();
   const { intent, updateStep } = useRegistrationIntent();
   const { schedule, isDemoGym, gym } = useTenant();
+  const gymPath = useGymPath();
+  const isOwner = Boolean(user && gym && (user.id === gym.owner_id || user.role === 'admin'));
   const dayPassLabel = formatPriceShort(gym?.day_pass_price_pence ?? DAY_PASS_PRICE_PENCE);
   const isBuilder = useIsBuilder();
   // On the demo gym, class names are genericised to "Group Training".
   const groupLabel = isDemoGym ? 'Group Training' : 'CrossFit';
 
-  const displaySchedule = schedule.length > 0 ? schedule : (isBuilder ? SAMPLE_SCHEDULE : []);
+  const displaySchedule = useMemo(
+    () => (schedule.length > 0 ? schedule : (isBuilder ? SAMPLE_SCHEDULE : [])),
+    [schedule, isBuilder],
+  );
   const isSample = schedule.length === 0 && isBuilder;
 
   const weeklySchedule: ClassSchedule[] = useMemo(() =>
@@ -192,6 +197,13 @@ const Schedule = () => {
                 </Button>
               </div>
             )}
+            {isOwner && (
+              <div className={styles.ownerScheduleActions}>
+                <Button as="a" href={gymPath('/gym-admin?tab=schedule')} variant="primary" size="compact">
+                  Add Class
+                </Button>
+              </div>
+            )}
             <div className={styles.legend}>
               <div className={styles.legendItem}>
                 <span className={`${styles.legendColor} ${styles.legendCrossFit}`}></span>
@@ -263,6 +275,11 @@ const Schedule = () => {
       <Section spacing="relaxed">
         <Container size="contentWide">
           {/* Desktop/Tablet Grid View */}
+          {weeklySchedule.length === 0 ? (
+            <div className={`${styles.scheduleGrid} ${styles.noClasses}`}>
+              No classes scheduled
+            </div>
+          ) : (
           <div className={styles.scheduleGrid}>
             <div className={styles.scheduleHeader}>
               <div className={styles.timeHeaderCell}></div>
@@ -326,6 +343,7 @@ const Schedule = () => {
               </div>
             ))}
           </div>
+          )}
 
           {/* Mobile Card View */}
           <div className={styles.scheduleMobile}>
