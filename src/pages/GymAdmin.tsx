@@ -278,7 +278,7 @@ const GymAdmin: React.FC = () => {
                 hideInvite
               />
               <UserManagement
-                fixedRoleFilter={['staff', 'coach']}
+                fixedRoleFilter={['staff', 'coach', 'admin']}
                 title="Manage Staff"
                 openInvite={openCoachInvite}
               />
