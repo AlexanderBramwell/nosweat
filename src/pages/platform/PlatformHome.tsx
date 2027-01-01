@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useMemo, useState, useRef, useCallback, useEffect, useId } from 'react';
 import { FEATURES } from '../../config/features';
 import type { FeatureKey } from '../../types/tenant';
@@ -162,6 +162,7 @@ const HandUnderline = ({ children, path, svgClassName }: { children: React.React
 };
 
 const PlatformHome = () => {
+  const location = useLocation();
   const price = useMemo(() => getLocalizedPrice(), []);
   const [activeRole, setActiveRole] = useState<RoleTab>('owners');
   const [openStep, setOpenStep] = useState(-1);
@@ -169,6 +170,11 @@ const PlatformHome = () => {
   const touchStartX = useRef(0);
   const gridRef = useRef<HTMLDivElement>(null);
   const missionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (location.hash !== '#pricing') return;
+    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [location.hash]);
 
   const handleSwipe = useCallback((direction: 'left' | 'right') => {
     const tabIds = ROLE_TABS.map((t) => t.id);
@@ -375,7 +381,7 @@ const PlatformHome = () => {
       <HowItWorks />
 
       {/* Pricing */}
-      <section className={styles.pricing}>
+      <section className={styles.pricing} id="pricing">
         <div className={styles.platformHomeInner}>
           <h2 className={styles.sectionTitle}>Simple, transparent pricing</h2>
           <p className={styles.pricingTagline}>

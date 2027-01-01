@@ -385,7 +385,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
             window.location.href = returnAfterSignIn() || gymPath('/gym-admin');
             return;
           }
-          const signedInHome = role === 'coach' || role === 'staff'
+          const signedInHome = role === 'coach'
             ? gymPath('/coach-view')
             : gymPath('/dashboard');
           window.location.href = returnAfterSignIn() || signedInHome;
