@@ -27,6 +27,8 @@ export interface ServiceBooking {
   status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
   notes: string | null;
   createdAt: string;
+  paymentStatus?: string | null;
+  refundEligibleUntil?: string | null;
   // Joined data
   coachName?: string;
   memberName?: string;
@@ -422,5 +424,7 @@ function mapToServiceBooking(row: any): ServiceBooking {
     status: row.status,
     notes: row.notes,
     createdAt: row.created_at,
+    paymentStatus: row.payment_status ?? null,
+    refundEligibleUntil: row.refund_eligible_until ?? null,
   };
 }

@@ -4,6 +4,7 @@ import { supabase } from '../../supabase.js';
 import { verifyAuth, assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
+import { refundEligibleUntil } from '../../serviceBookingHold.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -55,23 +56,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     let refundEligible = false;
 
     if (hasPayment) {
-      // Check if refund is eligible (current time is before refund_eligible_until)
       const now = new Date();
       const refundDeadline = booking.refund_eligible_until
         ? new Date(booking.refund_eligible_until)
-        : null;
+        : refundEligibleUntil(booking.booking_date, booking.start_time);
 
-      refundEligible = refundDeadline ? now < refundDeadline : false;
+      refundEligible = now < refundDeadline;
 
       if (refundEligible) {
-        // Process refund via Stripe
         try {
           await stripe.refunds.create(serviceRefundCreateParams(booking.payment_intent_id));
           refundProcessed = true;
         } catch (stripeError) {
           console.error('Stripe refund error:', stripeError);
-          // Continue with cancellation even if refund fails
-          // Admin can manually process refund
+          await captureError(stripeError, { endpoint: 'payments/refund-service-booking', step: 'refund' });
+          return res.status(502).json({
+            error: 'The refund could not be processed. The booking has not been cancelled.',
+          });
         }
       }
     }
@@ -101,10 +102,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       refundProcessed,
       refundEligible,
       message: refundProcessed
-        ? 'Booking cancelled and refund processed'
-        : refundEligible
-          ? 'Booking cancelled but refund failed - contact support'
-          : 'Booking cancelled. No refund - cancellation was within 24 hours of booking time',
+        ? 'Booking cancelled and refund processed.'
+        : hasPayment
+          ? 'Booking cancelled. No refund, because the session starts within 24 hours.'
+          : 'Booking cancelled.',
     });
   } catch (error) {
     console.error('Error processing cancellation:', error);
