@@ -90,7 +90,9 @@ jobs:
         run: node scripts/check-api-function-count.mjs
 
   rls:
-    name: RLS tests T1 to T8
+    # Branch protection on develop requires this exact name. The job runs the
+    # whole RLS suite, T1 to T8, signed in as well as logged out.
+    name: Logged-out RLS tests
     runs-on: ubuntu-latest
     services:
       postgres:
