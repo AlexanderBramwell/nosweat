@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Section, Container, Button, EmptyStatePreview } from '../components/common';
 import { AuthModal } from '../components/AuthModal';
 import { TrialModal } from '../components/TrialModal';
@@ -18,6 +19,7 @@ const Schedule = () => {
   const { intent, updateStep } = useRegistrationIntent();
   const { schedule, isDemoGym, gym } = useTenant();
   const gymPath = useGymPath();
+  const navigate = useNavigate();
   const isOwner = Boolean(user && gym && (user.id === gym.owner_id || user.role === 'admin'));
   const dayPassLabel = formatPriceShort(gym?.day_pass_price_pence ?? DAY_PASS_PRICE_PENCE);
   const isBuilder = useIsBuilder();
@@ -115,6 +117,14 @@ const Schedule = () => {
       setSelectedClass(classInfo);
       updateStep('payment');
     }
+  };
+
+  const handleBookClass = () => {
+    if (isAuthenticated) {
+      navigate(`${gymPath('/dashboard')}?tab=booking`);
+      return;
+    }
+    setIsAuthModalOpen(true);
   };
 
   const handleContinueToPayment = () => {
@@ -414,7 +424,7 @@ const Schedule = () => {
               <h3>Ready to Join a Class?</h3>
               <p>Book your spot or start with a free trial class today!</p>
               <div className={styles.footerActions}>
-                <Button variant="primary" size="prominent" onClick={() => setIsAuthModalOpen(true)}>
+                <Button variant="primary" size="prominent" onClick={handleBookClass}>
                   Book a Class
                 </Button>
                 <Button variant="outline" size="prominent" onClick={() => setIsTrialModalOpen(true)}>
