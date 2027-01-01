@@ -6,8 +6,61 @@ import { verifyAuth, assertMethod } from '../../auth.js';
 import { sanitizeMetadata, getOrCreateStripeCustomer } from '../../stripe-helpers.js';
 import { checkRateLimit } from '../../rateLimit.js';
 import { captureError } from '../../sentry.js';
-import { ConnectNotReadyError, destinationCharge, paymentIntentShare } from '../../connectCharge.js';
+import { ConnectNotReadyError, paymentIntentShare } from '../../connectCharge.js';
 import { cardAuthentication } from '../../cardAuthentication.js';
+import { servicePaymentDestination } from '../../servicePayout.js';
+import {
+  bookingMatchesService,
+  holdExpired,
+  refundEligibleUntil,
+  timesOverlap,
+} from '../../serviceBookingHold.js';
+
+async function releaseStaleHolds(coachId: string): Promise<void> {
+  const { data: holds } = await supabase
+    .from('service_bookings')
+    .select('id, created_at, payment_intent_id, payment_status, status')
+    .eq('coach_id', coachId)
+    .eq('status', 'pending')
+    .eq('payment_status', 'pending');
+
+  const stale = (holds || []).filter(
+    (row) => row.payment_intent_id && holdExpired(row.created_at),
+  );
+  for (const row of stale) {
+    if (row.payment_intent_id) {
+      try {
+        await stripe.paymentIntents.cancel(row.payment_intent_id);
+      } catch {
+        // The intent may already have succeeded or been cancelled.
+      }
+    }
+    await supabase
+      .from('service_bookings')
+      .update({ status: 'cancelled', updated_at: new Date().toISOString() })
+      .eq('id', row.id)
+      .eq('status', 'pending')
+      .eq('payment_status', 'pending');
+  }
+}
+
+async function coachHasClash(
+  coachId: string,
+  bookingDate: string,
+  startTime: string,
+  endTime: string,
+): Promise<boolean> {
+  const { data } = await supabase
+    .from('service_bookings')
+    .select('start_time, end_time, status')
+    .eq('coach_id', coachId)
+    .eq('booking_date', bookingDate)
+    .in('status', ['pending', 'confirmed']);
+
+  return (data || []).some((row) =>
+    timesOverlap(startTime, endTime, row.start_time, row.end_time),
+  );
+}
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!assertMethod(req, res, 'POST')) return;
@@ -27,7 +80,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Missing required fields' });
     }
 
-    // Verify auth token
     const user = await verifyAuth(req, res);
     if (!user) return;
 
@@ -39,7 +91,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
     }
 
-    // Fetch the service to get the hourly rate
+    const { data: member } = await supabase
+      .from('profiles')
+      .select('gym_id')
+      .eq('id', memberId)
+      .maybeSingle();
+
     const { data: service, error: serviceError } = await supabase
       .from('coach_services')
       .select(`
@@ -57,47 +114,113 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: 'Service is not currently active' });
     }
 
-    if (!service.hourly_rate || service.hourly_rate <= 0) {
-      return res.status(400).json({ error: 'Service does not have a valid rate set' });
+    const mismatch = bookingMatchesService({
+      serviceCoachId: service.coach_id,
+      serviceGymId: service.gym_id,
+      requestedCoachId: coachId,
+      memberGymId: member?.gym_id ?? null,
+    });
+    if (mismatch) {
+      return res.status(400).json({ error: mismatch });
     }
 
-    // Calculate amount in pence (1 hour session = hourly rate)
+    const { data: feature } = await supabase
+      .from('gym_features')
+      .select('enabled')
+      .eq('gym_id', service.gym_id)
+      .eq('feature_key', 'service_booking')
+      .maybeSingle();
+
+    if (!feature?.enabled) {
+      return res.status(400).json({ error: 'Service booking is not enabled for this gym.' });
+    }
+
+    await releaseStaleHolds(coachId);
+
+    if (await coachHasClash(coachId, bookingDate, startTime, endTime)) {
+      return res.status(409).json({ error: 'That time is no longer free. Please choose another slot.' });
+    }
+
+    const refundUntil = refundEligibleUntil(bookingDate, startTime);
+    const bookingNotes = typeof notes === 'string' && notes.trim() ? notes.trim().slice(0, 2000) : null;
+
+    const { data: booking, error: bookingError } = await supabase
+      .from('service_bookings')
+      .insert({
+        service_id: serviceId,
+        coach_id: coachId,
+        member_id: memberId,
+        gym_id: service.gym_id,
+        booking_date: bookingDate,
+        start_time: startTime,
+        end_time: endTime,
+        notes: bookingNotes,
+        status: 'pending',
+        payment_status: 'pending',
+        refund_eligible_until: refundUntil.toISOString(),
+      })
+      .select('id')
+      .single();
+
+    if (bookingError || !booking) {
+      console.error('Error holding service booking:', bookingError);
+      return res.status(500).json({ error: 'Could not hold this booking. Please try again.' });
+    }
+
+    const bookingDetails = {
+      bookingId: booking.id,
+      serviceId,
+      coachId,
+      memberId,
+      bookingDate,
+      startTime,
+      endTime,
+      notes: bookingNotes || undefined,
+      coachName: service.profiles?.full_name,
+      serviceType: service.service_type,
+      hourlyRate: service.hourly_rate,
+    };
+
+    if (!service.hourly_rate || service.hourly_rate <= 0) {
+      return res.status(200).json({
+        bookingId: booking.id,
+        requiresPayment: false,
+        refundEligibleUntil: refundUntil.toISOString(),
+        bookingDetails,
+      });
+    }
+
     const amountInPence = Math.round(service.hourly_rate * 100);
 
-    // Get or create Stripe customer
-    const stripeCustomerId = await getOrCreateStripeCustomer(memberId, user.email);
-
-    // Calculate refund eligible until (24 hours before booking start)
-    const bookingDateTime = new Date(`${bookingDate}T${startTime}`);
-    const refundEligibleUntil = new Date(bookingDateTime.getTime() - 24 * 60 * 60 * 1000);
-
-    // Look up the gym's Connect account via the coach's gym. A missing gym,
-    // or one that has not finished Connect, cannot be charged.
-    const { data: gym } = service.gym_id
-      ? await supabase
-          .from('gyms')
-          .select('stripe_account_id, stripe_onboarding_complete, platform_fee_percent')
-          .eq('id', service.gym_id)
-          .single()
-      : { data: null };
+    const { data: gym } = await supabase
+      .from('gyms')
+      .select('stripe_account_id, stripe_onboarding_complete, platform_fee_percent')
+      .eq('id', service.gym_id)
+      .single();
 
     let charge;
     try {
-      charge = destinationCharge(gym, amountInPence);
+      charge = servicePaymentDestination(gym, amountInPence);
     } catch (error) {
+      await supabase
+        .from('service_bookings')
+        .update({ status: 'cancelled', updated_at: new Date().toISOString() })
+        .eq('id', booking.id);
       if (error instanceof ConnectNotReadyError) {
         return res.status(400).json({ error: error.message });
       }
       throw error;
     }
 
-    // Create payment intent
+    const stripeCustomerId = await getOrCreateStripeCustomer(memberId, user.email);
+
     const paymentIntentParams: Stripe.PaymentIntentCreateParams = {
       amount: amountInPence,
       currency: 'gbp',
       customer: stripeCustomerId,
       metadata: {
         user_id: sanitizeMetadata(memberId),
+        booking_id: sanitizeMetadata(booking.id),
         service_id: sanitizeMetadata(serviceId),
         coach_id: sanitizeMetadata(coachId),
         booking_date: sanitizeMetadata(bookingDate),
@@ -113,26 +236,38 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     Object.assign(paymentIntentParams, paymentIntentShare(charge));
 
-    const paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+    let paymentIntent: Stripe.PaymentIntent;
+    try {
+      paymentIntent = await stripe.paymentIntents.create(paymentIntentParams);
+    } catch (error) {
+      await supabase
+        .from('service_bookings')
+        .update({ status: 'cancelled', updated_at: new Date().toISOString() })
+        .eq('id', booking.id);
+      throw error;
+    }
 
-    // Return the client secret and booking details
+    const { error: linkError } = await supabase
+      .from('service_bookings')
+      .update({
+        payment_intent_id: paymentIntent.id,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', booking.id);
+
+    if (linkError) {
+      console.error('Error linking payment to held booking:', linkError);
+      await captureError(linkError, { endpoint: 'payments/create-service-payment-intent', step: 'link-hold' });
+    }
+
     return res.status(200).json({
       clientSecret: paymentIntent.client_secret,
       paymentIntentId: paymentIntent.id,
+      bookingId: booking.id,
+      requiresPayment: true,
       amount: amountInPence,
-      refundEligibleUntil: refundEligibleUntil.toISOString(),
-      bookingDetails: {
-        serviceId,
-        coachId,
-        memberId,
-        bookingDate,
-        startTime,
-        endTime,
-        notes,
-        coachName: service.profiles?.full_name,
-        serviceType: service.service_type,
-        hourlyRate: service.hourly_rate,
-      },
+      refundEligibleUntil: refundUntil.toISOString(),
+      bookingDetails,
     });
   } catch (error) {
     console.error('Error creating service payment intent:', error);

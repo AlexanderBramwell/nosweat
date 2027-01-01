@@ -14,5 +14,6 @@ test('a service booking is not marked paid by the payment screen', () => {
     'utf8',
   );
   assert.equal(screen.includes("payment_status: 'paid'"), false);
-  assert.equal(screen.includes('payment_intent_id'), true);
+  assert.equal(screen.includes("from('service_bookings')"), false);
+  assert.equal(screen.includes('/api/payments/create-service-payment-intent'), true);
 });

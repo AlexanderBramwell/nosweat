@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Button, Modal } from '../common';
 import { ServicePaymentForm } from '../ServicePaymentForm';
-import { coachServicesService, type CoachService, SERVICE_LABELS, type ServiceType } from '../../services/coachServicesService';
-import { supabase } from '../../lib/supabase';
+import { type CoachService, SERVICE_LABELS, type ServiceType } from '../../services/coachServicesService';
 import { authFetch } from '../../lib/auth';
 import styles from './ServiceBookingModal.module.scss';
 
@@ -14,11 +13,14 @@ interface ServiceBookingModalProps {
 }
 
 interface PaymentData {
-  clientSecret: string;
-  paymentIntentId: string;
-  amount: number;
+  clientSecret?: string;
+  paymentIntentId?: string;
+  bookingId: string;
+  requiresPayment: boolean;
+  amount?: number;
   refundEligibleUntil: string;
   bookingDetails: {
+    bookingId: string;
     serviceId: string;
     coachId: string;
     memberId: string;
@@ -77,14 +79,19 @@ export const ServiceBookingModal = ({
   const availableDays = getNextSevenDays();
   const hasRate = service.hourlyRate && service.hourlyRate > 0;
 
+  const releaseHold = async (bookingId: string) => {
+    try {
+      await authFetch('/api/payments/refund-service-booking', {
+        bookingId,
+        userId: memberId,
+      });
+    } catch (err) {
+      console.error('Error releasing the held booking:', err);
+    }
+  };
+
   const handleContinueToPayment = async () => {
     if (!selectedDate || !selectedTime) return;
-
-    // If no rate set, skip payment and create booking directly
-    if (!hasRate) {
-      await handleCreateBookingWithoutPayment();
-      return;
-    }
 
     setIsSubmitting(true);
     setError(null);
@@ -96,7 +103,7 @@ export const ServiceBookingModal = ({
       const endHour = (parseInt(hours, 10) + 1).toString().padStart(2, '0');
       const endTime = `${endHour}:00`;
 
-      // Create payment intent
+      // Hold the booking on the server first. A paid booking is confirmed by the webhook.
       const data = await authFetch<PaymentData>('/api/payments/create-service-payment-intent', {
         serviceId: service.id,
         coachId: service.coachId,
@@ -106,101 +113,47 @@ export const ServiceBookingModal = ({
         endTime,
         notes: notes || undefined,
       });
+
+      if (!data.requiresPayment) {
+        setStep('success');
+        setTimeout(() => {
+          onSuccess();
+        }, 2000);
+        return;
+      }
+
       setPaymentData(data);
       setStep('payment');
     } catch (err) {
-      console.error('Error initializing payment:', err);
-      setError(err instanceof Error ? err.message : 'Failed to initialize payment');
+      console.error('Error holding the booking:', err);
+      setError(err instanceof Error ? err.message : 'Failed to hold this booking');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleCreateBookingWithoutPayment = async () => {
-    if (!selectedDate || !selectedTime) return;
-
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
-      const bookingDate = selectedDate.toISOString().split('T')[0];
-      const startTime = selectedTime;
-      const [hours] = selectedTime.split(':');
-      const endHour = (parseInt(hours, 10) + 1).toString().padStart(2, '0');
-      const endTime = `${endHour}:00`;
-
-      await coachServicesService.createBooking(
-        service.id,
-        service.coachId,
-        memberId,
-        bookingDate,
-        startTime,
-        endTime,
-        notes || undefined
-      );
-
+  const handlePaymentSuccess = async () => {
+    setStep('success');
+    setTimeout(() => {
       onSuccess();
-    } catch (err) {
-      console.error('Error creating booking:', err);
-      setError('Failed to create booking. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handlePaymentSuccess = async (paymentIntentId: string) => {
-    if (!paymentData) return;
-
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        throw new Error('Session expired');
-      }
-
-      // The booking stays unpaid. The webhook marks it paid when Stripe confirms.
-      const booking = await coachServicesService.createBooking(
-        paymentData.bookingDetails.serviceId,
-        paymentData.bookingDetails.coachId,
-        paymentData.bookingDetails.memberId,
-        paymentData.bookingDetails.bookingDate,
-        paymentData.bookingDetails.startTime,
-        paymentData.bookingDetails.endTime,
-        paymentData.bookingDetails.notes
-      );
-
-      const { error: linkError } = await supabase
-        .from('service_bookings')
-        .update({ payment_intent_id: paymentIntentId })
-        .eq('id', booking.id);
-
-      if (linkError) {
-        console.error('Error linking the payment to the booking:', linkError);
-      }
-
-      setStep('success');
-      // Brief delay to show success message
-      setTimeout(() => {
-        onSuccess();
-      }, 2000);
-    } catch (err) {
-      console.error('Error creating booking after payment:', err);
-      setError('Payment successful but booking creation failed. Please contact support.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    }, 2000);
   };
 
   const handlePaymentError = (errorMessage: string) => {
     setError(errorMessage);
   };
 
+  const handleClose = () => {
+    if (paymentData?.bookingId && step === 'payment') {
+      void releaseHold(paymentData.bookingId);
+    }
+    onClose();
+  };
+
   const canProceed = selectedDate && selectedTime;
 
   return (
-    <Modal isOpen onClose={onClose}>
+    <Modal isOpen onClose={handleClose}>
       <div className={styles.modal}>
         <div className={styles.serviceBookingHeader}>
           <h2>Book {SERVICE_LABELS[service.serviceType]}</h2>
@@ -278,7 +231,7 @@ export const ServiceBookingModal = ({
             {error && <p className={styles.serviceBookingError}>{error}</p>}
 
             <div className={styles.serviceBookingActions}>
-              <Button variant="secondary" onClick={onClose}>
+              <Button variant="secondary" onClick={handleClose}>
                 Cancel
               </Button>
               <Button
@@ -300,13 +253,14 @@ export const ServiceBookingModal = ({
           <>
             {error && <p className={styles.serviceBookingError}>{error}</p>}
             <ServicePaymentForm
-              clientSecret={paymentData.clientSecret}
-              paymentIntentId={paymentData.paymentIntentId}
+              clientSecret={paymentData.clientSecret || ''}
+              paymentIntentId={paymentData.paymentIntentId || ''}
               bookingDetails={paymentData.bookingDetails}
-              amount={paymentData.amount}
+              amount={paymentData.amount || 0}
               onSuccess={handlePaymentSuccess}
               onError={handlePaymentError}
               onCancel={() => {
+                void releaseHold(paymentData.bookingId);
                 setStep('select');
                 setPaymentData(null);
                 setError(null);
@@ -323,8 +277,8 @@ export const ServiceBookingModal = ({
                 <polyline points="22 4 12 14.01 9 11.01"></polyline>
               </svg>
             </div>
-            <h3>Booking Confirmed!</h3>
-            <p>Your booking has been created successfully. The coach will confirm your appointment shortly.</p>
+            <h3>Booking requested</h3>
+            <p>Your booking is held. If you paid, it is confirmed once Stripe accepts the payment. Otherwise the coach will confirm it shortly.</p>
           </div>
         )}
       </div>
