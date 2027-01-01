@@ -90,6 +90,7 @@ test('owners can add, edit and delete a weekly class from the Schedule tab', () 
 
   assert.equal(schedule.includes('Add Class'), true);
   assert.equal(schedule.includes("/gym-admin?tab=schedule"), true);
+  assert.equal(schedule.includes("/gym-admin?tab=schedule&add=1"), true);
 
   assert.equal(service.includes(".from('gym_schedule')"), true);
   assert.equal(service.includes('.insert(payload)'), true);

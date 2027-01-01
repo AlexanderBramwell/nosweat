@@ -26,7 +26,7 @@
 //   - useGymPath()  - path builder that adapts to custom domain vs path-based routing
 // =============================================================================
 
-import React, { createContext, useCallback, useContext, useState, useEffect, type ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useRef, useState, useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { gymAwarePath } from '../lib/gymPath';
 import { supabase } from '../lib/supabase';
@@ -250,18 +250,25 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
   const [memberships, setMemberships] = useState<GymMembership[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const loadedSlugRef = useRef<string | null>(null);
 
   const tenantSlug = initialSlug !== undefined ? initialSlug : resolveSlugFromLocation(location.pathname, location.search);
   const isPlatformSite = tenantSlug === null;
 
   const fetchTenantData = useCallback(async () => {
     if (isPlatformSite) {
+      loadedSlugRef.current = null;
       setIsLoading(false);
       return;
     }
 
     try {
-      setIsLoading(true);
+      // A refresh after the gym is already on screen must not flip the app
+      // back to the full-page loader. That unmounts owner tools and drops
+      // the current tab and any success message.
+      if (loadedSlugRef.current !== tenantSlug) {
+        setIsLoading(true);
+      }
       setError(null);
 
       // 1. Fetch the gym by slug from the public view. That view omits
@@ -398,6 +405,7 @@ export const TenantProvider: React.FC<TenantProviderProps> = ({ children, initia
       if (membershipsResult.data) {
         setMemberships(membershipsResult.data as GymMembership[]);
       }
+      loadedSlugRef.current = tenantSlug;
     } catch (err) {
       console.error('Error fetching tenant data:', err);
       setError('Failed to load gym data');

@@ -35,8 +35,8 @@ test('platform nav and owner links no longer point at /dashboard', () => {
 test('the owner Features tab is gone and the Site Builder Features accordion stays', () => {
   assert.equal(gymAdmin.includes('<span>Features</span>'), false);
   assert.equal(gymAdmin.includes('FeatureTogglePanel'), false);
-  assert.equal(gymAdmin.includes("useState<Tab>"), true);
-  assert.equal(gymAdmin.includes(": 'members'"), true);
+  assert.equal(gymAdmin.includes('adminTabFromSearch'), true);
+  assert.equal(gymAdmin.includes("searchParams.get('tab')"), true);
   assert.equal(branding.includes("renderAccordion('features', 'Features'"), true);
   assert.equal(branding.includes('<FeatureDisableModal'), true);
   assert.equal(branding.includes('Features tab'), false);
