@@ -3,7 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useGymPath } from '../contexts/TenantContext';
 import { Section, Container, Button } from '../components/common';
 import { supabase } from '../lib/supabase';
-import { formatCurrency, DAY_PASS_PRICE_PENCE } from '../utils/payment';
+import { formatCurrency } from '../utils/payment';
 import type { Booking } from '../types';
 import styles from './BookingConfirmation.module.scss';
 
@@ -14,6 +14,8 @@ const BookingConfirmation: React.FC = () => {
   const bookingId = searchParams.get('bookingId');
 
   const [booking, setBooking] = useState<Booking | null>(null);
+  // What was actually paid. Each gym sets its own day pass price.
+  const [paidPence, setPaidPence] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -36,6 +38,17 @@ const BookingConfirmation: React.FC = () => {
         .single();
 
       if (fetchError) throw fetchError;
+
+      if (data?.payment_id) {
+        const { data: payment, error: paymentError } = await supabase
+          .from('payments')
+          .select('amount')
+          .eq('id', data.payment_id)
+          .maybeSingle();
+        // The booking is still good, so show it without a price.
+        if (paymentError) console.error('Error fetching payment:', paymentError);
+        setPaidPence(payment?.amount ?? null);
+      }
 
       if (data) {
         setBooking({
@@ -182,12 +195,14 @@ const BookingConfirmation: React.FC = () => {
               )}
             </div>
 
-            <div className={styles.bookingCardFooter}>
-              <div className={styles.receiptRow}>
-                <span>Day Pass</span>
-                <span className={styles.amount}>{formatCurrency(DAY_PASS_PRICE_PENCE, 'gbp')}</span>
+            {paidPence !== null && (
+              <div className={styles.bookingCardFooter}>
+                <div className={styles.receiptRow}>
+                  <span>Day Pass</span>
+                  <span className={styles.amount}>{formatCurrency(paidPence, 'gbp')}</span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <div className={styles.nextSteps}>
