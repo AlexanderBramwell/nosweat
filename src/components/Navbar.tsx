@@ -342,8 +342,8 @@ const Navbar: React.FC = () => {
                     )
                   )}
 
-                  {/* Coach View - for staff, coaches, and admins */}
-                  {(effectiveUser?.role === 'staff' || effectiveUser?.role === 'coach' || effectiveUser?.role === 'admin') && (
+                  {/* Coach View is limited to coaches and owners. Staff cannot open it. */}
+                  {(effectiveUser?.role === 'coach' || effectiveUser?.role === 'admin') && (
                     <Link
                       to={gymPath('/coach-view')}
                       className={styles.userMenuItem}
