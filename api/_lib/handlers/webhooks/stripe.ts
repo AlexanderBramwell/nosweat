@@ -34,6 +34,7 @@ import { supabase } from '../../supabase.js';
 import { assertMethod } from '../../auth.js';
 import { captureError } from '../../sentry.js';
 import { planStripeEvent, type StripeEventLike } from '../../stripeWebhookPlan.js';
+import { serviceRefundCreateParams } from '../../serviceRefund.js';
 import { buffer } from 'micro';
 
 // The catch-all function disables body parsing so this handler can read the
@@ -209,15 +210,51 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
 }
 
 // A PT or massage payment must not create a day-pass booking. The booking
-// row already carries this payment intent. Only this webhook marks it paid.
+// row is held before payment and already carries this payment intent.
+// Only this webhook marks it paid and confirms it.
 async function handleServicePaymentSucceeded(paymentIntent: Stripe.PaymentIntent) {
+  const bookingId = paymentIntent.metadata?.booking_id;
+  let query = supabase
+    .from('service_bookings')
+    .select('id, status, payment_status, payment_intent_id');
+
+  query = bookingId
+    ? query.eq('id', bookingId)
+    : query.eq('payment_intent_id', paymentIntent.id);
+
+  const { data: booking, error: lookupError } = await query.maybeSingle();
+
+  if (lookupError) {
+    console.error(`Service booking lookup failed for ${paymentIntent.id}: ${lookupError.message}`);
+    await captureError(lookupError, { endpoint: 'webhooks/stripe', step: 'service-booking-paid' });
+    throw lookupError;
+  }
+
+  if (!booking) {
+    throw new Error(`No service booking for payment intent ${paymentIntent.id}`);
+  }
+
+  if (booking.status === 'cancelled') {
+    try {
+      await stripe.refunds.create(serviceRefundCreateParams(paymentIntent.id));
+    } catch (refundError) {
+      console.error(`Could not refund a cancelled service hold for ${paymentIntent.id}`);
+      await captureError(refundError, { endpoint: 'webhooks/stripe', step: 'service-booking-refund-cancelled' });
+      throw refundError;
+    }
+    return;
+  }
+
   const { data, error } = await supabase
     .from('service_bookings')
     .update({
       payment_status: 'paid',
       amount_paid: paymentIntent.amount_received || paymentIntent.amount,
+      payment_intent_id: paymentIntent.id,
+      status: booking.status === 'pending' ? 'confirmed' : booking.status,
+      updated_at: new Date().toISOString(),
     })
-    .eq('payment_intent_id', paymentIntent.id)
+    .eq('id', booking.id)
     .select('id');
 
   if (error) {
