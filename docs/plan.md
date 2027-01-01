@@ -83,3 +83,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: A free trial starts when Stripe confirms the card, not when the card form opens, and members can no longer edit their trial. Needs migration 113.
 - 2027-01-01: The trial form says the trial ends after 7 days and no payment is taken. Alex agreed the wording should match what the app does.
 - 2027-01-01: The unused day pass route on the timetable is gone. Nothing linked to it. Day passes are bought from the gym's homepage.
+- 2027-01-01: A day pass is for one class on one date, shows on the class list and uses up a place. A full class is refused before payment. If two people pay for the last place at the same moment, both are kept. Needs migration 114.

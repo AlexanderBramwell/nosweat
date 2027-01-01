@@ -181,7 +181,7 @@ async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent)
       class_day: paymentIntent.metadata.class_day,
       class_time: paymentIntent.metadata.class_time,
       class_name: paymentIntent.metadata.class_name,
-      coach_name: paymentIntent.metadata.coach_name || null,
+      class_date: paymentIntent.metadata.class_date || null,
       booking_type: 'day-pass',
       status: 'confirmed',
       payment_id: payment?.id ?? null,

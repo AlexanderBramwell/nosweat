@@ -1,25 +1,14 @@
 import { supabase } from '../lib/supabase';
 import { authFetch } from '../lib/auth';
 
-// The two day-pass flows build the class object slightly differently (one from a
-// typed ClassSchedule, one from registration-intent state with a plain string
-// day), so accept a permissive shape - the endpoint just serializes it.
-interface DayPassClassDetails {
-  id: string;
-  day: string;
-  time: string;
-  className: string;
-  coach?: string;
-}
-
 /**
- * Create a day-pass PaymentIntent for a selected class and return its client
- * secret. Shared by the Hero day-pass flow and the Schedule day-pass flow.
+ * Create a day-pass PaymentIntent for one class on one date, and return its
+ * client secret. classId is the dated id from datedClassId. The server reads
+ * the class details from the timetable, and refuses one that is full.
  */
 export async function createDayPassPaymentIntent(params: {
   userId: string | undefined;
   classId: string;
-  classDetails: DayPassClassDetails;
   gymId?: string;
 }): Promise<string> {
   const data = await authFetch<{ clientSecret: string }>(
@@ -27,7 +16,6 @@ export async function createDayPassPaymentIntent(params: {
     {
       userId: params.userId,
       classId: params.classId,
-      classDetails: params.classDetails,
       gymId: params.gymId,
     }
   );
