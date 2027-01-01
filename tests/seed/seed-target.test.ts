@@ -101,3 +101,17 @@ test('the seed script does not contain an email address or a password literal', 
   assert.doesNotMatch(source, /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
   assert.doesNotMatch(source, /password\s*[:=]\s*['"][^'"]+['"]/i);
 });
+
+test('the role seed writes demo classes, a membership plan and a member trial', () => {
+  const source = readFileSync(new URL('../../scripts/seed-role-accounts.js', import.meta.url), 'utf8');
+  const ci = readFileSync(new URL('../../scripts/run-role-seed-tests.sh', import.meta.url), 'utf8');
+  assert.equal(source.includes('ensureDemoSchedule'), true);
+  assert.equal(source.includes('ensureDemoMembershipPlan'), true);
+  assert.equal(source.includes('ensureMemberTrial'), true);
+  assert.equal(source.includes('WHERE NOT EXISTS'), true);
+  assert.equal(source.includes('ON CONFLICT (gym_id, slug)'), true);
+  assert.equal(source.includes('ON CONFLICT (user_id)'), true);
+  assert.equal(ci.includes('weekly demo classes'), true);
+  assert.equal(ci.includes('Unlimited membership plan'), true);
+  assert.equal(ci.includes('active trial'), true);
+});

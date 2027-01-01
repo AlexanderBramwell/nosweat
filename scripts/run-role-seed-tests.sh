@@ -127,6 +127,34 @@ BEGIN
   ) <> 4 THEN
     RAISE EXCEPTION 'expected exactly one profile for each role on role-demo';
   END IF;
+
+  IF (
+    SELECT count(*) FROM public.gym_schedule s
+    JOIN public.gyms g ON g.id = s.gym_id
+    WHERE g.slug = 'role-demo' AND s.is_active = true
+  ) < 7 THEN
+    RAISE EXCEPTION 'role-demo is missing the weekly demo classes';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.gym_memberships m
+    JOIN public.gyms g ON g.id = m.gym_id
+    WHERE g.slug = 'role-demo' AND m.slug = 'unlimited' AND m.is_active = true
+  ) THEN
+    RAISE EXCEPTION 'role-demo is missing the Unlimited membership plan';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM public.trial_memberships t
+    JOIN public.profiles p ON p.id = t.user_id
+    JOIN public.gyms g ON g.id = t.gym_id
+    WHERE g.slug = 'role-demo'
+      AND p.role = 'member'
+      AND t.status = 'active'
+      AND t.trial_end_date > now()
+  ) THEN
+    RAISE EXCEPTION 'the demo member does not have an active trial';
+  END IF;
 END \$\$;
 SQL
 
