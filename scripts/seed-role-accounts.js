@@ -244,6 +244,15 @@ async function upsertProfile(client, account, userId, gymId) {
   );
 }
 
+const DEMO_CLASSES = [
+  ...['monday', 'tuesday', 'wednesday', 'thursday', 'friday'].flatMap((day) => [
+    { day_of_week: day, start_time: '06:00', end_time: '07:00', class_name: 'Group Training', max_capacity: 16 },
+    { day_of_week: day, start_time: '17:30', end_time: '18:30', class_name: 'Group Training', max_capacity: 16 },
+  ]),
+  { day_of_week: 'saturday', start_time: '09:00', end_time: '10:00', class_name: 'Group Training', max_capacity: 16 },
+  { day_of_week: 'saturday', start_time: '10:00', end_time: '11:00', class_name: 'Open Gym', max_capacity: 20 },
+];
+
 async function ensureBrandingAndFeatures(client, gymId) {
   await client.query(
     `INSERT INTO public.gym_branding (gym_id, hero_headline, hero_subtitle)
@@ -260,6 +269,51 @@ async function ensureBrandingAndFeatures(client, gymId) {
       [gymId, feature],
     );
   }
+}
+
+async function ensureDemoSchedule(client, gymId) {
+  for (const entry of DEMO_CLASSES) {
+    await client.query(
+      `INSERT INTO public.gym_schedule (gym_id, day_of_week, start_time, end_time, class_name, max_capacity, is_active)
+       SELECT $1, $2, $3::time, $4::time, $5, $6, true
+       WHERE NOT EXISTS (
+         SELECT 1 FROM public.gym_schedule
+         WHERE gym_id = $1
+           AND day_of_week = $2
+           AND start_time = $3::time
+           AND class_name = $5
+       )`,
+      [gymId, entry.day_of_week, entry.start_time, entry.end_time, entry.class_name, entry.max_capacity],
+    );
+  }
+}
+
+async function ensureDemoMembershipPlan(client, gymId) {
+  await client.query(
+    `INSERT INTO public.gym_memberships (gym_id, slug, display_name, description, price_pence, billing_period, features, sort_order, is_active)
+     VALUES ($1, 'unlimited', 'Unlimited', 'Full access to every class', 7000, 'monthly', ARRAY['All classes'], 0, true)
+     ON CONFLICT (gym_id, slug) DO UPDATE SET
+       display_name = EXCLUDED.display_name,
+       description = EXCLUDED.description,
+       price_pence = EXCLUDED.price_pence,
+       billing_period = EXCLUDED.billing_period,
+       is_active = true,
+       updated_at = now()`,
+    [gymId],
+  );
+}
+
+async function ensureMemberTrial(client, gymId, memberId) {
+  await client.query(
+    `INSERT INTO public.trial_memberships (user_id, gym_id, status, trial_start_date, trial_end_date, auto_convert_enabled)
+     VALUES ($1, $2, 'active', now(), now() + interval '30 days', false)
+     ON CONFLICT (user_id) DO UPDATE SET
+       gym_id = EXCLUDED.gym_id,
+       status = 'active',
+       trial_end_date = GREATEST(public.trial_memberships.trial_end_date, now() + interval '30 days'),
+       updated_at = now()`,
+    [memberId, gymId],
+  );
 }
 
 async function verify(client, accounts) {
@@ -322,6 +376,9 @@ export async function seedRoleAccounts(env = process.env) {
       await upsertProfile(client, account, ids.get(account.key), gymId);
     }
     await ensureBrandingAndFeatures(client, gymId);
+    await ensureDemoSchedule(client, gymId);
+    await ensureDemoMembershipPlan(client, gymId);
+    await ensureMemberTrial(client, gymId, ids.get('MEMBER'));
     await verify(client, accounts);
     await client.query('COMMIT');
   } catch (error) {

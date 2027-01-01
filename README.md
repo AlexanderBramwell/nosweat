@@ -749,7 +749,7 @@ npm run preview  # Preview locally
 
 The app has four profile roles: `member`, `staff`, `coach` and `admin`. There is no separate owner role and no platform super-admin. The owner of a gym is the admin whose id is `gyms.owner_id`.
 
-`npm run db:seed-roles` creates a demo gym with slug `role-demo` and one account for each role. The owner account is the admin who owns that gym. Emails and passwords are read from the environment and are never committed:
+`npm run db:seed-roles` creates a demo gym with slug `role-demo` and one account for each role. The owner account is the admin who owns that gym. The same run also writes a weekly class timetable, one Unlimited membership plan, and an active trial for the member account, so that member can book and cancel. The seed is safe to re-run. Emails and passwords are read from the environment and are never committed:
 
 | Variable | Account |
 | --- | --- |
