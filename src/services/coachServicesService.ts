@@ -8,6 +8,7 @@ export interface CoachService {
   serviceType: ServiceType;
   isActive: boolean;
   hourlyRate: number | null;
+  durationMinutes: number;
   description: string | null;
   createdAt: string;
   updatedAt: string;
@@ -369,6 +370,25 @@ export const coachServicesService = {
   /**
    * Update a coach's service description (coach can only update their own)
    */
+  async updateServiceDuration(serviceId: string, durationMinutes: number): Promise<void> {
+    if (durationMinutes < 15 || durationMinutes > 240 || durationMinutes % 15 !== 0) {
+      throw new Error('Duration must be between 15 and 240 minutes, in 15-minute steps.');
+    }
+
+    const { error } = await supabase
+      .from('coach_services')
+      .update({
+        duration_minutes: durationMinutes,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', serviceId);
+
+    if (error) {
+      console.error('Error updating service duration:', error);
+      throw error;
+    }
+  },
+
   async updateServiceDescription(serviceId: string, description: string): Promise<void> {
     const { error } = await supabase
       .from('coach_services')
@@ -417,6 +437,7 @@ function mapToCoachService(row: any): CoachService {
     serviceType: row.service_type,
     isActive: row.is_active,
     hourlyRate: row.hourly_rate,
+    durationMinutes: row.duration_minutes || 60,
     description: row.description,
     createdAt: row.created_at,
     updatedAt: row.updated_at,

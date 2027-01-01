@@ -15,6 +15,7 @@ import {
   refundEligibleUntil,
   timesOverlap,
 } from '../../serviceBookingHold.js';
+import { endTimeFromStart, serviceDurationMinutes, servicePricePence } from '../../servicePrice.js';
 
 async function releaseStaleHolds(coachId: string): Promise<void> {
   const { data: holds } = await supabase
@@ -137,7 +138,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     await releaseStaleHolds(coachId);
 
-    if (await coachHasClash(coachId, bookingDate, startTime, endTime)) {
+    const durationMinutes = serviceDurationMinutes(service.duration_minutes);
+    const sessionEndTime = endTimeFromStart(startTime, durationMinutes);
+
+    if (await coachHasClash(coachId, bookingDate, startTime, sessionEndTime)) {
       return res.status(409).json({ error: 'That time is no longer free. Please choose another slot.' });
     }
 
@@ -153,7 +157,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         gym_id: service.gym_id,
         booking_date: bookingDate,
         start_time: startTime,
-        end_time: endTime,
+        end_time: sessionEndTime,
         notes: bookingNotes,
         status: 'pending',
         payment_status: 'pending',
@@ -174,7 +178,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       memberId,
       bookingDate,
       startTime,
-      endTime,
+      endTime: sessionEndTime,
       notes: bookingNotes || undefined,
       coachName: service.profiles?.full_name,
       serviceType: service.service_type,
@@ -190,7 +194,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     }
 
-    const amountInPence = Math.round(service.hourly_rate * 100);
+    const amountInPence = servicePricePence(service.hourly_rate, durationMinutes);
 
     const { data: gym } = await supabase
       .from('gyms')
@@ -225,7 +229,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         coach_id: sanitizeMetadata(coachId),
         booking_date: sanitizeMetadata(bookingDate),
         start_time: sanitizeMetadata(startTime),
-        end_time: sanitizeMetadata(endTime),
+        end_time: sanitizeMetadata(sessionEndTime),
         service_type: sanitizeMetadata(service.service_type),
         coach_name: sanitizeMetadata(service.profiles?.full_name || ''),
         payment_type: 'service-booking',

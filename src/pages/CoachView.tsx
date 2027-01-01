@@ -866,7 +866,32 @@ const CoachView = () => {
                                   <div className={styles.rateDisplay}>
                                     <p className={styles.serviceRate}>
                                       {service.hourlyRate ? `£${service.hourlyRate}/hour` : 'No rate set'}
+                                      {` · ${service.durationMinutes || 60} minutes`}
                                     </p>
+                                    <label className={styles.rateUnit} htmlFor={`duration-${service.id}`}>
+                                      Duration (minutes)
+                                    </label>
+                                    <input
+                                      id={`duration-${service.id}`}
+                                      type="number"
+                                      min="15"
+                                      max="240"
+                                      step="15"
+                                      defaultValue={service.durationMinutes || 60}
+                                      className={styles.rateInput}
+                                      onBlur={(event) => {
+                                        const minutes = Number(event.target.value);
+                                        void coachServicesService.updateServiceDuration(service.id, minutes)
+                                          .then(() => {
+                                            setMyServices(prev => prev.map(item =>
+                                              item.id === service.id ? { ...item, durationMinutes: minutes } : item
+                                            ));
+                                          })
+                                          .catch((error) => {
+                                            alert(error instanceof Error ? error.message : 'Failed to save duration.');
+                                          });
+                                      }}
+                                    />
                                     <button
                                       type="button"
                                       className={styles.editRateButton}

@@ -99,9 +99,10 @@ export const ServiceBookingModal = ({
     try {
       const bookingDate = selectedDate.toISOString().split('T')[0];
       const startTime = selectedTime;
-      const [hours] = selectedTime.split(':');
-      const endHour = (parseInt(hours, 10) + 1).toString().padStart(2, '0');
-      const endTime = `${endHour}:00`;
+      const durationMinutes = service.durationMinutes || 60;
+      const [hours, minutes] = selectedTime.split(':').map(Number);
+      const endTotal = hours * 60 + (minutes || 0) + durationMinutes;
+      const endTime = `${String(Math.floor(endTotal / 60)).padStart(2, '0')}:${String(endTotal % 60).padStart(2, '0')}`;
 
       // Hold the booking on the server first. A paid booking is confirmed by the webhook.
       const data = await authFetch<PaymentData>('/api/payments/create-service-payment-intent', {
@@ -166,7 +167,9 @@ export const ServiceBookingModal = ({
           <div>
             <p className={styles.coachName}>{service.coachName}</p>
             {service.hourlyRate && (
-              <p className={styles.rate}>£{service.hourlyRate}/hour</p>
+              <p className={styles.rate}>
+                £{((service.hourlyRate * (service.durationMinutes || 60)) / 60).toFixed(2)} for {service.durationMinutes || 60} minutes
+              </p>
             )}
           </div>
         </div>
@@ -242,7 +245,7 @@ export const ServiceBookingModal = ({
                 {isSubmitting
                   ? 'Loading...'
                   : hasRate
-                    ? `Continue to Payment (£${service.hourlyRate})`
+                    ? `Continue to Payment (£${((Number(service.hourlyRate) * (service.durationMinutes || 60)) / 60).toFixed(2)})`
                     : 'Confirm Booking'}
               </Button>
             </div>
