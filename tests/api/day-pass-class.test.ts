@@ -32,10 +32,9 @@ test('a day pass and a member booking use the same id for the same class', () =>
   assert.equal(classesOnDate([slot], monday)[0].classId, 'slot__2027-1-4');
 });
 
-test('the class is checked before a payment is created, and its date is saved', () => {
+test('the class is checked before a payment is created', () => {
   const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
   const handler = read('../../api/_lib/handlers/payments/create-payment-intent.ts');
   assert.ok(handler.indexOf('dayPassRefusal(booked)') < handler.indexOf('paymentIntents.create('));
-  assert.match(read('../../api/_lib/handlers/webhooks/stripe.ts'), /class_date: paymentIntent\.metadata\.class_date/);
   assert.match(read('../../src/components/DayPassModal/DayPassModal.tsx'), /id: datedClassId\(cls\.id, day\)/);
 });

@@ -41,7 +41,9 @@ export function planStripeEvent(event: StripeEventLike, processedIds: ReadonlySe
         amount: event.data.object.amount ?? 0,
       };
     }
-    return { action: 'day-pass', paymentIntentId };
+    // Membership payments arrive here too. Their checkout event saves them.
+    if (paymentType === 'day-pass') return { action: 'day-pass', paymentIntentId };
+    return { action: 'other' };
   }
 
   if (event.type === 'invoice.payment_failed') {

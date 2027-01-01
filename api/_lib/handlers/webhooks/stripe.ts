@@ -38,6 +38,7 @@ import { serviceRefundCreateParams } from '../../serviceRefund.js';
 import { reverseSplitPayout, settleSplitPayout } from '../../serviceSplitTransfers.js';
 import { sendServiceBookingMail } from '../../serviceBookingMail.js';
 import { startTrial } from '../../memberTrial.js';
+import { memberSubscriptionFields, saveDayPass, saved, saveMembership, subscriptionPeriodEnd } from '../../savePaid.js';
 import { buffer } from 'micro';
 
 // The catch-all function disables body parsing so this handler can read the
@@ -154,57 +155,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 }
 
-// Day pass payment succeeded - update the payment record and create a confirmed
-// booking. All the class details were stored in payment metadata when the intent
-// was created, so the webhook is self-contained and doesn't need extra DB lookups.
+// A day pass has been paid for. saveDayPass throws if it is not saved, so Stripe
+// tries again. All the class details are in the payment's metadata.
 async function handlePaymentIntentSucceeded(paymentIntent: Stripe.PaymentIntent) {
-  try {
-    const userId = paymentIntent.metadata.user_id;
-    const classId = paymentIntent.metadata.class_id;
-
-    // Update payment status and grab its id so we can link the booking to it.
-    // The frontend (pollForBooking) matches the new booking by payment_id, so
-    // this link is required for the confirmation screen to ever appear.
-    const { data: payment } = await supabase
-      .from('payments')
-      .update({ status: 'succeeded' })
-      .eq('stripe_payment_intent_id', paymentIntent.id)
-      .select('id')
-      .single();
-
-    // Create booking. gym_id is carried in the payment metadata and is required:
-    // bookings has a NOT NULL gym_id on a freshly-provisioned database.
-    const { error: bookingError } = await supabase.from('bookings').insert({
-      user_id: userId,
-      gym_id: paymentIntent.metadata.gym_id || null,
-      class_id: classId,
-      class_day: paymentIntent.metadata.class_day,
-      class_time: paymentIntent.metadata.class_time,
-      class_name: paymentIntent.metadata.class_name,
-      class_date: paymentIntent.metadata.class_date || null,
-      booking_type: 'day-pass',
-      status: 'confirmed',
-      payment_id: payment?.id ?? null,
-    });
-
-    // Don't fake success: a swallowed insert error means the customer paid but
-    // has no booking, and the frontend poll will time out. Surface it instead of
-    // logging "booking created" unconditionally. We don't rethrow (a duplicate of
-    // an existing active booking is effectively idempotent, and rethrowing would
-    // trigger endless Stripe webhook retries).
-    if (bookingError) {
-      console.error(
-        `Booking insert failed for user ${userId}, payment intent ${paymentIntent.id}: ${bookingError.message}`
-      );
-      await captureError(bookingError, { endpoint: 'webhooks/stripe', step: 'create-booking' });
-      return;
-    }
-
-    console.log(`Payment succeeded and booking created for user ${userId}`);
-  } catch (error) {
-    console.error('Error handling payment_intent.succeeded:', error);
-    throw error;
+  const result = await saveDayPass(supabase, paymentIntent);
+  if (result === 'already-booked') {
+    const problem = new Error(`Day pass ${paymentIntent.id} was paid for, but the person already had a place in that class`);
+    console.error(problem.message);
+    await captureError(problem, { endpoint: 'webhooks/stripe', step: 'day-pass-already-booked' });
+    return;
   }
+  console.log(`Day pass ${paymentIntent.id}: ${result}`);
 }
 
 // A PT or massage payment must not create a day-pass booking. The booking
@@ -294,32 +255,10 @@ async function handleInvoicePaymentFailed(subscriptionId: string | null) {
 }
 
 async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
-  try {
-    // Update payment status
-    await supabase
-      .from('payments')
-      .update({ status: 'failed' })
-      .eq('stripe_payment_intent_id', paymentIntent.id);
-
-    console.log(`Payment failed for payment intent ${paymentIntent.id}`);
-  } catch (error) {
-    console.error('Error handling payment_intent.payment_failed:', error);
-    throw error;
-  }
-}
-
-// The current period end lives on the subscription item in this Stripe API
-// version. Read the first item and return an ISO string, or null.
-function subscriptionPeriodEnd(subscription: Stripe.Subscription): string | null {
-  const item = subscription.items?.data?.[0] as { current_period_end?: number } | undefined;
-  const ts = item?.current_period_end;
-  return ts ? new Date(ts * 1000).toISOString() : null;
-}
-
-function subscriptionPeriodStart(subscription: Stripe.Subscription): string | null {
-  const item = subscription.items?.data?.[0] as { current_period_start?: number } | undefined;
-  const ts = item?.current_period_start;
-  return ts ? new Date(ts * 1000).toISOString() : null;
+  saved(await supabase
+    .from('payments')
+    .update({ status: 'failed' })
+    .eq('stripe_payment_intent_id', paymentIntent.id));
 }
 
 // TWO-SIDED MARKETPLACE: This handler processes subscriptions for both sides:
@@ -342,31 +281,10 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     // Handle gym membership subscriptions (destination charge on the platform
     // account, with funds routed to the gym's connected account).
     if (paymentType === 'gym-membership') {
-      const gymId = session.metadata?.gym_id;
-      const membershipId = session.metadata?.membership_id;
-
-      // Pull the billing period so the member's renewal date shows right away,
-      // rather than waiting for the first customer.subscription.updated event.
-      const sub = await stripe.subscriptions.retrieve(subscriptionId);
-
-      await supabase.from('member_subscriptions').insert({
-        gym_id: gymId,
-        user_id: userId,
-        membership_id: membershipId,
-        stripe_subscription_id: subscriptionId,
-        stripe_customer_id: session.customer as string,
-        status: sub.status === 'trialing' ? 'trialing' : 'active',
-        current_period_start: subscriptionPeriodStart(sub),
-        current_period_end: subscriptionPeriodEnd(sub),
-      });
-
-      // Update user profile membership type
-      await supabase
-        .from('profiles')
-        .update({ membership_type: 'member' })
-        .eq('id', userId);
-
-      console.log(`Gym membership subscription created for user ${userId} at gym ${gymId}`);
+      // Read it from Stripe now, so the renewal date shows right away and a late
+      // retry saves the current status.
+      await saveMembership(supabase, session, await stripe.subscriptions.retrieve(subscriptionId));
+      console.log(`Membership subscription ${subscriptionId} saved`);
       return;
     }
 
@@ -390,28 +308,22 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
       })
       .eq('owner_id', userId);
 
-    if (gymUpdateError) {
-      console.error(
-        `Failed to record platform subscription for owner ${userId}, subscription ${subscriptionId}: ${gymUpdateError.message}`
-      );
-      await captureError(gymUpdateError, { endpoint: 'webhooks/stripe', step: 'platform-subscription' });
-      return;
-    }
+    if (gymUpdateError) throw gymUpdateError;
 
     // Ensure stripe customer record exists
     const customerId = session.customer as string;
     if (customerId) {
-      const { data: existing } = await supabase
+      const existing = saved(await supabase
         .from('stripe_customers')
         .select('id')
         .eq('user_id', userId)
-        .single();
+        .limit(1));
 
-      if (!existing) {
-        await supabase.from('stripe_customers').insert({
+      if (!existing?.length) {
+        saved(await supabase.from('stripe_customers').insert({
           user_id: userId,
           stripe_customer_id: customerId,
-        });
+        }));
       }
     }
 
@@ -531,104 +443,43 @@ async function handleAccountUpdated(account: Stripe.Account) {
 }
 
 async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
-  try {
-    // Platform subscription (gym owner paying noSweat): sync status, the
-    // pending-cancellation flag and the period end so the billing panel can
-    // show "access until <date>".
-    const { data: gym } = await supabase
-      .from('gyms')
-      .select('id')
-      .eq('stripe_subscription_id', subscription.id)
-      .single();
+  // A gym owner paying NoSweat: keep the billing panel's status and "access
+  // until" date up to date.
+  const gyms = saved(await supabase
+    .from('gyms')
+    .update({
+      subscription_status: subscription.status,
+      subscription_cancel_at_period_end: subscription.cancel_at_period_end,
+      subscription_current_period_end: subscriptionPeriodEnd(subscription),
+    })
+    .eq('stripe_subscription_id', subscription.id)
+    .select('id'));
+  if (gyms?.length) return;
 
-    if (gym) {
-      await supabase
-        .from('gyms')
-        .update({
-          subscription_status: subscription.status,
-          subscription_cancel_at_period_end: subscription.cancel_at_period_end,
-          subscription_current_period_end: subscriptionPeriodEnd(subscription),
-        })
-        .eq('id', gym.id);
-
-      console.log(
-        `Platform subscription ${subscription.id} updated — status: ${subscription.status}, cancel_at_period_end: ${subscription.cancel_at_period_end}`
-      );
-      return;
-    }
-
-    // Otherwise it is a gym-membership subscription (member paying a gym).
-    const { data: memberSub } = await supabase
-      .from('member_subscriptions')
-      .select('id')
-      .eq('stripe_subscription_id', subscription.id)
-      .single();
-
-    if (!memberSub) {
-      console.log(`No subscription found for ${subscription.id}`);
-      return;
-    }
-
-    const statusMap: Record<string, string> = {
-      active: 'active',
-      past_due: 'past_due',
-      canceled: 'cancelled',
-      incomplete: 'incomplete',
-      trialing: 'trialing',
-      incomplete_expired: 'cancelled',
-      unpaid: 'past_due',
-    };
-
-    await supabase
-      .from('member_subscriptions')
-      .update({
-        status: statusMap[subscription.status] || subscription.status,
-        current_period_start: subscriptionPeriodStart(subscription),
-        current_period_end: subscriptionPeriodEnd(subscription),
-        cancel_at_period_end: subscription.cancel_at_period_end,
-      })
-      .eq('stripe_subscription_id', subscription.id);
-
-    console.log(`Member subscription ${subscription.id} updated - status: ${subscription.status}`);
-  } catch (error) {
-    console.error('Error handling customer.subscription.updated:', error);
-    throw error;
-  }
+  // Otherwise a member paying a gym. Nothing is found if this arrives before the
+  // checkout event, which then saves the current status itself.
+  saved(await supabase
+    .from('member_subscriptions')
+    .update(memberSubscriptionFields(subscription))
+    .eq('stripe_subscription_id', subscription.id));
 }
 
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
-  try {
-    // Platform subscription reaching its end (after a cancel-at-period-end, or a
-    // failed renewal): the gym loses paid access and reverts to expired so the
-    // trial/upgrade prompts come back.
-    const { data: gym } = await supabase
-      .from('gyms')
-      .select('id')
-      .eq('stripe_subscription_id', subscription.id)
-      .single();
+  // A gym owner's subscription has ended (after a cancellation or a failed
+  // renewal). The gym goes back to expired, so the upgrade prompts return.
+  const gyms = saved(await supabase
+    .from('gyms')
+    .update({
+      subscription_status: 'canceled',
+      subscription_cancel_at_period_end: false,
+      trial_status: 'expired',
+    })
+    .eq('stripe_subscription_id', subscription.id)
+    .select('id'));
+  if (gyms?.length) return;
 
-    if (gym) {
-      await supabase
-        .from('gyms')
-        .update({
-          subscription_status: 'canceled',
-          subscription_cancel_at_period_end: false,
-          trial_status: 'expired',
-        })
-        .eq('id', gym.id);
-
-      console.log(`Platform subscription ${subscription.id} ended — gym ${gym.id} reverted to expired`);
-      return;
-    }
-
-    await supabase
-      .from('member_subscriptions')
-      .update({ status: 'cancelled' })
-      .eq('stripe_subscription_id', subscription.id);
-
-    console.log(`Member subscription ${subscription.id} cancelled`);
-  } catch (error) {
-    console.error('Error handling customer.subscription.deleted:', error);
-    throw error;
-  }
+  saved(await supabase
+    .from('member_subscriptions')
+    .update({ status: 'cancelled' })
+    .eq('stripe_subscription_id', subscription.id));
 }

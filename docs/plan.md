@@ -86,3 +86,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: A day pass is for one class on one date, shows on the class list and uses up a place. A full class is refused before payment. If two people pay for the last place at the same moment, both are kept. Needs migration 114.
 - 2027-01-01: The day pass confirmation shows the amount paid, not a fixed £10.
 - 2027-01-01: Creating an account while buying a day pass asks for a name and joins the gym, and the class list names every visitor. Needs migration 115.
+- 2027-01-01: If a paid day pass, membership or platform subscription is not saved, the webhook reports an error and Stripe tries again. Retries never save anything twice.
