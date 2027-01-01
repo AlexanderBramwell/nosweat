@@ -359,7 +359,7 @@ const PlatformLayout = ({ children }: PlatformLayoutProps) => {
                 <Link to="/roadmap" className={styles.platformFooterLink}>
                   Roadmap
                 </Link>
-                <Link to="/" className={styles.platformFooterLink}>
+                <Link to="/#pricing" className={styles.platformFooterLink}>
                   Pricing
                 </Link>
               </div>
