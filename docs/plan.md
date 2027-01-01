@@ -82,3 +82,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: The database checks membership, the timetable and free places on every class booking. The last place can only go once. Needs migration 112.
 - 2027-01-01: A free trial starts when Stripe confirms the card, not when the card form opens, and members can no longer edit their trial. Needs migration 113.
 - 2027-01-01: The trial form says the trial ends after 7 days and no payment is taken. Alex agreed the wording should match what the app does.
+- 2027-01-01: The unused day pass route on the timetable is gone. Nothing linked to it. Day passes are bought from the gym's homepage.

@@ -333,13 +333,7 @@ const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, initialMode = 'l
 
           // Check if there's a registration intent before closing/reloading
           if (intent) {
-            if (intent.type === 'day-pass') {
-              updateStep('class-selection');
-              onClose();
-              // Reload to pick up session, then redirect to schedule
-              window.location.href = gymPath('/schedule');
-              return;
-            } else if (intent.type === 'trial' && !embedded) {
+            if (intent.type === 'trial' && !embedded) {
               updateStep('payment');
               onClose();
               window.location.reload();

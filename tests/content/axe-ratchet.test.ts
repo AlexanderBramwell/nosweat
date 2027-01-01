@@ -55,22 +55,22 @@ test('the CI summary names totals, the ratchet limit, and new rule IDs', () => {
     checked: 150,
     failing: 50,
     passing: 100,
-    baselineCount: 47,
+    baselineCount: 46,
     newFailures: [{ id: 'common-button--primary', violations: [{ id: 'color-contrast' }] }],
     loadFailures: [],
   });
   assert.match(report, /Stories tested: 150/);
   assert.match(report, /Passing: 100/);
   assert.match(report, /Failing: 50/);
-  assert.match(report, /Ratchet limit: 47/);
+  assert.match(report, /Ratchet limit: 46/);
   assert.match(report, /common-button--primary: color-contrast/);
 });
 
-test('the stored ratchet lists 47 failing story IDs and CI runs it on the existing e2e job', () => {
+test('the stored ratchet lists 46 failing story IDs and CI runs it on the existing e2e job', () => {
   const stored = JSON.parse(readFileSync(new URL('../a11y/axe-ratchet.json', import.meta.url), 'utf8'));
   const workflow = readFileSync(new URL('../../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.equal(stored.failingCount, 47);
-  assert.equal(stored.failingStoryIds.length, 47);
+  assert.equal(stored.failingCount, 46);
+  assert.equal(stored.failingStoryIds.length, 46);
   assert.equal(workflow.includes('name: Visitor signup and class booking'), true);
   assert.equal(workflow.includes('npm run check:storybook-axe'), true);
   assert.equal(workflow.includes('node-version: 22'), true);
