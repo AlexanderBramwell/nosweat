@@ -127,7 +127,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // Save payment record to database. gym_id is required: payments has a
     // NOT NULL gym_id on a freshly-provisioned database.
-    await supabase.from('payments').insert({
+    const { error: paymentError } = await supabase.from('payments').insert({
       user_id: userId,
       gym_id: gymId,
       stripe_payment_intent_id: paymentIntent.id,
@@ -141,6 +141,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         class_date: booked.class_date,
       },
     });
+    // Nothing has been charged yet, so stop here rather than take the money.
+    if (paymentError) throw paymentError;
 
     return res.status(200).json({
       clientSecret: paymentIntent.client_secret,
