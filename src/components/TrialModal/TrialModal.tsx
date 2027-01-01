@@ -194,7 +194,7 @@ const TrialModal: React.FC<TrialModalProps> = ({ isOpen, onClose }) => {
 
           <h2 className={styles.trialTitle}>Verify Your Payment Method</h2>
           <p className={styles.trialSubtitle}>
-            Complete your trial setup by adding a payment method. You won't be charged during your trial period.
+            Add a card to start your trial. No payment is taken, now or when the trial ends.
           </p>
 
           {setupError && (
