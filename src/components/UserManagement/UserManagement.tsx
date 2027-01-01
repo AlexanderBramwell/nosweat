@@ -7,6 +7,7 @@ import { usePermissions } from '../../hooks/usePermissions';
 import { useMessage } from '../../hooks/useMessage';
 import { userManagementService, isAssignableRole, roleChangeErrorMessage, ASSIGNABLE_ROLE_OPTIONS, type UserProfile, type InviteUserData, type AssignableRole } from '../../services/userManagementService';
 import { coachServicesService, type ServiceType, type CoachService, SERVICE_LABELS } from '../../services/coachServicesService';
+import { authFetch } from '../../lib/auth';
 import styles from './UserManagement.module.scss';
 
 interface UserManagementProps {
@@ -61,6 +62,8 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   const [coachServices, setCoachServices] = useState<Record<string, CoachService[]>>({});
   const [servicesModalCoach, setServicesModalCoach] = useState<UserProfile | null>(null);
   const [servicesLoading, setServicesLoading] = useState<Record<string, boolean>>({});
+  const [gymSplitPercent, setGymSplitPercent] = useState('0');
+  const [savingSplit, setSavingSplit] = useState(false);
 
   useEffect(() => {
     // Only admins can see this gym's people
@@ -248,6 +251,32 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   const openServicesModal = (coach: UserProfile) => {
     setServicesModalCoach(coach);
     loadCoachServices(coach.id);
+    setGymSplitPercent('0');
+    void authFetch<{ payouts: Array<{ coach_id: string; gym_split_percent: number | string }> }>(
+      '/api/connect/provider-payout',
+      { action: 'list' },
+    ).then((data) => {
+      const row = data.payouts.find((item) => item.coach_id === coach.id);
+      setGymSplitPercent(row ? String(row.gym_split_percent) : '0');
+    }).catch(() => {
+      setGymSplitPercent('0');
+    });
+  };
+
+  const saveGymSplit = async () => {
+    if (!servicesModalCoach) return;
+    setSavingSplit(true);
+    try {
+      await authFetch('/api/connect/provider-payout', {
+        action: 'split',
+        coachId: servicesModalCoach.id,
+        gymSplitPercent: Number(gymSplitPercent),
+      });
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to save the gym split');
+    } finally {
+      setSavingSplit(false);
+    }
   };
 
   // Close services modal
@@ -604,6 +633,29 @@ export const UserManagement: React.FC<UserManagementProps> = ({
               <p className={styles.servicesModalSubtitle}>
                 Configure services offered by <strong>{servicesModalCoach.name}</strong>
               </p>
+              <div className={styles.serviceDetails}>
+                <label className={styles.serviceDetailLabel} htmlFor="gym-split-percent">
+                  Gym split (%)
+                </label>
+                <input
+                  id="gym-split-percent"
+                  className={styles.serviceDetailInput}
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value={gymSplitPercent}
+                  onChange={(event) => setGymSplitPercent(event.target.value)}
+                />
+                <Button
+                  variant="secondary"
+                  size="compact"
+                  onClick={() => void saveGymSplit()}
+                  disabled={savingSplit}
+                >
+                  {savingSplit ? 'Saving...' : 'Save gym split'}
+                </Button>
+              </div>
               {servicesLoading[servicesModalCoach.id] ? (
                 <p className={styles.servicesLoading}>Loading services...</p>
               ) : (

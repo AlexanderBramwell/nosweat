@@ -32,6 +32,7 @@ const gymTables = [
   'coach_services',
   'coach_availability',
   'coach_days_off',
+  'provider_payouts',
   'service_bookings',
   'stripe_customers',
   'member_subscriptions',

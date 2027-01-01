@@ -10,3 +10,5 @@ The Connect routes use the Accounts v1 API:
 - `api/_lib/handlers/connect/dashboard-link.ts` opens the Express dashboard with `stripe.accounts.createLoginLink`.
 
 There is no Accounts v2 call and no embedded onboarding component. Stripe says a v2 account id still works with these v1 endpoints. Hosted Express onboarding already does the job, so there is no reason to move.
+
+Provider payouts use the same Accounts v1 Express accounts. A coach, or the owner when they provide a service, connects their own account from Coach View, My Services, or from Gym Admin, Payments. The contact email is the provider's personal account email.

@@ -18,6 +18,8 @@ test('every former API file path is still registered', () => {
     'connect/create-account',
     'connect/dashboard-link',
     'connect/onboarding-link',
+    'connect/provider-account',
+    'connect/provider-payout',
     'domains/add',
     'domains/remove',
     'domains/resolve',

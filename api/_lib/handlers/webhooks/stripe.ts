@@ -477,6 +477,52 @@ async function handleSetupIntentFailed(setupIntent: Stripe.SetupIntent) {
 // (see create-payment-intent.ts for the fallback logic).
 async function handleAccountUpdated(account: Stripe.Account) {
   try {
+    const providerUserId = account.metadata?.provider_user_id;
+    if (providerUserId) {
+      let providerStatus = 'onboarding';
+      if (account.charges_enabled && account.payouts_enabled) {
+        providerStatus = 'active';
+      } else if (account.details_submitted) {
+        providerStatus = 'restricted';
+      }
+      await supabase
+        .from('provider_payouts')
+        .update({
+          stripe_account_status: providerStatus,
+          stripe_onboarding_complete: providerStatus === 'active',
+          updated_at: new Date().toISOString(),
+        })
+        .eq('coach_id', providerUserId);
+      console.log(`Connect account ${account.id} updated for provider ${providerUserId} — status: ${providerStatus}`);
+      return;
+    }
+
+    if (!account.metadata?.gym_id) {
+      const { data: provider } = await supabase
+        .from('provider_payouts')
+        .select('coach_id')
+        .eq('stripe_account_id', account.id)
+        .maybeSingle();
+      if (provider) {
+        let providerStatus = 'onboarding';
+        if (account.charges_enabled && account.payouts_enabled) {
+          providerStatus = 'active';
+        } else if (account.details_submitted) {
+          providerStatus = 'restricted';
+        }
+        await supabase
+          .from('provider_payouts')
+          .update({
+            stripe_account_status: providerStatus,
+            stripe_onboarding_complete: providerStatus === 'active',
+            updated_at: new Date().toISOString(),
+          })
+          .eq('coach_id', provider.coach_id);
+        console.log(`Connect account ${account.id} updated for provider ${provider.coach_id} — status: ${providerStatus}`);
+        return;
+      }
+    }
+
     const gymId = account.metadata?.gym_id;
     if (!gymId) {
       // Find gym by stripe_account_id

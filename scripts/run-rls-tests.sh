@@ -89,6 +89,9 @@ run_sql -f "$root/supabase/tests/service_provider_names.sql"
 echo "Running provider availability tests"
 run_sql -f "$root/supabase/tests/provider_availability.sql"
 
+echo "Running provider payout tests"
+run_sql -f "$root/supabase/tests/provider_payouts.sql"
+
 echo "Running gym deletion (DP.2)"
 run_sql -f "$root/supabase/tests/gym_deletion.sql"
 

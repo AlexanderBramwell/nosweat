@@ -8,6 +8,7 @@ import { analyticsService } from '../services/analyticsService';
 import { wodBookingService, type BookingWithUser, MAX_WORKOUT_CAPACITY } from '../services/wodBookingService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import { availabilityService, WEEKDAY_LABELS, type DayOff } from '../services/availabilityService';
+import { ProviderPayoutPanel } from '../components/ProviderPayoutPanel/ProviderPayoutPanel';
 import type { WorkoutDB, MuscleGroup } from '../types';
 import { nextTabIndex } from '../lib/modalFocus';
 import styles from './CoachDashboard.module.scss';
@@ -830,6 +831,8 @@ const CoachView = () => {
                         Services enabled for you by the admin. Members can book these services with you.
                       </p>
                     </div>
+
+                    <ProviderPayoutPanel />
 
                     <Card variant="raised">
                       <div className={styles.servicesHeader}>
