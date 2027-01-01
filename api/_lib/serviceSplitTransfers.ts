@@ -17,11 +17,20 @@ export interface SplitBooking {
   gym_transfer_id?: string | null;
 }
 
-function chargeId(paymentIntent: Stripe.PaymentIntent): string {
+async function chargeId(paymentIntent: Stripe.PaymentIntent): Promise<string> {
+  const fromEvent = chargeIdFrom(paymentIntent);
+  if (fromEvent) return fromEvent;
+  const fresh = await stripe.paymentIntents.retrieve(paymentIntent.id);
+  const fromRetrieve = chargeIdFrom(fresh);
+  if (fromRetrieve) return fromRetrieve;
+  throw new Error(`Split payout needs the charge for ${paymentIntent.id}`);
+}
+
+function chargeIdFrom(paymentIntent: Stripe.PaymentIntent): string | null {
   const charge = paymentIntent.latest_charge;
   if (typeof charge === 'string' && charge) return charge;
   if (charge && typeof charge === 'object' && charge.id) return charge.id;
-  throw new Error(`Split payout needs the charge for ${paymentIntent.id}`);
+  return null;
 }
 
 async function transferShare(
@@ -40,7 +49,7 @@ async function transferShare(
     amount,
     currency: paymentIntent.currency || 'gbp',
     destination,
-    source_transaction: chargeId(paymentIntent),
+    source_transaction: await chargeId(paymentIntent),
     transfer_group: booking.id,
     metadata: {
       booking_id: booking.id,

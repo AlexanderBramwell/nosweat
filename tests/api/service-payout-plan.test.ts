@@ -65,4 +65,5 @@ test('the webhook settles a split once and refunds reverse those transfers', () 
   assert.equal(refund.includes('reverseSplitPayout'), true);
   assert.equal(transfers.includes('idempotencyKey'), true);
   assert.equal(transfers.includes('source_transaction'), true);
+  assert.equal(transfers.includes('paymentIntents.retrieve'), true);
 });
