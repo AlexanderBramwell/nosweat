@@ -124,6 +124,23 @@
   }
 }
 
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.dateButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .dateGrid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));

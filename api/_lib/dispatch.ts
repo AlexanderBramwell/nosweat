@@ -20,6 +20,7 @@ import paymentsCreatePaymentIntent from './handlers/payments/create-payment-inte
 import paymentsCreateServicePaymentIntent from './handlers/payments/create-service-payment-intent.js';
 import paymentsCreateSetupIntent from './handlers/payments/create-setup-intent.js';
 import paymentsRefundServiceBooking from './handlers/payments/refund-service-booking.js';
+import paymentsServiceAvailability from './handlers/payments/service-availability.js';
 import subscriptionsCancelPlatform from './handlers/subscriptions/cancel-platform-subscription.js';
 import subscriptionsCancel from './handlers/subscriptions/cancel-subscription.js';
 import subscriptionsCreateCheckout from './handlers/subscriptions/create-checkout-session.js';
@@ -59,6 +60,7 @@ export const API_ROUTES: Record<string, ApiHandler> = {
   'payments/create-service-payment-intent': paymentsCreateServicePaymentIntent,
   'payments/create-setup-intent': paymentsCreateSetupIntent,
   'payments/refund-service-booking': paymentsRefundServiceBooking,
+  'payments/service-availability': paymentsServiceAvailability,
   'subscriptions/cancel-platform-subscription': subscriptionsCancelPlatform,
   'subscriptions/cancel-subscription': subscriptionsCancel,
   'subscriptions/create-checkout-session': subscriptionsCreateCheckout,

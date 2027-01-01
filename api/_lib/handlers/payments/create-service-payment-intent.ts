@@ -13,9 +13,9 @@ import {
   bookingMatchesService,
   holdExpired,
   refundEligibleUntil,
-  timesOverlap,
 } from '../../serviceBookingHold.js';
 import { endTimeFromStart, serviceDurationMinutes, servicePricePence } from '../../servicePrice.js';
+import { freeSlotsForDate } from '../../serviceSlots.js';
 
 async function releaseStaleHolds(coachId: string): Promise<void> {
   const { data: holds } = await supabase
@@ -43,24 +43,6 @@ async function releaseStaleHolds(coachId: string): Promise<void> {
       .eq('status', 'pending')
       .eq('payment_status', 'pending');
   }
-}
-
-async function coachHasClash(
-  coachId: string,
-  bookingDate: string,
-  startTime: string,
-  endTime: string,
-): Promise<boolean> {
-  const { data } = await supabase
-    .from('service_bookings')
-    .select('start_time, end_time, status')
-    .eq('coach_id', coachId)
-    .eq('booking_date', bookingDate)
-    .in('status', ['pending', 'confirmed']);
-
-  return (data || []).some((row) =>
-    timesOverlap(startTime, endTime, row.start_time, row.end_time),
-  );
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -141,7 +123,41 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const durationMinutes = serviceDurationMinutes(service.duration_minutes);
     const sessionEndTime = endTimeFromStart(startTime, durationMinutes);
 
-    if (await coachHasClash(coachId, bookingDate, startTime, sessionEndTime)) {
+    const [{ data: hours }, { data: daysOff }, { data: busy }] = await Promise.all([
+      supabase
+        .from('coach_availability')
+        .select('weekday, start_time, end_time')
+        .eq('coach_id', coachId),
+      supabase
+        .from('coach_days_off')
+        .select('off_date')
+        .eq('coach_id', coachId)
+        .eq('off_date', bookingDate),
+      supabase
+        .from('service_bookings')
+        .select('booking_date, start_time, end_time')
+        .eq('coach_id', coachId)
+        .eq('booking_date', bookingDate)
+        .in('status', ['pending', 'confirmed']),
+    ]);
+
+    const free = freeSlotsForDate({
+      date: bookingDate,
+      durationMinutes,
+      hours: (hours || []).map((row) => ({
+        weekday: row.weekday,
+        startTime: String(row.start_time).slice(0, 5),
+        endTime: String(row.end_time).slice(0, 5),
+      })),
+      daysOff: (daysOff || []).map((row) => row.off_date),
+      busy: (busy || []).map((row) => ({
+        bookingDate: row.booking_date,
+        startTime: String(row.start_time).slice(0, 5),
+        endTime: String(row.end_time).slice(0, 5),
+      })),
+    });
+
+    if (!free.includes(String(startTime).slice(0, 5))) {
       return res.status(409).json({ error: 'That time is no longer free. Please choose another slot.' });
     }
 

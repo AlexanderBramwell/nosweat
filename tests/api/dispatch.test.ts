@@ -29,6 +29,7 @@ test('every former API file path is still registered', () => {
     'payments/create-service-payment-intent',
     'payments/create-setup-intent',
     'payments/refund-service-booking',
+    'payments/service-availability',
     'subscriptions/cancel-platform-subscription',
     'subscriptions/cancel-subscription',
     'subscriptions/create-checkout-session',
