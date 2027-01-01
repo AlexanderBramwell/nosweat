@@ -699,6 +699,21 @@
   margin-bottom: 2rem;
 }
 
+.serviceFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.serviceFilter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
 .servicesSubtitle {
   @include body;
   font-size: 1rem;

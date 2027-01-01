@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant } from '../contexts/TenantContext';
 import { formatPriceShort, friendlyPaymentError } from '../utils/payment';
-import { Section, Container, Card, Button, EmptyStatePreview } from '../components/common';
+import { Section, Container, Card, Button, EmptyStatePreview, Select } from '../components/common';
 import { ProfileSettings } from '../components/ProfileSettings';
 import { WeeklyVolume } from '../components/WeeklyVolume';
 import { ServiceBookingModal } from '../components/ServiceBookingModal';
@@ -59,6 +59,10 @@ const Dashboard = () => {
   const [todaysWorkout, setTodaysWorkout] = useState<WorkoutDB | null>(null);
   const [isWorkoutLoading, setIsWorkoutLoading] = useState(true);
   const [availableServices, setAvailableServices] = useState<CoachService[]>([]);
+  const [browseBy, setBrowseBy] = useState<'type' | 'provider'>('type');
+  const [serviceTypeFilter, setServiceTypeFilter] = useState('all');
+  const [providerFilter, setProviderFilter] = useState('all');
+  const [specialityFilter, setSpecialityFilter] = useState('all');
   const [servicesLoading, setServicesLoading] = useState(false);
   const [selectedServiceForBooking, setSelectedServiceForBooking] = useState<CoachService | null>(null);
   const [myBookings, setMyBookings] = useState<ServiceBooking[]>([]);
@@ -755,8 +759,58 @@ const Dashboard = () => {
                 <div className={styles.servicesHeader}>
                   <h2 className={styles.sectionTitle}>Available Services</h2>
                   <p className={styles.servicesSubtitle}>
-                    Book 1-on-1 sessions and specialized services with our coaches
+                    Book 1-on-1 sessions and specialised services with our coaches
                   </p>
+                </div>
+
+                <div className={styles.serviceFilters}>
+                  <div className={styles.serviceFilter}>
+                    <span id="browse-by-label">Browse by</span>
+                    <Select
+                      value={browseBy}
+                      onChange={(value) => setBrowseBy(value === 'provider' ? 'provider' : 'type')}
+                      options={[
+                        { value: 'type', label: 'Service type' },
+                        { value: 'provider', label: 'Provider' },
+                      ]}
+                    />
+                  </div>
+                  <div className={styles.serviceFilter}>
+                    <span id="service-type-filter-label">Service type</span>
+                    <Select
+                      value={serviceTypeFilter}
+                      onChange={setServiceTypeFilter}
+                      options={[
+                        { value: 'all', label: 'All types' },
+                        ...Object.entries(SERVICE_LABELS).map(([value, label]) => ({ value, label })),
+                      ]}
+                    />
+                  </div>
+                  <div className={styles.serviceFilter}>
+                    <span id="provider-filter-label">Provider</span>
+                    <Select
+                      value={providerFilter}
+                      onChange={setProviderFilter}
+                      options={[
+                        { value: 'all', label: 'All providers' },
+                        ...[...new Map(availableServices.map((service) => [service.coachId, service.coachName || 'Unknown'])).entries()]
+                          .map(([value, label]) => ({ value, label })),
+                      ]}
+                    />
+                  </div>
+                  <div className={styles.serviceFilter}>
+                    <span id="speciality-filter-label">Speciality</span>
+                    <Select
+                      value={specialityFilter}
+                      onChange={setSpecialityFilter}
+                      options={[
+                        { value: 'all', label: 'All specialities' },
+                        ...[...new Set(availableServices.flatMap((service) => service.coachSpecialties || []))]
+                          .sort()
+                          .map((value) => ({ value, label: value })),
+                      ]}
+                    />
+                  </div>
                 </div>
 
                 {servicesLoading ? (
@@ -774,24 +828,30 @@ const Dashboard = () => {
                   </Card>
                 ) : (
                   <div className={styles.servicesList}>
-                    {/* Group services by type */}
                     {Object.entries(
-                      availableServices.reduce((acc, service) => {
-                        if (!acc[service.serviceType]) {
-                          acc[service.serviceType] = [];
-                        }
-                        acc[service.serviceType].push(service);
-                        return acc;
-                      }, {} as Record<string, CoachService[]>)
-                    ).map(([serviceType, services]) => (
-                      <div key={serviceType} className={styles.serviceTypeGroup}>
+                      availableServices
+                        .filter((service) => serviceTypeFilter === 'all' || service.serviceType === serviceTypeFilter)
+                        .filter((service) => providerFilter === 'all' || service.coachId === providerFilter)
+                        .filter((service) => specialityFilter === 'all' || (service.coachSpecialties || []).includes(specialityFilter))
+                        .reduce((acc, service) => {
+                          const key = browseBy === 'provider' ? (service.coachName || 'Unknown') : service.serviceType;
+                          if (!acc[key]) acc[key] = [];
+                          acc[key].push(service);
+                          return acc;
+                        }, {} as Record<string, CoachService[]>)
+                    ).map(([groupKey, services]) => (
+                      <div key={groupKey} className={styles.serviceTypeGroup}>
                         <div className={styles.serviceTypeHeader}>
                           <div>
                             <h3 className={styles.serviceTypeName}>
-                              {SERVICE_LABELS[serviceType as keyof typeof SERVICE_LABELS]}
+                              {browseBy === 'provider'
+                                ? groupKey
+                                : SERVICE_LABELS[groupKey as keyof typeof SERVICE_LABELS]}
                             </h3>
                             <p className={styles.serviceTypeDescription}>
-                              {SERVICE_DESCRIPTIONS[serviceType as keyof typeof SERVICE_DESCRIPTIONS]}
+                              {browseBy === 'provider'
+                                ? (services[0]?.coachSpecialties || []).join(', ') || 'Services from this provider'
+                                : SERVICE_DESCRIPTIONS[groupKey as keyof typeof SERVICE_DESCRIPTIONS]}
                             </p>
                           </div>
                         </div>
