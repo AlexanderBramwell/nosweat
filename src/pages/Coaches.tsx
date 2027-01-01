@@ -225,7 +225,7 @@ const Coaches = () => {
             </p>
             <div className={styles.ctaButtons}>
               {isAuthenticated ? (
-                <Link to={gymPath('/dashboard')}>
+                <Link to={`${gymPath('/dashboard')}?tab=services`}>
                   <Button variant="primary" size="prominent">
                     My Services
                   </Button>

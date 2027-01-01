@@ -188,6 +188,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     if (searchParams.get('tab') === 'booking') setActiveTab('booking');
+    if (searchParams.get('tab') === 'services') setActiveTab('services');
   }, [searchParams]);
 
   // Handle returns from the membership flow: a "Join" link from the public site
