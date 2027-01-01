@@ -77,7 +77,7 @@ export const WorkoutViewDrawer: React.FC<WorkoutViewDrawerProps> = ({
             <div className={viewStyles.workoutViewHeaderInfo}>
               <h3 className={viewStyles.workoutViewTitle}>{workout.title}</h3>
               <p className={viewStyles.date}>
-                {new Date(workout.date).toLocaleDateString('en-US', {
+                {new Date(workout.date).toLocaleDateString('en-GB', {
                   weekday: 'long',
                   year: 'numeric',
                   month: 'long',

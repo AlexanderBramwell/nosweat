@@ -406,7 +406,7 @@ const CoachView = () => {
                                 <span className={styles.todayWorkoutType}>{todaysWorkout.type.toUpperCase()}</span>
                                 <h2 className={styles.todayWorkoutTitle}>{todaysWorkout.title}</h2>
                                 <p className={styles.todayWorkoutDate}>
-                                  {new Date(todaysWorkout.date).toLocaleDateString('en-US', {
+                                  {new Date(todaysWorkout.date).toLocaleDateString('en-GB', {
                                     weekday: 'long',
                                     year: 'numeric',
                                     month: 'long',
@@ -485,7 +485,7 @@ const CoachView = () => {
                           &larr; Prev
                         </Button>
                         <h2 className={styles.calendarTitle}>
-                          {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                          {currentMonth.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
                         </h2>
                         <Button variant="ghost" size="compact" onClick={() => navigateMonth('next')}>
                           Next &rarr;
@@ -976,7 +976,7 @@ const CoachView = () => {
                                       {booking.memberName}
                                     </p>
                                     <p className={styles.coachBookingDateTime}>
-                                      {new Date(booking.bookingDate).toLocaleDateString('en-US', {
+                                      {new Date(booking.bookingDate).toLocaleDateString('en-GB', {
                                         weekday: 'short',
                                         month: 'short',
                                         day: 'numeric',

@@ -539,7 +539,7 @@ const CoachDashboard = () => {
                                       </div>
                                       <div className={styles.draftMeta}>
                                         <span className={styles.draftDate}>
-                                          {new Date(workout.date).toLocaleDateString('en-US', {
+                                          {new Date(workout.date).toLocaleDateString('en-GB', {
                                             weekday: 'short',
                                             month: 'short',
                                             day: 'numeric'
@@ -596,7 +596,7 @@ const CoachDashboard = () => {
                           &larr; Prev
                         </Button>
                         <h2 className={styles.calendarTitle}>
-                          {currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                          {currentMonth.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
                         </h2>
                         <Button variant="ghost" size="compact" onClick={() => navigateMonth('next')}>
                           Next &rarr;
@@ -749,10 +749,10 @@ const CoachDashboard = () => {
                           &larr;
                         </Button>
                         <h2 className={styles.calendarTitle}>
-                          {currentWeekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - {(() => {
+                          {currentWeekStart.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })} - {(() => {
                             const endDate = new Date(currentWeekStart);
                             endDate.setDate(currentWeekStart.getDate() + 6);
-                            return endDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                            return endDate.toLocaleDateString('en-GB', { month: 'short', day: 'numeric', year: 'numeric' });
                           })()}
                         </h2>
                         <Button variant="ghost" size="compact" onClick={() => navigateWeek('next')}>
@@ -823,7 +823,7 @@ const CoachDashboard = () => {
                             >
                               <div className={styles.weekDayHeader}>
                                 <span className={styles.weekDayName}>
-                                  {day.toLocaleDateString('en-US', { weekday: 'short' })}
+                                  {day.toLocaleDateString('en-GB', { weekday: 'short' })}
                                 </span>
                                 <span className={styles.weekDayNumber}>{day.getDate()}</span>
                               </div>

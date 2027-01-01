@@ -75,11 +75,11 @@ const Dashboard = () => {
       classesOnDate(schedule || [], date).map((item) => ({
         ...item,
         dayIndex,
-        dayName: date.toLocaleDateString('en-US', { weekday: 'long' }),
+        dayName: date.toLocaleDateString('en-GB', { weekday: 'long' }),
         dateLabel:
           date.toDateString() === today
             ? 'Today'
-            : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            : date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' }),
       })),
     );
   }, [schedule, next7Days]);
@@ -481,7 +481,7 @@ const Dashboard = () => {
                     <div className={styles.wodCard}>
                       <div className={styles.wodHeader}>
                         <h3 className={styles.wodTitle}>
-                          {new Date(todaysWorkout.date).toLocaleDateString('en-US', {
+                          {new Date(todaysWorkout.date).toLocaleDateString('en-GB', {
                             weekday: 'long',
                             month: 'long',
                             day: 'numeric'
@@ -558,7 +558,7 @@ const Dashboard = () => {
                       <div className={styles.wodCard}>
                         <div className={styles.wodHeader}>
                           <h3 className={styles.wodTitle}>
-                            {new Date().toLocaleDateString('en-US', {
+                            {new Date().toLocaleDateString('en-GB', {
                               weekday: 'long',
                               month: 'long',
                               day: 'numeric'
@@ -637,8 +637,8 @@ const Dashboard = () => {
                     <div className={styles.bookingDaysGrid}>
                       {next7Days.map((date, dayIndex) => {
                         const dayClasses = instancesByDay.get(dayIndex) || [];
-                        const dayName = date.toLocaleDateString('en-US', { weekday: 'long' });
-                        const dateString = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                        const dayName = date.toLocaleDateString('en-GB', { weekday: 'long' });
+                        const dateString = date.toLocaleDateString('en-GB', { month: 'short', day: 'numeric' });
                         const isToday = date.toDateString() === new Date().toDateString();
 
                         return (
@@ -946,7 +946,7 @@ const Dashboard = () => {
                           <p className={styles.bookingNote}>
                             Your membership is set to end
                             {subscription.currentPeriodEnd
-                              ? ` on ${new Date(subscription.currentPeriodEnd).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`
+                              ? ` on ${new Date(subscription.currentPeriodEnd).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric' })}`
                               : ' at the end of the current period'}.
                           </p>
                         ) : (

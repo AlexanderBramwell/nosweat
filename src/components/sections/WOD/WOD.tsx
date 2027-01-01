@@ -100,7 +100,7 @@ const WOD = () => {
             </div>
 
             <div className={styles.wodDate}>
-              {new Date(displayWorkout.date).toLocaleDateString('en-US', {
+              {new Date(displayWorkout.date).toLocaleDateString('en-GB', {
                 weekday: 'long',
                 year: 'numeric',
                 month: 'long',
