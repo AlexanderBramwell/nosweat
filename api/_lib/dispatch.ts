@@ -9,6 +9,8 @@ import connectAccountStatus from './handlers/connect/account-status.js';
 import connectCreateAccount from './handlers/connect/create-account.js';
 import connectDashboardLink from './handlers/connect/dashboard-link.js';
 import connectOnboardingLink from './handlers/connect/onboarding-link.js';
+import connectProviderAccount from './handlers/connect/provider-account.js';
+import connectProviderPayout from './handlers/connect/provider-payout.js';
 import domainsAdd from './handlers/domains/add.js';
 import domainsRemove from './handlers/domains/remove.js';
 import domainsResolve from './handlers/domains/resolve.js';
@@ -49,6 +51,8 @@ export const API_ROUTES: Record<string, ApiHandler> = {
   'connect/create-account': connectCreateAccount,
   'connect/dashboard-link': connectDashboardLink,
   'connect/onboarding-link': connectOnboardingLink,
+  'connect/provider-account': connectProviderAccount,
+  'connect/provider-payout': connectProviderPayout,
   'domains/add': domainsAdd,
   'domains/remove': domainsRemove,
   'domains/resolve': domainsResolve,

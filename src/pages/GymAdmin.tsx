@@ -10,6 +10,7 @@ import DataManagement from '../components/GymAdmin/DataManagement';
 import GettingStarted from '../components/GymAdmin/GettingStarted';
 import PlatformBillingPanel from '../components/GymAdmin/PlatformBillingPanel';
 import StripeConnectPanel from '../components/GymAdmin/StripeConnectPanel';
+import { ProviderPayoutPanel } from '../components/ProviderPayoutPanel/ProviderPayoutPanel';
 import { UserManagement } from '../components/UserManagement';
 import { DEMO_GYM_SLUG } from '../config/demo';
 import { ADMIN_TABS, adminTabFromSearch, adminTabSearchParams, type AdminTab } from '../lib/adminTabs';
@@ -286,7 +287,12 @@ const GymAdmin: React.FC = () => {
           )}
           {activeTab === 'schedule' && <SchedulePanel startAdding={startAddingClass} />}
           {activeTab === 'memberships' && <MembershipsPanel />}
-          {activeTab === 'payments' && <StripeConnectPanel />}
+          {activeTab === 'payments' && (
+            <>
+              <StripeConnectPanel />
+              <ProviderPayoutPanel />
+            </>
+          )}
           {activeTab === 'settings' && <GymSettings />}
           {activeTab === 'billing' && <PlatformBillingPanel />}
           {activeTab === 'data' && <DataManagement />}
