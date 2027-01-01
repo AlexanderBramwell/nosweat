@@ -9,7 +9,7 @@ import { WeeklyVolume } from '../components/WeeklyVolume';
 import { ServiceBookingModal } from '../components/ServiceBookingModal';
 import { workoutService } from '../services/workoutService';
 import { classBookingService } from '../services/classBookingService';
-import { CLASS_BOOKING_REQUIRES_MEMBERSHIP } from '../services/classAccess';
+import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, isBookingRefusal } from '../services/classAccess';
 import { subscriptionService, type MemberSubscription } from '../services/subscriptionService';
 import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_LABELS, SERVICE_DESCRIPTIONS } from '../services/coachServicesService';
 import { useMessage } from '../hooks/useMessage';
@@ -315,11 +315,14 @@ const Dashboard = () => {
       await loadClassBookings();
     } catch (error) {
       console.error('Error booking classes:', error);
-      showError(
-        error instanceof Error && error.message === CLASS_BOOKING_REQUIRES_MEMBERSHIP
-          ? error.message
-          : 'Failed to book classes. Please try again.',
-      );
+      if (error instanceof Error && isBookingRefusal(error.message)) {
+        showError(error.message);
+        // Show the places as they are now, so a class that has filled reads Full.
+        setSelectedClasses(new Set());
+        await loadClassBookings();
+      } else {
+        showError('Failed to book classes. Please try again.');
+      }
     } finally {
       setIsBooking(false);
     }

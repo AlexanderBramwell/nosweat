@@ -24,6 +24,12 @@ UPDATE public.profiles
 SET role = 'member', gym_id = 'b8000000-0000-0000-0000-00000000000b'
 WHERE id = '80000000-0000-0000-0000-0000000000b1';
 
+-- A member needs a membership, and a class on the timetable, to book.
+INSERT INTO public.gym_schedule (id, gym_id, day_of_week, start_time, class_name)
+VALUES ('7e32d000-0000-4000-8000-000000000001', 'a8000000-0000-0000-0000-00000000000a', to_char(current_date + 7, 'FMday'), '06:00', 'Morning');
+INSERT INTO public.member_subscriptions (gym_id, user_id, stripe_subscription_id, status)
+VALUES ('a8000000-0000-0000-0000-00000000000a', '80000000-0000-0000-0000-0000000000a1', 'sub_signup', 'active');
+
 DO $$
 DECLARE
   new_role text;
@@ -55,7 +61,7 @@ BEGIN
   VALUES (
     '80000000-0000-0000-0000-0000000000a1',
     'a8000000-0000-0000-0000-00000000000a',
-    'class-signup',
+    '7e32d000-0000-4000-8000-000000000001__' || to_char(current_date + 7, 'YYYY-FMMM-FMDD'),
     'Monday',
     '06:00',
     'Morning',

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, hasClassBookingAccess } from '../../src/services/classAccess.ts';
+import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, CLASS_IS_FULL, hasClassBookingAccess, isBookingRefusal } from '../../src/services/classAccess.ts';
 
 test('a class booking needs an active membership or a trial that has not ended', () => {
   const now = new Date('2026-12-16T12:00:00.000Z');
@@ -33,4 +33,13 @@ test('the dashboard and the booking service refuse a class without that access',
   assert.equal(service.includes('memberCanBookClasses'), true);
   assert.equal(service.includes('CLASS_BOOKING_REQUIRES_MEMBERSHIP'), true);
   assert.equal(CLASS_BOOKING_REQUIRES_MEMBERSHIP.includes('active membership or trial'), true);
+});
+
+test('the app shows the same booking refusals the database sends', () => {
+  const sql = readFileSync(new URL('../../supabase/migrations/112_class_booking_rules.sql', import.meta.url), 'utf8');
+  for (const message of [CLASS_BOOKING_REQUIRES_MEMBERSHIP, CLASS_IS_FULL]) {
+    assert.equal(sql.includes(`'${message}'`), true);
+    assert.equal(isBookingRefusal(message), true);
+  }
+  assert.equal(isBookingRefusal('duplicate key value'), false);
 });

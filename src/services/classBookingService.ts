@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, hasClassBookingAccess } from './classAccess';
+import { CLASS_BOOKING_REQUIRES_MEMBERSHIP, isBookingRefusal, hasClassBookingAccess } from './classAccess';
 
 export interface ClassBookingInput {
   classId: string;
@@ -80,7 +80,8 @@ export const classBookingService = {
    * membership, so these are written directly as confirmed bookings with no
    * payment. Inserted as booking_type 'membership'. gymId is required - the
    * bookings table has a NOT NULL gym_id and RLS scopes inserts to the
-   * member's gym. A member without an active membership or trial is refused.
+   * member's gym. The database checks membership and free places (migration 112),
+   * and saves all of the classes or none of them.
    */
   async bookClasses(userId: string, gymId: string, inputs: ClassBookingInput[]): Promise<void> {
     if (inputs.length === 0) return;
@@ -106,7 +107,7 @@ export const classBookingService = {
 
     if (error) {
       console.error('Error booking classes:', error);
-      throw error;
+      throw isBookingRefusal(error.message) ? new Error(error.message) : error;
     }
   },
 

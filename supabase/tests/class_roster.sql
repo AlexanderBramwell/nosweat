@@ -61,6 +61,12 @@ EXCEPTION
     RAISE;
 END $$;
 
+-- A booking that would be accepted, if it did not claim to be attended.
+INSERT INTO public.gym_schedule (id, gym_id, day_of_week, start_time, class_name)
+VALUES ('7e35d000-0000-4000-8000-000000000001', '7e21a000-0000-4000-8000-00000000000a', to_char(current_date + 7, 'FMday'), '06:00', 'Morning');
+INSERT INTO public.member_subscriptions (gym_id, user_id, stripe_subscription_id, status)
+VALUES ('7e21a000-0000-4000-8000-00000000000a', '7e21c000-0000-4000-8000-000000000001', 'sub_roster', 'active');
+
 -- Attendance: a coach and the owner can mark it in their own gym. Nobody else
 -- can, and a member cannot write it on their own booking.
 DO $$
@@ -104,9 +110,10 @@ BEGIN
   BEGIN
     INSERT INTO public.bookings (user_id, gym_id, class_id, class_day, class_time, class_name, booking_type, status, attended)
     VALUES ('7e21c000-0000-4000-8000-000000000001', '7e21a000-0000-4000-8000-00000000000a',
-      'roster-class-2', 'Monday', '6:00 AM', 'Group Training', 'membership', 'confirmed', true);
+      '7e35d000-0000-4000-8000-000000000001__' || to_char(current_date + 7, 'YYYY-FMMM-FMDD'), 'Monday', '6:00 AM', 'Group Training', 'membership', 'confirmed', true);
     RAISE EXCEPTION 'attendance: a member booked as already attended';
-  EXCEPTION WHEN insufficient_privilege THEN NULL;
+  EXCEPTION WHEN insufficient_privilege THEN
+    IF SQLERRM NOT LIKE 'Only a coach%' THEN RAISE; END IF;
   END;
   RESET ROLE;
 

@@ -80,6 +80,9 @@ run_sql -f "$root/supabase/tests/null_gym_fallbacks.sql"
 echo "Running signup books a class"
 run_sql -f "$root/supabase/tests/signup_books_class.sql"
 
+echo "Running class booking rule tests"
+run_sql -f "$root/supabase/tests/class_booking_rules.sql"
+
 echo "Running workout gym tests"
 run_sql -f "$root/supabase/tests/workout_gym.sql"
 
