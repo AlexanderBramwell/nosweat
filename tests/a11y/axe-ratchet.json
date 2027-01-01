@@ -1,5 +1,5 @@
 {
-  "failingCount": 47,
+  "failingCount": 46,
   "stories": 150,
   "failingStoryIds": [
     "modals-authmodal--login",
@@ -11,7 +11,6 @@
     "coach-coachprofileeditor--default",
     "modals-daypassmodal--sign-in-step",
     "modals-daypassmodal--class-selection",
-    "modals-daypasspaymentmodal--default",
     "gym-admin-featuredisablemodal--with-dependents",
     "gym-admin-featuredisablemodal--no-dependents",
     "gym-admin-featuredisablemodal--loading",
