@@ -22,7 +22,8 @@ interface SetupFormProps {
   onError: (error: string) => void;
 }
 
-const SetupForm: React.FC<SetupFormProps> = ({ userId, clientSecret, onSuccess, onError }) => {
+/** The card step itself. Exported so Storybook can show it without a server. */
+export const SetupForm: React.FC<SetupFormProps> = ({ userId, clientSecret, onSuccess, onError }) => {
   const pollForTrialSetup = async (userId: string, maxAttempts = 10): Promise<void> => {
     for (let i = 0; i < maxAttempts; i++) {
       const { data: trialMembership } = await supabase
@@ -66,8 +67,8 @@ const SetupForm: React.FC<SetupFormProps> = ({ userId, clientSecret, onSuccess, 
         <div className={styles.infoText}>
           <h4>Your card won't be charged</h4>
           <p>
-            We'll authorize your payment method but won't charge you during your 7-day trial.
-            Cancel anytime before the trial ends to avoid being charged.
+            We save your card with Stripe to confirm your free trial. Nothing is taken
+            now, or when the trial ends.
           </p>
         </div>
       </div>
@@ -79,10 +80,10 @@ const SetupForm: React.FC<SetupFormProps> = ({ userId, clientSecret, onSuccess, 
           <strong>What happens next:</strong>
         </p>
         <ul>
-          <li>Your 7-day trial starts immediately</li>
+          <li>Your 7-day trial starts once your card is confirmed</li>
           <li>Book and attend classes during your trial</li>
-          <li>Cancel anytime before the trial ends</li>
-          <li>After 7 days, you'll be charged for a full membership</li>
+          <li>After 7 days, your trial simply ends</li>
+          <li>To keep training, choose a membership from your dashboard</li>
         </ul>
       </div>
 
@@ -139,7 +140,7 @@ const StripeCardSetupForm: React.FC<StripeCardSetupFormProps> = ({
     return (
       <div className={styles.stripeSetupLoading}>
         <div className={styles.stripeSetupSpinner}></div>
-        <p>Initializing secure setup...</p>
+        <p>Setting up the card form...</p>
       </div>
     );
   }
@@ -147,7 +148,7 @@ const StripeCardSetupForm: React.FC<StripeCardSetupFormProps> = ({
   if (!clientSecret) {
     return (
       <div className={styles.stripeSetupError}>
-        <p>Failed to initialize payment setup</p>
+        <p>The card form could not be loaded</p>
         <Button variant="secondary" size="default" onClick={createSetupIntent}>
           Try Again
         </Button>

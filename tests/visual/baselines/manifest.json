@@ -144,6 +144,7 @@
     "modals-servicebookingmodal--default",
     "modals-servicepaymentform--default",
     "modals-sessionwarning--default",
+    "modals-stripecardsetupform--card-step",
     "modals-stripecardsetupform--default",
     "modals-trialmodal--default",
     "sections-cta--default",
