@@ -81,9 +81,10 @@ Members, coaches and owners, inside the gym site.
 | Screen | Path or tab | Mark | Why |
 | --- | --- | --- | --- |
 | Owner area | `/gym/:slug/gym-admin` | Keep | One owner area. Members already live here (step 4.2). |
-| Getting Started | above the tabs | Keep | Checklist of real owner actions (step 4.1). Invite a coach opens the invite form on Members (step 4.8). Add your first class currently opens Settings, and Settings has no class editor. |
+| Getting Started | above the tabs | Keep | Checklist of real owner actions (step 4.1). Invite a coach opens the invite form on Members (step 4.8). Add your first class opens the Schedule tab and the Add Class form. |
 | Features | tab | Cut | Implemented. Feature toggles live only in the Site Builder Features accordion, including the Feature disable modal. |
 | Members | tab | Keep | Manage Members and Manage Staff. |
+| Schedule | tab | Keep | Weekly class timetable. Owners add, edit and delete classes that repeat each week. |
 | Pricing & Plans | tab | Keep | Day pass, membership plans, promo codes. |
 | Payments | tab | Keep | Connect Stripe. |
 | Settings | tab | Keep | Contact, address, social links, custom domain, optional owner authenticator. |

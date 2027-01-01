@@ -49,6 +49,7 @@ test('dashboard tabs and the main modals are named on the map', () => {
     'Analytics',
     'Features',
     'Members',
+    'Schedule',
     'Pricing & Plans',
     'Payments',
     'Settings',

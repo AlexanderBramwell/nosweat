@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant, useGymPath } from '../contexts/TenantContext';
 import { Container } from '../components/common';
 import MembershipsPanel from '../components/GymAdmin/MembershipsPanel';
+import SchedulePanel from '../components/GymAdmin/SchedulePanel';
 import GymSettings from '../components/GymAdmin/GymSettings';
 import DataManagement from '../components/GymAdmin/DataManagement';
 import GettingStarted from '../components/GymAdmin/GettingStarted';
@@ -14,7 +15,7 @@ import { DEMO_GYM_SLUG } from '../config/demo';
 import { nextTabIndex } from '../lib/modalFocus';
 import styles from './GymAdmin.module.scss';
 
-const TABS = ['members', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
+const TABS = ['members', 'schedule', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
 type Tab = (typeof TABS)[number];
 
 const GymAdmin: React.FC = () => {
@@ -28,11 +29,18 @@ const GymAdmin: React.FC = () => {
     TABS.includes(urlTab as Tab) ? (urlTab as Tab) : 'members'
   );
   const [openCoachInvite, setOpenCoachInvite] = useState(false);
+  const [startAddingClass, setStartAddingClass] = useState(urlTab === 'schedule');
 
   const showTab = (tab: Tab) => {
     setActiveTab(tab);
     setOpenCoachInvite(false);
+    if (tab !== 'schedule') setStartAddingClass(false);
   };
+
+  useEffect(() => {
+    if (activeTab !== 'schedule' || !startAddingClass) return;
+    document.getElementById('owner-schedule')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [activeTab, startAddingClass]);
 
   const paymentsConnected = gym?.stripe_account_status === 'active';
 
@@ -108,6 +116,10 @@ const GymAdmin: React.FC = () => {
           } else {
             setActiveTab(tab as Tab);
             setOpenCoachInvite(Boolean(options?.openInvite));
+            setStartAddingClass(tab === 'schedule');
+            if (tab !== 'schedule') {
+              document.getElementById('owner-admin-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }
         }} />
 
@@ -132,6 +144,7 @@ const GymAdmin: React.FC = () => {
         )}
 
         <div
+          id="owner-admin-tabs"
           className={styles.adminTabBar}
           role="tablist"
           tabIndex={0}
@@ -158,6 +171,22 @@ const GymAdmin: React.FC = () => {
               </svg>
             </span>
             <span>Members</span>
+          </button>
+          <button
+            className={`${styles.adminTab} ${activeTab === 'schedule' ? styles.adminTabActive : ''}`}
+            onClick={() => showTab('schedule')}
+            role="tab"
+            aria-selected={activeTab === 'schedule'}
+          >
+            <span className={styles.adminTabIcon}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4" />
+                <path d="M8 2v4" />
+                <path d="M3 10h18" />
+              </svg>
+            </span>
+            <span>Schedule</span>
           </button>
           <button
             className={`${styles.adminTab} ${activeTab === 'memberships' ? styles.adminTabActive : ''}`}
@@ -247,6 +276,7 @@ const GymAdmin: React.FC = () => {
               />
             </>
           )}
+          {activeTab === 'schedule' && <SchedulePanel startAdding={startAddingClass} />}
           {activeTab === 'memberships' && <MembershipsPanel />}
           {activeTab === 'payments' && <StripeConnectPanel />}
           {activeTab === 'settings' && <GymSettings />}
