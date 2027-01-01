@@ -17,4 +17,5 @@ test('a signed-in member booking from the public schedule goes to Book Classes',
 
   assert.equal(e2e.includes("getByRole('button', { name: 'Book a Class' })"), true);
   assert.equal(e2e.includes('tab=booking'), true);
+  assert.equal(e2e.includes("name: 'Welcome Back', exact: true"), true);
 });

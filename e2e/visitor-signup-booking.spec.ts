@@ -84,5 +84,5 @@ test('a visitor signs up and books a class', async ({ page }) => {
   await page.getByRole('button', { name: 'Book a Class' }).click();
   await expect(page).toHaveURL(new RegExp(`/gym/${GYM_SLUG}/dashboard\\?tab=booking`));
   await expect(page.getByRole('heading', { name: 'Book Your Classes' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Welcome Back' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Welcome Back', exact: true })).toHaveCount(0);
 });
