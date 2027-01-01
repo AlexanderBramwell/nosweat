@@ -15,6 +15,8 @@ import { coachServicesService, type CoachService, type ServiceBooking, SERVICE_L
 import { useMessage } from '../hooks/useMessage';
 import { SAMPLE_WORKOUT } from '../data/sampleContent';
 import { nextTabIndex } from '../lib/modalFocus';
+import { memberCancelOption } from '../lib/serviceCancel';
+import { authFetch } from '../lib/auth';
 import type { WorkoutDB } from '../types';
 import type { GymScheduleEntry } from '../types/tenant';
 import styles from './Dashboard.module.scss';
@@ -258,14 +260,20 @@ const Dashboard = () => {
     loadMyBookings();
   };
 
-  const handleCancelBooking = async (bookingId: string) => {
-    if (!confirm('Are you sure you want to cancel this booking?')) return;
+  const handleCancelBooking = async (booking: ServiceBooking) => {
+    const option = memberCancelOption(booking);
+    if (!option.canCancel) return;
+    if (!confirm(option.confirmMessage)) return;
     try {
-      await coachServicesService.cancelBooking(bookingId);
+      const result = await authFetch<{ message?: string }>('/api/payments/refund-service-booking', {
+        bookingId: booking.id,
+        userId: user?.id,
+      });
+      showSuccess(result.message || 'Booking cancelled.');
       loadMyBookings();
     } catch (error) {
       console.error('Error cancelling booking:', error);
-      showError('Failed to cancel booking. Please try again.');
+      showError(error instanceof Error ? error.message : 'Failed to cancel booking. Please try again.');
     }
   };
 
@@ -832,7 +840,9 @@ const Dashboard = () => {
                     </Card>
                   ) : (
                     <div className={styles.bookingsList}>
-                      {myBookings.map(booking => (
+                      {myBookings.map(booking => {
+                        const cancelOption = memberCancelOption(booking);
+                        return (
                         <Card key={booking.id} variant="flat">
                           <div className={styles.bookingCard}>
                             <div className={styles.bookingInfo}>
@@ -843,7 +853,7 @@ const Dashboard = () => {
                                 with {booking.coachName}
                               </div>
                               <div className={styles.bookingDateTime}>
-                                {new Date(booking.bookingDate).toLocaleDateString('en-US', {
+                                {new Date(booking.bookingDate).toLocaleDateString('en-GB', {
                                   weekday: 'short',
                                   month: 'short',
                                   day: 'numeric',
@@ -854,19 +864,20 @@ const Dashboard = () => {
                               <span className={`${styles.bookingStatus} ${styles[booking.status]}`}>
                                 {booking.status}
                               </span>
-                              {booking.status !== 'completed' && (
+                              {cancelOption.canCancel && (
                                 <Button
                                   variant="secondary"
                                   size="compact"
-                                  onClick={() => handleCancelBooking(booking.id)}
+                                  onClick={() => handleCancelBooking(booking)}
                                 >
-                                  Cancel
+                                  {cancelOption.label}
                                 </Button>
                               )}
                             </div>
                           </div>
                         </Card>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
