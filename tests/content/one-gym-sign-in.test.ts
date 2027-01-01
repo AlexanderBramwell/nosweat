@@ -20,7 +20,8 @@ test('after gym sign-in each role lands in its own area', () => {
   const modal = readFileSync(new URL('../../src/components/AuthModal/AuthModal.tsx', import.meta.url), 'utf8');
   assert.equal(modal.includes("role === 'admin'"), true);
   assert.equal(modal.includes("gymPath('/gym-admin')"), true);
-  assert.equal(modal.includes("role === 'coach' || role === 'staff'"), true);
+  assert.equal(modal.includes("role === 'coach'"), true);
+  assert.equal(modal.includes("role === 'coach' || role === 'staff'"), false);
   assert.equal(modal.includes("gymPath('/coach-view')"), true);
   assert.equal(modal.includes("gymPath('/dashboard')"), true);
 });
