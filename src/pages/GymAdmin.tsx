@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTenant, useGymPath } from '../contexts/TenantContext';
 import { Container } from '../components/common';
@@ -12,30 +12,38 @@ import PlatformBillingPanel from '../components/GymAdmin/PlatformBillingPanel';
 import StripeConnectPanel from '../components/GymAdmin/StripeConnectPanel';
 import { UserManagement } from '../components/UserManagement';
 import { DEMO_GYM_SLUG } from '../config/demo';
+import { ADMIN_TABS, adminTabFromSearch, adminTabSearchParams, type AdminTab } from '../lib/adminTabs';
 import { nextTabIndex } from '../lib/modalFocus';
 import styles from './GymAdmin.module.scss';
-
-const TABS = ['members', 'schedule', 'memberships', 'payments', 'settings', 'billing', 'data'] as const;
-type Tab = (typeof TABS)[number];
 
 const GymAdmin: React.FC = () => {
   const { user } = useAuth();
   const { gym, isDemoGym } = useTenant();
   const gymPath = useGymPath();
-  // Stripe Connect onboarding returns the owner here with ?tab=payments, so
-  // honour a valid tab from the URL on first render.
-  const urlTab = new URLSearchParams(window.location.search).get('tab');
-  const [activeTab, setActiveTab] = useState<Tab>(
-    TABS.includes(urlTab as Tab) ? (urlTab as Tab) : 'members'
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  // Stripe Connect onboarding returns the owner here with ?tab=payments, and
+  // the public Add Class link uses ?tab=schedule&add=1. Keep the tab in the
+  // URL so a save, refresh or remount stays on the same panel.
+  const activeTab = adminTabFromSearch(searchParams.get('tab'));
   const [openCoachInvite, setOpenCoachInvite] = useState(false);
-  const [startAddingClass, setStartAddingClass] = useState(urlTab === 'schedule');
+  const [startAddingClass, setStartAddingClass] = useState(
+    searchParams.get('tab') === 'schedule' && searchParams.get('add') === '1'
+  );
 
-  const showTab = (tab: Tab) => {
-    setActiveTab(tab);
+  const writeTab = (tab: AdminTab) => {
+    setSearchParams(adminTabSearchParams(searchParams, tab), { replace: true });
+  };
+
+  const showTab = (tab: AdminTab) => {
+    writeTab(tab);
     setOpenCoachInvite(false);
     if (tab !== 'schedule') setStartAddingClass(false);
   };
+
+  useEffect(() => {
+    if (searchParams.get('add') !== '1') return;
+    setSearchParams(adminTabSearchParams(searchParams, 'schedule'), { replace: true });
+  }, [searchParams, setSearchParams]);
 
   useEffect(() => {
     if (activeTab !== 'schedule' || !startAddingClass) return;
@@ -114,7 +122,7 @@ const GymAdmin: React.FC = () => {
           if (tab === 'branding') {
             window.location.href = gymPath('/site-builder');
           } else {
-            setActiveTab(tab as Tab);
+            writeTab(adminTabFromSearch(tab));
             setOpenCoachInvite(Boolean(options?.openInvite));
             setStartAddingClass(tab === 'schedule');
             if (tab !== 'schedule') {
@@ -150,10 +158,10 @@ const GymAdmin: React.FC = () => {
           tabIndex={0}
           aria-label="Owner area"
           onKeyDown={(event) => {
-            const next = nextTabIndex(TABS.indexOf(activeTab), event.key, TABS.length);
+            const next = nextTabIndex(ADMIN_TABS.indexOf(activeTab), event.key, ADMIN_TABS.length);
             if (next === null) return;
             event.preventDefault();
-            showTab(TABS[next]);
+            showTab(ADMIN_TABS[next]);
           }}
         >
           <button

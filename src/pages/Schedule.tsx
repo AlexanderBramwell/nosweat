@@ -209,7 +209,7 @@ const Schedule = () => {
             )}
             {isOwner && (
               <div className={styles.ownerScheduleActions}>
-                <Button as="a" href={gymPath('/gym-admin?tab=schedule')} variant="primary" size="compact">
+                <Button as="a" href={gymPath('/gym-admin?tab=schedule&add=1')} variant="primary" size="compact">
                   Add Class
                 </Button>
               </div>

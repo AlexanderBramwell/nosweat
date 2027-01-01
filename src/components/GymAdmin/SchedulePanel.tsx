@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTenant } from '../../contexts/TenantContext';
 import { useMessage } from '../../hooks/useMessage';
 import {
@@ -29,23 +29,27 @@ const SchedulePanel: React.FC<SchedulePanelProps> = ({ startAdding = false }) =>
   const [isLoading, setIsLoading] = useState(true);
   const [draft, setDraft] = useState<ClassDraft | null>(startAdding ? emptyClassDraft() : null);
   const [isSaving, setIsSaving] = useState(false);
+  const hasLoadedRef = useRef(false);
+
+  const gymId = gym?.id ?? null;
 
   const load = useCallback(async () => {
-    if (!gym) return;
-    setIsLoading(true);
+    if (!gymId) return;
+    if (!hasLoadedRef.current) setIsLoading(true);
     try {
       const [rows, coachRows] = await Promise.all([
-        scheduleService.listClasses(gym.id),
-        scheduleService.listCoaches(gym.id).catch(() => []),
+        scheduleService.listClasses(gymId),
+        scheduleService.listCoaches(gymId).catch(() => []),
       ]);
       setClasses(rows);
       setCoaches(coachRows);
+      hasLoadedRef.current = true;
     } catch {
       showError('Could not load the class schedule.');
     } finally {
       setIsLoading(false);
     }
-  }, [gym, showError]);
+  }, [gymId, showError]);
 
   useEffect(() => {
     void load();
