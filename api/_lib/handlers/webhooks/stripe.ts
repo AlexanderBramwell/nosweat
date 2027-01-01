@@ -17,7 +17,7 @@
 //   - payment_intent.succeeded - Day pass, or a service booking when that is the type
 //   - payment_intent.payment_failed - Day pass payments
 //   - invoice.payment_failed - A membership or platform invoice failed
-//   - setup_intent.succeeded/failed   - Trial signups (card saved, not charged)
+//   - setup_intent.succeeded          - Starts a free trial (card saved, not charged)
 //   - checkout.session.completed      - Subscriptions (gym memberships + platform)
 //   - customer.subscription.updated/deleted - Subscription lifecycle changes
 //   - account.updated                 - Stripe Connect onboarding status
@@ -37,6 +37,7 @@ import { planStripeEvent, type StripeEventLike } from '../../stripeWebhookPlan.j
 import { serviceRefundCreateParams } from '../../serviceRefund.js';
 import { reverseSplitPayout, settleSplitPayout } from '../../serviceSplitTransfers.js';
 import { sendServiceBookingMail } from '../../serviceBookingMail.js';
+import { startTrial } from '../../memberTrial.js';
 import { buffer } from 'micro';
 
 // The catch-all function disables body parsing so this handler can read the
@@ -83,7 +84,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // - Day pass payments (payment_intent.succeeded/failed)
     // - Service bookings (payment_intent.succeeded with payment_type service-booking)
     // - Failed invoices (invoice.payment_failed)
-    // - Trial signups (setup_intent.succeeded/failed) - card saved but not charged
+    // - Trial signups (setup_intent.succeeded) - card saved but not charged
     // - Platform & gym subscriptions (checkout.session.completed, subscription updates)
     // - Stripe Connect onboarding status (account.updated)
     if (plan.action === 'day-pass') {
@@ -102,13 +103,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       case 'setup_intent.succeeded': {
         const setupIntent = event.data.object as Stripe.SetupIntent;
-        await handleSetupIntentSucceeded(setupIntent);
-        break;
-      }
-
-      case 'setup_intent.setup_failed': {
-        const setupIntent = event.data.object as Stripe.SetupIntent;
-        await handleSetupIntentFailed(setupIntent);
+        const trial = await startTrial(supabase, setupIntent, new Date(event.created * 1000));
+        console.log(`Setup intent ${setupIntent.id}: ${trial}`);
         break;
       }
 
@@ -312,39 +308,6 @@ async function handlePaymentIntentFailed(paymentIntent: Stripe.PaymentIntent) {
   }
 }
 
-// Trial signup completed - a SetupIntent saves the user's card without charging.
-// We activate the trial membership and mark trial_used on their profile so they
-// can't sign up for multiple free trials at the same gym.
-async function handleSetupIntentSucceeded(setupIntent: Stripe.SetupIntent) {
-  try {
-    const userId = setupIntent.metadata?.user_id;
-
-    // Update trial membership with payment method
-    await supabase
-      .from('trial_memberships')
-      .update({
-        stripe_payment_method_id: setupIntent.payment_method as string,
-        status: 'active',
-      })
-      .eq('stripe_setup_intent_id', setupIntent.id);
-
-    // Update user profile - set trial as used and membership type to trial
-    await supabase
-      .from('profiles')
-      .update({
-        trial_used: true,
-        trial_started_at: new Date().toISOString(),
-        membership_type: 'trial',
-      })
-      .eq('id', userId);
-
-    console.log(`Trial setup succeeded for user ${userId}`);
-  } catch (error) {
-    console.error('Error handling setup_intent.succeeded:', error);
-    throw error;
-  }
-}
-
 // The current period end lives on the subscription item in this Stripe API
 // version. Read the first item and return an ISO string, or null.
 function subscriptionPeriodEnd(subscription: Stripe.Subscription): string | null {
@@ -455,21 +418,6 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     console.log(`Platform subscription completed for user ${userId}, subscription ${subscriptionId}`);
   } catch (error) {
     console.error('Error handling checkout.session.completed:', error);
-    throw error;
-  }
-}
-
-async function handleSetupIntentFailed(setupIntent: Stripe.SetupIntent) {
-  try {
-    // Update trial membership status
-    await supabase
-      .from('trial_memberships')
-      .update({ status: 'cancelled' })
-      .eq('stripe_setup_intent_id', setupIntent.id);
-
-    console.log(`Trial setup failed for setup intent ${setupIntent.id}`);
-  } catch (error) {
-    console.error('Error handling setup_intent.setup_failed:', error);
     throw error;
   }
 }
