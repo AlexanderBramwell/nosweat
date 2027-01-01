@@ -18,30 +18,13 @@ import { nextTabIndex } from '../lib/modalFocus';
 import { memberCancelOption } from '../lib/serviceCancel';
 import { authFetch } from '../lib/auth';
 import type { WorkoutDB } from '../types';
-import type { GymScheduleEntry } from '../types/tenant';
+import { classesOnDate, type DatedClass } from '../lib/classSchedule';
 import styles from './Dashboard.module.scss';
 
-const DAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
-
-// Convert a 'HH:MM:SS' time string into a friendly '6:00 AM' label.
-const formatClassTime = (time: string): string => {
-  const [hourStr, minuteStr] = time.split(':');
-  const hour = Number(hourStr);
-  const minute = Number(minuteStr);
-  const period = hour >= 12 ? 'PM' : 'AM';
-  const hour12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${hour12}:${String(minute).padStart(2, '0')} ${period}`;
-};
-
-interface ClassInstance {
-  classId: string; // unique per schedule slot per date
+interface ClassInstance extends DatedClass {
   dayIndex: number;
   dayName: string;
   dateLabel: string;
-  time: string;
-  className: string;
-  maxCapacity: number;
-  classDateISO: string;
 }
 
 const Dashboard = () => {
@@ -87,39 +70,18 @@ const Dashboard = () => {
   }, []);
 
   const classInstances = useMemo<ClassInstance[]>(() => {
-    const activeSchedule = (schedule || []).filter((s: GymScheduleEntry) => s.is_active);
-    const instances: ClassInstance[] = [];
-    const today = new Date();
-
-    next7Days.forEach((date, dayIndex) => {
-      const dayOfWeek = DAY_NAMES[date.getDay()];
-      const slots = activeSchedule
-        .filter((s) => s.day_of_week === dayOfWeek)
-        .sort((a, b) => a.start_time.localeCompare(b.start_time));
-
-      slots.forEach((slot) => {
-        const [hour, minute] = slot.start_time.split(':').map(Number);
-        const classDate = new Date(date);
-        classDate.setHours(hour, minute, 0, 0);
-        const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
-
-        instances.push({
-          classId: `${slot.id}__${dateKey}`,
-          dayIndex,
-          dayName: date.toLocaleDateString('en-US', { weekday: 'long' }),
-          dateLabel:
-            date.toDateString() === today.toDateString()
-              ? 'Today'
-              : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-          time: formatClassTime(slot.start_time),
-          className: slot.class_name,
-          maxCapacity: slot.max_capacity,
-          classDateISO: classDate.toISOString(),
-        });
-      });
-    });
-
-    return instances;
+    const today = new Date().toDateString();
+    return next7Days.flatMap((date, dayIndex) =>
+      classesOnDate(schedule || [], date).map((item) => ({
+        ...item,
+        dayIndex,
+        dayName: date.toLocaleDateString('en-US', { weekday: 'long' }),
+        dateLabel:
+          date.toDateString() === today
+            ? 'Today'
+            : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      })),
+    );
   }, [schedule, next7Days]);
 
   // Group instances by day for the booking grid.
