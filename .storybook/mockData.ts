@@ -229,5 +229,5 @@ export const mockCoachService: CoachService = {
   id: 'svc-1', coachId: 'coach-1', serviceType: 'pt', isActive: true,
   hourlyRate: 45, description: '1-on-1 personal training tailored to your goals.',
   createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z',
-  coachName: 'Sam Rivera', coachEmail: 'coach@ironforge.fit',
+  coachName: 'Sam Rivera',
 };

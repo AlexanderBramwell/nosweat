@@ -83,6 +83,9 @@ run_sql -f "$root/supabase/tests/signup_books_class.sql"
 echo "Running service booking paid tests"
 run_sql -f "$root/supabase/tests/service_booking_paid.sql"
 
+echo "Running service provider name tests"
+run_sql -f "$root/supabase/tests/service_provider_names.sql"
+
 echo "Running gym deletion (DP.2)"
 run_sql -f "$root/supabase/tests/gym_deletion.sql"
 
