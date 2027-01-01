@@ -23,9 +23,7 @@
     "coach-wodeditor--new-workout",
     "coach-workoutsummarydrawer--default",
     "coach-workoutsummarydrawer--empty",
-    "coach-workoutviewdrawer--no-bookings",
     "coach-workoutviewdrawer--read-only",
-    "coach-workoutviewdrawer--with-bookings",
     "common-animatedsection--fade-in-up",
     "common-animatedsection--staggered",
     "common-button--all-variants",
@@ -154,7 +152,8 @@
     "sections-memberships--default",
     "sections-programs--default",
     "sections-stats--default",
-    "sections-wod--default"
+    "sections-wod--default",
+    "sections-wod--with-workout"
   ],
   "viewport": {
     "width": 1280,
