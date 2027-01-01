@@ -16,4 +16,4 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Members: Story = { args: { title: 'Manage Members', fixedRoleFilter: 'member' } };
-export const Staff: Story = { args: { title: 'Manage Staff', fixedRoleFilter: ['staff', 'coach'] } };
+export const Staff: Story = { args: { title: 'Manage Staff', fixedRoleFilter: ['staff', 'coach', 'admin'] } };

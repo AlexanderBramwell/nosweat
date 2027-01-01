@@ -90,9 +90,9 @@ export const UserManagement: React.FC<UserManagementProps> = ({
       setUsers(allUsers);
 
       // Load services for all coaches
-      const coaches = allUsers.filter(u => u.role === 'coach');
-      for (const coach of coaches) {
-        loadCoachServices(coach.id);
+      const providers = allUsers.filter(u => u.role === 'coach' || u.role === 'admin');
+      for (const provider of providers) {
+        loadCoachServices(provider.id);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load users');
@@ -269,6 +269,33 @@ export const UserManagement: React.FC<UserManagementProps> = ({
   };
 
   const ALL_SERVICE_TYPES: ServiceType[] = ['pt', 'specialty_class', 'sports_massage', 'nutrition', 'physio'];
+
+  const canOfferServices = (role: string) => role === 'coach' || role === 'admin';
+
+  const serviceFor = (coachId: string, serviceType: ServiceType): CoachService | undefined =>
+    (coachServices[coachId] || []).find(service => service.serviceType === serviceType);
+
+  const handleSaveServiceDetails = async (
+    coachId: string,
+    serviceType: ServiceType,
+    hourlyRate: string,
+    description: string,
+  ) => {
+    const current = serviceFor(coachId, serviceType);
+    if (!current) return;
+    try {
+      const rate = hourlyRate.trim() === '' ? null : Number(hourlyRate);
+      if (rate !== null && (!Number.isFinite(rate) || rate < 0)) {
+        throw new Error('Enter a valid hourly rate.');
+      }
+      if (rate !== null) await coachServicesService.updateServiceRate(current.id, rate);
+      await coachServicesService.updateServiceDescription(current.id, description);
+      const services = await coachServicesService.getCoachServices(coachId);
+      setCoachServices(prev => ({ ...prev, [coachId]: services }));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Failed to save service details');
+    }
+  };
 
   // Only admins can access user management
   if (!permissions.canManageUsers) {
@@ -477,7 +504,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                 </div>
 
                 {/* Coach Active Services Display */}
-                {user.role === 'coach' && getActiveServices(user.id).length > 0 && (
+                {canOfferServices(user.role) && getActiveServices(user.id).length > 0 && (
                   <div className={styles.activeServices}>
                     {getActiveServices(user.id).map(serviceType => (
                       <span key={serviceType} className={styles.serviceBadge}>
@@ -488,7 +515,7 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                 )}
 
                 {/* Coach Services Button */}
-                {user.role === 'coach' && (
+                {canOfferServices(user.role) && (
                   <div className={styles.servicesButtonWrapper}>
                     <Button
                       variant="primary"
@@ -581,10 +608,46 @@ export const UserManagement: React.FC<UserManagementProps> = ({
                 <div className={styles.servicesList}>
                   {ALL_SERVICE_TYPES.map(serviceType => {
                     const isActive = isServiceActive(servicesModalCoach.id, serviceType);
+                    const current = serviceFor(servicesModalCoach.id, serviceType);
                     return (
                       <div key={serviceType} className={styles.serviceItem}>
                         <div className={styles.serviceInfo}>
                           <span id={`service-${servicesModalCoach.id}-${serviceType}`} className={styles.serviceLabel}>{SERVICE_LABELS[serviceType]}</span>
+                          {isActive && current && (
+                            <div className={styles.serviceDetails}>
+                              <label className={styles.serviceDetailLabel} htmlFor={`rate-${current.id}`}>
+                                Hourly rate (£)
+                              </label>
+                              <input
+                                id={`rate-${current.id}`}
+                                className={styles.serviceDetailInput}
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                defaultValue={current.hourlyRate ?? ''}
+                              />
+                              <label className={styles.serviceDetailLabel} htmlFor={`description-${current.id}`}>
+                                Description
+                              </label>
+                              <textarea
+                                id={`description-${current.id}`}
+                                className={styles.serviceDetailInput}
+                                rows={2}
+                                defaultValue={current.description ?? ''}
+                              />
+                              <Button
+                                variant="secondary"
+                                size="compact"
+                                onClick={() => {
+                                  const rate = (document.getElementById(`rate-${current.id}`) as HTMLInputElement | null)?.value || '';
+                                  const description = (document.getElementById(`description-${current.id}`) as HTMLTextAreaElement | null)?.value || '';
+                                  void handleSaveServiceDetails(servicesModalCoach.id, serviceType, rate, description);
+                                }}
+                              >
+                                Save price and description
+                              </Button>
+                            </div>
+                          )}
                         </div>
                         <button
                           type="button"

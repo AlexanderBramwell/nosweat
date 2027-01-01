@@ -543,9 +543,31 @@
   margin-bottom: 1.5rem;
 }
 
+.serviceDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.serviceDetailLabel {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.serviceDetailInput {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius, 8px);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-light);
+  font: inherit;
+}
+
 .serviceItem {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 1rem 1.25rem;
   background: rgba(255, 255, 255, 0.05);
