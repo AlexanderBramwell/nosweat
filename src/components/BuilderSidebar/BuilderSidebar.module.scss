@@ -259,8 +259,11 @@ $chrome-accent: #2563eb;
     min-width: 0;
   }
 
+  // The open panel fills the screen, so its close button sits inside it.
   .builderPanelEdgeToggle {
-    right: -36px;
+    top: 0.5rem;
+    right: 0.5rem;
+    transform: none;
     width: 32px;
     height: 32px;
 
