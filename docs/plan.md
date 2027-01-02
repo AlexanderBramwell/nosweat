@@ -90,3 +90,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-02: First walk through the preview as every role. On a phone the site builder covered the owner's dashboard and could not be closed. It now starts closed on phones, with a close button on the panel.
 - 2027-01-02: Cancelling a class asks first, because one tap on "Booked ×" used to cancel it.
 - 2027-01-02: A mistyped address goes to the homepage of the gym, or of NoSweat, instead of an empty page.
+- 2027-01-02: The site builder says "Colour", not "Color".
