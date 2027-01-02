@@ -145,6 +145,7 @@ function PasswordRecoveryRedirect() {
 // ------------------------------------------------------------------
 function GymShell() {
   const { isLoading, error, gym, tenantSlug } = useTenant();
+  const gymPath = useGymPath();
   const { logout } = useAuth();
   const [showSessionWarning, setShowSessionWarning] = useState(false);
 
@@ -276,6 +277,8 @@ function GymShell() {
                       </ProtectedRoute>
                     }
                   />
+                  {/* An address that does not exist goes to this gym's homepage. */}
+                  <Route path="*" element={<Navigate to={gymPath('/')} replace />} />
                 </Routes>
                 </Suspense>
               </Layout>
@@ -345,6 +348,8 @@ function PlatformShell() {
         {DevTestReset ? (
           <Route path="/test-reset" element={<DevTestReset />} />
         ) : null}
+        {/* An address that does not exist goes to the homepage. */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       </Suspense>
     </PlatformLayout>
