@@ -87,3 +87,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: The day pass confirmation shows the amount paid, not a fixed £10.
 - 2027-01-01: Creating an account while buying a day pass asks for a name and joins the gym, and the class list names every visitor. Needs migration 115.
 - 2027-01-01: If a paid day pass, membership or platform subscription is not saved, the webhook reports an error and Stripe tries again. Retries never save anything twice.
+- 2027-01-02: First walk through the preview as every role. On a phone the site builder covered the owner's dashboard and could not be closed. It now starts closed on phones, with a close button on the panel.

@@ -17,7 +17,9 @@ interface BuilderSidebarProps {
 
 const BuilderSidebar: React.FC<BuilderSidebarProps> = ({ onDraftChange, onDirtyChange, onNavigatePage, activePage, viewAsRole = 'admin' }) => {
   const [panelOpen, setPanelOpen] = useState(
-    () => localStorage.getItem('builder-panel') !== 'collapsed'
+    // On a phone the panel covers the whole page, so it waits to be opened.
+    () => !window.matchMedia('(max-width: 768px)').matches
+      && localStorage.getItem('builder-panel') !== 'collapsed'
   );
   const navigate = useNavigate();
   const location = useLocation();
