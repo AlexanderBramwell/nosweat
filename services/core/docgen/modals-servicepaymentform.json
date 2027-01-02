@@ -1,0 +1,247 @@
+{
+  "components": {
+    "modals-servicepaymentform": {
+      "id": "modals-servicepaymentform",
+      "path": "./src/components/ServicePaymentForm/ServicePaymentForm.stories.tsx",
+      "name": "ServicePaymentForm",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ServicePaymentForm",
+        "exportName": "ServicePaymentForm",
+        "filePath": "src/components/ServicePaymentForm/ServicePaymentForm.tsx",
+        "props": {
+          "clientSecret": {
+            "name": "clientSecret",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "paymentIntentId": {
+            "name": "paymentIntentId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "bookingDetails": {
+            "name": "bookingDetails",
+            "required": true,
+            "type": {
+              "name": "BookingDetails"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "amount": {
+            "name": "amount",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "onSuccess": {
+            "name": "onSuccess",
+            "required": true,
+            "type": {
+              "name": "(paymentIntentId: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "onError": {
+            "name": "onError",
+            "required": true,
+            "type": {
+              "name": "(error: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServicePaymentFormProps",
+              "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServicePaymentFormProps",
+                "fileName": "src/components/ServicePaymentForm/ServicePaymentForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "clientSecret": {
+          "name": "clientSecret",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "paymentIntentId": {
+          "name": "paymentIntentId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "bookingDetails": {
+          "name": "bookingDetails",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "BookingDetails"
+          },
+          "table": {
+            "type": {
+              "summary": "BookingDetails"
+            }
+          }
+        },
+        "amount": {
+          "name": "amount",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onSuccess": {
+          "name": "onSuccess",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(paymentIntentId: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(paymentIntentId: string) => void"
+            }
+          }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(error: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: string) => void"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

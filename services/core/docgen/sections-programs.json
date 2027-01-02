@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-programs": {
+      "id": "sections-programs",
+      "path": "./src/components/sections/Programs/Programs.stories.tsx",
+      "name": "Programs",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Programs",
+        "exportName": "default",
+        "filePath": "src/components/sections/Programs/Programs.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

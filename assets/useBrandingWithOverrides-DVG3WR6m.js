@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./react-zAC5UQ6u.js";import{o as n,r}from"./TenantContext-CSV8cNGW.js";import{n as i,t as a}from"./BrandingOverrideContext-B97Q6lxM.js";function o(){let{branding:e}=n(),t=i();return s.useMemo(()=>t?{...e,...t}:e,[e,t])}var s;function c(){return(c=e((()=>{s=t(),r(),a()})))()}export{o as n,c as t};

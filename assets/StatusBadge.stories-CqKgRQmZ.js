@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{n,t as r}from"./StatusBadge-BDiJKsXB.js";var i,a,o,s,c,l,u,d;function f(){return(f=e((()=>{n(),i=t(),a={title:`Common/StatusBadge`,component:r,argTypes:{variant:{control:`inline-radio`,options:[`default`,`warning`,`success`,`error`]},label:{control:`text`}},args:{label:`Active`,variant:`success`}},o={},s={args:{label:`Pending DNS`,variant:`warning`}},c={args:{label:`Failed`,variant:`error`}},l={args:{label:`Draft`,variant:`default`}},u={render:()=>i.jsxs(`div`,{style:{display:`flex`,gap:`0.5rem`,flexWrap:`wrap`},children:[i.jsx(r,{label:`Active`,variant:`success`}),i.jsx(r,{label:`Pending DNS`,variant:`warning`}),i.jsx(r,{label:`Failed`,variant:`error`}),i.jsx(r,{label:`Not Configured`,variant:`default`})]})},d=[`Success`,`Warning`,`ErrorState`,`Default`,`AllVariants`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{}`,...o.parameters?.docs?.source}}},s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`{ args: { label: 'Pending DNS', variant: 'warning' } }`,...s.parameters?.docs?.source}}},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{ args: { label: 'Failed', variant: 'error' } }`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{ args: { label: 'Draft', variant: 'default' } }`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
+  render: () => (
+    <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+      <StatusBadge label="Active" variant="success" />
+      <StatusBadge label="Pending DNS" variant="warning" />
+      <StatusBadge label="Failed" variant="error" />
+      <StatusBadge label="Not Configured" variant="default" />
+    </div>
+  ),
+}`,...u.parameters?.docs?.source}}}})))()}f();export{u as AllVariants,l as Default,c as ErrorState,o as Success,s as Warning,d as __namedExportsOrder,a as default};

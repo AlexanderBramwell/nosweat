@@ -1,0 +1,130 @@
+{
+  "components": {
+    "modals-programmodal": {
+      "id": "modals-programmodal",
+      "name": "ProgramModal",
+      "path": "./src/components/ProgramModal/ProgramModal.stories.tsx",
+      "import": "import ProgramModal from './ProgramModal';",
+      "stories": {
+        "modals-programmodal--group-classes": {
+          "id": "modals-programmodal--group-classes",
+          "name": "Group Classes",
+          "snippet": "const GroupClasses = () => (\n  <ProgramModal isOpen onClose={() => {}} programId=\"prog-1\" />\n);",
+          "template": [
+            "const GroupClasses = () => (\n  <ProgramModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "programId",
+              "text": " programId=\"prog-1\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "programId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "modals-programmodal--fundamentals": {
+          "id": "modals-programmodal--fundamentals",
+          "name": "Fundamentals",
+          "snippet": "const Fundamentals = () => (\n  <ProgramModal isOpen onClose={() => {}} programId=\"prog-2\" />\n);",
+          "template": [
+            "const Fundamentals = () => (\n  <ProgramModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "programId",
+              "text": " programId=\"prog-2\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "programId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "modals-programmodal--competitor": {
+          "id": "modals-programmodal--competitor",
+          "name": "Competitor",
+          "snippet": "const Competitor = () => (\n  <ProgramModal isOpen onClose={() => {}} programId=\"prog-3\" />\n);",
+          "template": [
+            "const Competitor = () => (\n  <ProgramModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "programId",
+              "text": " programId=\"prog-3\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "programId"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

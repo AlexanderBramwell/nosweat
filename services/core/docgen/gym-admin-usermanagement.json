@@ -1,0 +1,163 @@
+{
+  "components": {
+    "gym-admin-usermanagement": {
+      "id": "gym-admin-usermanagement",
+      "path": "./src/components/UserManagement/UserManagement.stories.tsx",
+      "name": "UserManagement",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "UserManagement",
+        "exportName": "UserManagement",
+        "filePath": "src/components/UserManagement/UserManagement.tsx",
+        "props": {
+          "fixedRoleFilter": {
+            "name": "fixedRoleFilter",
+            "required": false,
+            "type": {
+              "name": "\"admin\" | \"coach\" | \"member\" | \"staff\" | (\"admin\" | \"coach\" | \"member\" | \"staff\")[] | undefined"
+            },
+            "description": "Fixed role filter - when set, only shows users of this role. Use array for multiple roles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "UserManagementProps",
+              "fileName": "src/components/UserManagement/UserManagement.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UserManagementProps",
+                "fileName": "src/components/UserManagement/UserManagement.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Custom title for the header",
+            "defaultValue": {
+              "value": "'User Management'"
+            },
+            "parent": {
+              "name": "UserManagementProps",
+              "fileName": "src/components/UserManagement/UserManagement.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UserManagementProps",
+                "fileName": "src/components/UserManagement/UserManagement.tsx"
+              }
+            ]
+          },
+          "hideInvite": {
+            "name": "hideInvite",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hide the invite user button",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "UserManagementProps",
+              "fileName": "src/components/UserManagement/UserManagement.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UserManagementProps",
+                "fileName": "src/components/UserManagement/UserManagement.tsx"
+              }
+            ]
+          },
+          "openInvite": {
+            "name": "openInvite",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Open the invite form as soon as this list is shown",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "UserManagementProps",
+              "fileName": "src/components/UserManagement/UserManagement.tsx"
+            },
+            "declarations": [
+              {
+                "name": "UserManagementProps",
+                "fileName": "src/components/UserManagement/UserManagement.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fixedRoleFilter": {
+          "name": "fixedRoleFilter",
+          "description": "Fixed role filter - when set, only shows users of this role. Use array for multiple roles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"admin\" | \"coach\" | \"member\" | \"staff\" | (\"admin\" | \"coach\" | \"member\" | \"staff\")[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"admin\" | \"coach\" | \"member\" | \"staff\" | (\"admin\" | \"coach\" | \"member\" | \"staff\")[] | undefined"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Custom title for the header",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'User Management'"
+            }
+          }
+        },
+        "hideInvite": {
+          "name": "hideInvite",
+          "description": "Hide the invite user button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "openInvite": {
+          "name": "openInvite",
+          "description": "Open the invite form as soon as this list is shown",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

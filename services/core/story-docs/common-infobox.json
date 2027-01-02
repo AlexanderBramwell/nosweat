@@ -1,0 +1,133 @@
+{
+  "components": {
+    "common-infobox": {
+      "id": "common-infobox",
+      "name": "InfoBox",
+      "path": "./src/components/common/InfoBox/InfoBox.stories.tsx",
+      "import": "import InfoBox from './InfoBox';",
+      "stories": {
+        "common-infobox--accent": {
+          "id": "common-infobox--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => (\n  <InfoBox title=\"How it works\" variant=\"accent\">\n    Point your domain at your gym site - we handle SSL and verification automatically.\n  </InfoBox>\n);",
+          "template": [
+            "const Accent = () => (\n  <InfoBox",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"How it works\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"accent\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Point your domain at your gym site - we handle SSL and verification automatically.",
+              "space": "\n    "
+            },
+            "\n  </InfoBox>\n);"
+          ]
+        },
+        "common-infobox--default": {
+          "id": "common-infobox--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <InfoBox title=\"Note\" variant=\"default\">\n    Point your domain at your gym site - we handle SSL and verification automatically.\n  </InfoBox>\n);",
+          "template": [
+            "const Default = () => (\n  <InfoBox",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Note\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Point your domain at your gym site - we handle SSL and verification automatically.",
+              "space": "\n    "
+            },
+            "\n  </InfoBox>\n);"
+          ]
+        },
+        "common-infobox--no-title": {
+          "id": "common-infobox--no-title",
+          "name": "No Title",
+          "snippet": "const NoTitle = () => (\n  <InfoBox title={undefined} variant=\"accent\">\n    Point your domain at your gym site - we handle SSL and verification automatically.\n  </InfoBox>\n);",
+          "template": [
+            "const NoTitle = () => (\n  <InfoBox",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"accent\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Point your domain at your gym site - we handle SSL and verification automatically.",
+              "space": "\n    "
+            },
+            "\n  </InfoBox>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

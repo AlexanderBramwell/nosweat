@@ -1,0 +1,38 @@
+{
+  "components": {
+    "gym-admin-lockedfeatureoverlay": {
+      "id": "gym-admin-lockedfeatureoverlay",
+      "name": "LockedFeatureOverlay",
+      "path": "./src/components/GymAdmin/LockedFeatureOverlay.stories.tsx",
+      "import": "import LockedFeatureOverlay from './LockedFeatureOverlay';",
+      "stories": {
+        "gym-admin-lockedfeatureoverlay--default": {
+          "id": "gym-admin-lockedfeatureoverlay--default",
+          "name": "Default",
+          "snippet": "const Default = () => <LockedFeatureOverlay feature=\"day_passes\" />;",
+          "template": [
+            "const Default = () => <LockedFeatureOverlay",
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": " feature=\"day_passes\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "feature"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,155 @@
+{
+  "components": {
+    "coach-wodeditor": {
+      "id": "coach-wodeditor",
+      "path": "./src/components/WODEditor/WODEditorEnhanced.stories.tsx",
+      "name": "WODEditorEnhanced",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WODEditorEnhanced",
+        "exportName": "WODEditorEnhanced",
+        "filePath": "src/components/WODEditor/WODEditorEnhanced.tsx",
+        "props": {
+          "initialData": {
+            "name": "initialData",
+            "required": false,
+            "type": {
+              "name": "Partial<WorkoutFormData>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WODEditorEnhancedProps",
+              "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WODEditorEnhancedProps",
+                "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+              }
+            ]
+          },
+          "onSave": {
+            "name": "onSave",
+            "required": true,
+            "type": {
+              "name": "(data: WorkoutFormData) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WODEditorEnhancedProps",
+              "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WODEditorEnhancedProps",
+                "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+              }
+            ]
+          },
+          "onCancel": {
+            "name": "onCancel",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WODEditorEnhancedProps",
+              "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WODEditorEnhancedProps",
+                "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+              }
+            ]
+          },
+          "isEditing": {
+            "name": "isEditing",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WODEditorEnhancedProps",
+              "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WODEditorEnhancedProps",
+                "fileName": "src/components/WODEditor/WODEditorEnhanced.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "initialData": {
+          "name": "initialData",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<WorkoutFormData>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<WorkoutFormData>"
+            }
+          }
+        },
+        "onSave": {
+          "name": "onSave",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(data: WorkoutFormData) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: WorkoutFormData) => void"
+            }
+          }
+        },
+        "onCancel": {
+          "name": "onCancel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "isEditing": {
+          "name": "isEditing",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "components": {
+    "common-durationinput": {
+      "id": "common-durationinput",
+      "name": "DurationInput",
+      "path": "./src/components/common/DurationInput/DurationInput.stories.tsx",
+      "import": "import DurationInput from './DurationInput';",
+      "stories": {
+        "common-durationinput--default": {
+          "id": "common-durationinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Interactive\n  value=\"20 min\"\n  placeholder=\"0\"\n  min={0}\n  max={999}\n  onChange={() => {}}\n/>;",
+          "template": [
+            "const Default = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"20 min\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n  min={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n  max={999}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "placeholder",
+                "min",
+                "max",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

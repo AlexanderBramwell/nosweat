@@ -1,0 +1,173 @@
+{
+  "components": {
+    "common-container": {
+      "id": "common-container",
+      "name": "Container",
+      "path": "./src/components/common/Container/Container.stories.tsx",
+      "import": "import Container from './Container';",
+      "stories": {
+        "common-container--standard": {
+          "id": "common-container--standard",
+          "name": "Standard",
+          "snippet": "const Standard = () => (\n  <Container size=\"contentStandard\" as=\"div\">\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>\n  </Container>\n);",
+          "template": [
+            "const Standard = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"contentStandard\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        },
+        "common-container--narrow": {
+          "id": "common-container--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <Container size=\"contentNarrow\" as=\"div\">\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>\n  </Container>\n);",
+          "template": [
+            "const Narrow = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"contentNarrow\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        },
+        "common-container--wide": {
+          "id": "common-container--wide",
+          "name": "Wide",
+          "snippet": "const Wide = () => (\n  <Container size=\"contentWide\" as=\"div\">\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>\n  </Container>\n);",
+          "template": [
+            "const Wide = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"contentWide\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        },
+        "common-container--full": {
+          "id": "common-container--full",
+          "name": "Full",
+          "snippet": "const Full = () => (\n  <Container size=\"contentFull\" as=\"div\">\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>\n  </Container>\n);",
+          "template": [
+            "const Full = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"contentFull\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ background: 'rgba(var(--color-accent-rgb), 0.12)', padding: '1rem', borderRadius: 'var(--border-radius)' }}>\n      Container content sits inside a max-width wrapper. Resize the canvas to see it respond.\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

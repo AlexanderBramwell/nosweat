@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-wod": {
+      "id": "sections-wod",
+      "path": "./src/components/sections/WOD/WOD.stories.tsx",
+      "name": "WOD",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WOD",
+        "exportName": "default",
+        "filePath": "src/components/sections/WOD/WOD.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

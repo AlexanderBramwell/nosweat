@@ -1,0 +1,47 @@
+{
+  "components": {
+    "common-trialbanner": {
+      "id": "common-trialbanner",
+      "name": "TrialBanner",
+      "path": "./src/components/common/TrialBanner.stories.tsx",
+      "import": "import TrialBanner from './TrialBanner';",
+      "stories": {
+        "common-trialbanner--active-trial": {
+          "id": "common-trialbanner--active-trial",
+          "name": "Active Trial",
+          "snippet": "const ActiveTrial = () => <TrialBanner />;",
+          "template": [
+            "const ActiveTrial = () => <TrialBanner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-trialbanner--expired-trial": {
+          "id": "common-trialbanner--expired-trial",
+          "name": "Expired Trial",
+          "snippet": "const ExpiredTrial = () => <TrialBanner />;",
+          "template": [
+            "const ExpiredTrial = () => <TrialBanner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

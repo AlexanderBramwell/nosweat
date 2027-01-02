@@ -1,0 +1,126 @@
+{
+  "components": {
+    "common-sectionnav": {
+      "id": "common-sectionnav",
+      "name": "SectionNav",
+      "path": "./src/components/common/SectionNav/SectionNav.stories.tsx",
+      "import": "import SectionNav from './SectionNav';",
+      "stories": {
+        "common-sectionnav--inline": {
+          "id": "common-sectionnav--inline",
+          "name": "Inline",
+          "snippet": "const Inline = () => <Interactive\n  items={[\n    { id: 'overview', label: 'Overview', done: true },\n    { id: 'branding', label: 'Branding', done: true },\n    { id: 'schedule', label: 'Schedule', done: false },\n    { id: 'payments', label: 'Payments', done: false },\n  ]}\n  activeId=\"schedule\"\n  title=\"Setup\"\n  variant=\"inline\"\n  onSelect={() => {}}\n  meta=\"2 of 4 done\"\n/>;",
+          "template": [
+            "const Inline = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n    { id: 'overview', label: 'Overview', done: true },\n    { id: 'branding', label: 'Branding', done: true },\n    { id: 'schedule', label: 'Schedule', done: false },\n    { id: 'payments', label: 'Payments', done: false },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeId",
+              "text": "\n  activeId=\"schedule\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Setup\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"inline\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n  onSelect={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "meta",
+              "text": "\n  meta=\"2 of 4 done\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "activeId",
+                "title",
+                "variant",
+                "onSelect",
+                "meta"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "common-sectionnav--floating": {
+          "id": "common-sectionnav--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => <Interactive\n  items={[\n    { id: 'overview', label: 'Overview', done: true },\n    { id: 'branding', label: 'Branding', done: true },\n    { id: 'schedule', label: 'Schedule', done: false },\n    { id: 'payments', label: 'Payments', done: false },\n  ]}\n  activeId=\"schedule\"\n  title=\"Setup\"\n  variant=\"floating\"\n  onSelect={() => {}}\n/>;",
+          "template": [
+            "const Floating = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n  items={[\n    { id: 'overview', label: 'Overview', done: true },\n    { id: 'branding', label: 'Branding', done: true },\n    { id: 'schedule', label: 'Schedule', done: false },\n    { id: 'payments', label: 'Payments', done: false },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeId",
+              "text": "\n  activeId=\"schedule\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Setup\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"floating\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": "\n  onSelect={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "activeId",
+                "title",
+                "variant",
+                "onSelect"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

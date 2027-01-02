@@ -1,0 +1,45 @@
+{
+  "components": {
+    "modals-trialmodal": {
+      "id": "modals-trialmodal",
+      "name": "TrialModal",
+      "path": "./src/components/TrialModal/TrialModal.stories.tsx",
+      "import": "import TrialModal from './TrialModal';",
+      "stories": {
+        "modals-trialmodal--default": {
+          "id": "modals-trialmodal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TrialModal isOpen onClose={() => {}} />;",
+          "template": [
+            "const Default = () => <TrialModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

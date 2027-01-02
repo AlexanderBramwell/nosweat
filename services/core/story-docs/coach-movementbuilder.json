@@ -1,0 +1,45 @@
+{
+  "components": {
+    "coach-movementbuilder": {
+      "id": "coach-movementbuilder",
+      "name": "MovementBuilder",
+      "path": "./src/components/WODEditor/MovementBuilder.stories.tsx",
+      "import": "import { MovementBuilder } from './MovementBuilder';",
+      "stories": {
+        "coach-movementbuilder--default": {
+          "id": "coach-movementbuilder--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MovementBuilder section=\"metcon\" onAddMovement={() => {}} />\n);",
+          "template": [
+            "const Default = () => (\n  <MovementBuilder",
+            {
+              "kind": "attr",
+              "arg": "section",
+              "text": " section=\"metcon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAddMovement",
+              "text": " onAddMovement={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "section",
+                "onAddMovement"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

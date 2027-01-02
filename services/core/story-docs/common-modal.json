@@ -1,0 +1,161 @@
+{
+  "components": {
+    "common-modal": {
+      "id": "common-modal",
+      "name": "Modal",
+      "path": "./src/components/common/Modal/Modal.stories.tsx",
+      "import": "import Button from '../Button/Button';\nimport Modal from './Modal';",
+      "stories": {
+        "common-modal--default": {
+          "id": "common-modal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Interactive size=\"default\" isOpen onClose={() => {}}>{null}</Interactive>;",
+          "template": [
+            "const Default = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "isOpen",
+                "onClose",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "{null}"
+            },
+            "</Interactive>;"
+          ]
+        },
+        "common-modal--compact": {
+          "id": "common-modal--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => <Modal size=\"compact\" isOpen onClose={() => {}}><DemoBody /></Modal>;",
+          "template": [
+            "const Compact = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"compact\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClose",
+                "size",
+                "isOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onClose={() => {}}><DemoBody /></Modal>;"
+          ]
+        },
+        "common-modal--wide": {
+          "id": "common-modal--wide",
+          "name": "Wide",
+          "snippet": "const Wide = () => <Modal size=\"wide\" isOpen onClose={() => {}}><DemoBody /></Modal>;",
+          "template": [
+            "const Wide = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"wide\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClose",
+                "size",
+                "isOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onClose={() => {}}><DemoBody /></Modal>;"
+          ]
+        },
+        "common-modal--fullscreen": {
+          "id": "common-modal--fullscreen",
+          "name": "Fullscreen",
+          "snippet": "const Fullscreen = () => <Modal size=\"fullscreen\" isOpen onClose={() => {}}><DemoBody /></Modal>;",
+          "template": [
+            "const Fullscreen = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"fullscreen\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onClose",
+                "size",
+                "isOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onClose={() => {}}><DemoBody /></Modal>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

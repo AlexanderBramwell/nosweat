@@ -1,0 +1,109 @@
+{
+  "components": {
+    "common-glassdivider": {
+      "id": "common-glassdivider",
+      "name": "GlassDivider",
+      "path": "./src/components/common/GlassDivider/GlassDivider.stories.tsx",
+      "import": "import GlassDivider from './GlassDivider';",
+      "stories": {
+        "common-glassdivider--gradient": {
+          "id": "common-glassdivider--gradient",
+          "name": "Gradient",
+          "snippet": "const Gradient = () => <GlassDivider gradient glow={false} />;",
+          "template": [
+            "const Gradient = () => <GlassDivider",
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": " glow={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gradient",
+                "glow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-glassdivider--glowing": {
+          "id": "common-glassdivider--glowing",
+          "name": "Glowing",
+          "snippet": "const Glowing = () => <GlassDivider gradient glow />;",
+          "template": [
+            "const Glowing = () => <GlassDivider",
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": " glow",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gradient",
+                "glow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-glassdivider--plain": {
+          "id": "common-glassdivider--plain",
+          "name": "Plain",
+          "snippet": "const Plain = () => <GlassDivider gradient={false} glow={false} />;",
+          "template": [
+            "const Plain = () => <GlassDivider",
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": " glow={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gradient",
+                "glow"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

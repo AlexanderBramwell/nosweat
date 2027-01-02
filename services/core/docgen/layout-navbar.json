@@ -1,0 +1,17 @@
+{
+  "components": {
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "path": "./src/components/Navbar.stories.tsx",
+      "name": "Navbar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Navbar",
+        "exportName": "default",
+        "filePath": "src/components/Navbar.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

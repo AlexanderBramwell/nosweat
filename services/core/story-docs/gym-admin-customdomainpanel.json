@@ -1,0 +1,151 @@
+{
+  "components": {
+    "gym-admin-customdomainpanel": {
+      "id": "gym-admin-customdomainpanel",
+      "name": "CustomDomainPanel",
+      "path": "./src/components/GymAdmin/CustomDomainPanel.stories.tsx",
+      "import": "import CustomDomainPanel from './CustomDomainPanel';",
+      "stories": {
+        "gym-admin-customdomainpanel--domain-verified": {
+          "id": "gym-admin-customdomainpanel--domain-verified",
+          "name": "Domain Verified",
+          "snippet": "const DomainVerified = () => <Wrapper\n  gymName=\"Iron Forge Fitness\"\n  slug=\"iron-forge\"\n  onNameChange={() => {}}\n  onSlugChange={() => {}}\n/>;",
+          "template": [
+            "const DomainVerified = () => <Wrapper",
+            {
+              "kind": "attr",
+              "arg": "gymName",
+              "text": "\n  gymName=\"Iron Forge Fitness\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "slug",
+              "text": "\n  slug=\"iron-forge\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNameChange",
+              "text": "\n  onNameChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSlugChange",
+              "text": "\n  onSlugChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gymName",
+                "slug",
+                "onNameChange",
+                "onSlugChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "gym-admin-customdomainpanel--not-configured": {
+          "id": "gym-admin-customdomainpanel--not-configured",
+          "name": "Not Configured",
+          "snippet": "const NotConfigured = () => <Wrapper\n  gymName=\"Iron Forge Fitness\"\n  slug=\"iron-forge\"\n  onNameChange={() => {}}\n  onSlugChange={() => {}}\n/>;",
+          "template": [
+            "const NotConfigured = () => <Wrapper",
+            {
+              "kind": "attr",
+              "arg": "gymName",
+              "text": "\n  gymName=\"Iron Forge Fitness\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "slug",
+              "text": "\n  slug=\"iron-forge\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNameChange",
+              "text": "\n  onNameChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSlugChange",
+              "text": "\n  onSlugChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gymName",
+                "slug",
+                "onNameChange",
+                "onSlugChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "gym-admin-customdomainpanel--pending-dns": {
+          "id": "gym-admin-customdomainpanel--pending-dns",
+          "name": "Pending Dns",
+          "snippet": "const PendingDns = () => <Wrapper\n  gymName=\"Iron Forge Fitness\"\n  slug=\"iron-forge\"\n  onNameChange={() => {}}\n  onSlugChange={() => {}}\n/>;",
+          "template": [
+            "const PendingDns = () => <Wrapper",
+            {
+              "kind": "attr",
+              "arg": "gymName",
+              "text": "\n  gymName=\"Iron Forge Fitness\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "slug",
+              "text": "\n  slug=\"iron-forge\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNameChange",
+              "text": "\n  onNameChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSlugChange",
+              "text": "\n  onSlugChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gymName",
+                "slug",
+                "onNameChange",
+                "onSlugChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

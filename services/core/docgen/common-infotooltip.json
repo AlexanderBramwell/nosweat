@@ -1,0 +1,88 @@
+{
+  "components": {
+    "common-infotooltip": {
+      "id": "common-infotooltip",
+      "path": "./src/components/common/InfoTooltip/InfoTooltip.stories.tsx",
+      "name": "InfoTooltip",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InfoTooltip",
+        "exportName": "InfoTooltip",
+        "filePath": "src/components/common/InfoTooltip/InfoTooltip.tsx",
+        "props": {
+          "content": {
+            "name": "content",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoTooltipProps",
+              "fileName": "src/components/common/InfoTooltip/InfoTooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoTooltipProps",
+                "fileName": "src/components/common/InfoTooltip/InfoTooltip.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "InfoTooltipProps",
+              "fileName": "src/components/common/InfoTooltip/InfoTooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoTooltipProps",
+                "fileName": "src/components/common/InfoTooltip/InfoTooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "content": {
+          "name": "content",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

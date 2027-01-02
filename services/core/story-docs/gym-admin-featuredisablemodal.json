@@ -1,0 +1,195 @@
+{
+  "components": {
+    "gym-admin-featuredisablemodal": {
+      "id": "gym-admin-featuredisablemodal",
+      "name": "FeatureDisableModal",
+      "path": "./src/components/GymAdmin/FeatureDisableModal.stories.tsx",
+      "import": "import FeatureDisableModal from './FeatureDisableModal';\nimport { getFeatureDefinition } from '../../config/features';",
+      "stories": {
+        "gym-admin-featuredisablemodal--with-dependents": {
+          "id": "gym-admin-featuredisablemodal--with-dependents",
+          "name": "With Dependents",
+          "snippet": "const WithDependents = () => (\n  <FeatureDisableModal\n    isOpen\n    onClose={() => {}}\n    onConfirm={() => {}}\n    feature={getFeatureDefinition('class_booking')}\n    dependentFeatures={[dayPasses]}\n    isLoading={false}\n  />\n);",
+          "template": [
+            "const WithDependents = () => (\n  <FeatureDisableModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": "\n    feature={getFeatureDefinition('class_booking')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependentFeatures",
+              "text": "\n    dependentFeatures={[dayPasses]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "onConfirm",
+                "feature",
+                "dependentFeatures",
+                "isLoading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `dayPasses` could not be resolved statically."
+        },
+        "gym-admin-featuredisablemodal--no-dependents": {
+          "id": "gym-admin-featuredisablemodal--no-dependents",
+          "name": "No Dependents",
+          "snippet": "const NoDependents = () => (\n  <FeatureDisableModal\n    isOpen\n    onClose={() => {}}\n    onConfirm={() => {}}\n    feature={getFeatureDefinition('day_passes')}\n    dependentFeatures={[]}\n    isLoading={false}\n  />\n);",
+          "template": [
+            "const NoDependents = () => (\n  <FeatureDisableModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": "\n    feature={getFeatureDefinition('day_passes')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependentFeatures",
+              "text": "\n    dependentFeatures={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "onConfirm",
+                "feature",
+                "dependentFeatures",
+                "isLoading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "gym-admin-featuredisablemodal--loading": {
+          "id": "gym-admin-featuredisablemodal--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <FeatureDisableModal\n    isOpen\n    onClose={() => {}}\n    onConfirm={() => {}}\n    feature={getFeatureDefinition('class_booking')}\n    dependentFeatures={[dayPasses]}\n    isLoading\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <FeatureDisableModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onConfirm",
+              "text": "\n    onConfirm={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": "\n    feature={getFeatureDefinition('class_booking')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "dependentFeatures",
+              "text": "\n    dependentFeatures={[dayPasses]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "onConfirm",
+                "feature",
+                "dependentFeatures",
+                "isLoading"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `dayPasses` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

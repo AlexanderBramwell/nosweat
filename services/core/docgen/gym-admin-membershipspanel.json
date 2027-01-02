@@ -1,0 +1,17 @@
+{
+  "components": {
+    "gym-admin-membershipspanel": {
+      "id": "gym-admin-membershipspanel",
+      "path": "./src/components/GymAdmin/MembershipsPanel.stories.tsx",
+      "name": "MembershipsPanel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MembershipsPanel",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/MembershipsPanel.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "components": {
+    "common-statcard": {
+      "id": "common-statcard",
+      "name": "StatCard",
+      "path": "./src/components/common/StatCard/StatCard.stories.tsx",
+      "import": "import StatCard from './StatCard';",
+      "stories": {
+        "common-statcard--accent": {
+          "id": "common-statcard--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => (\n  <StatCard\n    value={24}\n    suffix=\"+\"\n    label=\"Weekly Classes\"\n    gradient=\"accent\"\n    animate\n  />\n);",
+          "template": [
+            "const Accent = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "suffix",
+              "text": "\n    suffix=\"+\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Weekly Classes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": "\n    gradient=\"accent\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "animate",
+              "text": "\n    animate",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "suffix",
+                "label",
+                "gradient",
+                "animate"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "common-statcard--secondary": {
+          "id": "common-statcard--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <StatCard\n    value={8}\n    suffix=\"\"\n    label=\"Certified Coaches\"\n    gradient=\"secondary\"\n    animate\n  />\n);",
+          "template": [
+            "const Secondary = () => (\n  <StatCard",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={8}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "suffix",
+              "text": "\n    suffix=\"\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Certified Coaches\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": "\n    gradient=\"secondary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "animate",
+              "text": "\n    animate",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "suffix",
+                "label",
+                "gradient",
+                "animate"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "common-statcard--grid": {
+          "id": "common-statcard--grid",
+          "name": "Grid",
+          "snippet": "const Grid = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>\n    <StatCard value={350} suffix=\"+\" label=\"Active Members\" />\n    <StatCard value={92} suffix=\"%\" label=\"Retention\" gradient=\"secondary\" />\n    <StatCard value={6} label=\"Years Strong\" />\n  </div>\n);",
+          "template": [
+            "const Grid = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>\n    <StatCard value={350} suffix=\"+\" label=\"Active Members\" />\n    <StatCard value={92} suffix=\"%\" label=\"Retention\" gradient=\"secondary\" />\n    <StatCard value={6} label=\"Years Strong\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

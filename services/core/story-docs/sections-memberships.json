@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sections-memberships": {
+      "id": "sections-memberships",
+      "name": "Memberships",
+      "path": "./src/components/sections/Memberships/Memberships.stories.tsx",
+      "import": "import Memberships from './Memberships';",
+      "stories": {
+        "sections-memberships--default": {
+          "id": "sections-memberships--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Memberships />;",
+          "template": [
+            "const Default = () => <Memberships",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

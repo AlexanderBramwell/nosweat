@@ -1,0 +1,38 @@
+{
+  "components": {
+    "coach-charts-modalitychart": {
+      "id": "coach-charts-modalitychart",
+      "name": "ModalityChart",
+      "path": "./src/components/CoachAnalytics/Charts/ModalityChart.stories.tsx",
+      "import": "import { ModalityChart } from './ModalityChart';",
+      "stories": {
+        "coach-charts-modalitychart--default": {
+          "id": "coach-charts-modalitychart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ModalityChart\n    data={[\n      { modality: 'Monostructural', percentage: 30, count: 9 },\n      { modality: 'Gymnastics', percentage: 28, count: 8 },\n      { modality: 'Weightlifting', percentage: 42, count: 12 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ModalityChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { modality: 'Monostructural', percentage: 30, count: 9 },\n      { modality: 'Gymnastics', percentage: 28, count: 8 },\n      { modality: 'Weightlifting', percentage: 42, count: 12 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

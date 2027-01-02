@@ -1,0 +1,222 @@
+{
+  "components": {
+    "gym-admin-featuredisablemodal": {
+      "id": "gym-admin-featuredisablemodal",
+      "path": "./src/components/GymAdmin/FeatureDisableModal.stories.tsx",
+      "name": "FeatureDisableModal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FeatureDisableModal",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/FeatureDisableModal.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          },
+          "feature": {
+            "name": "feature",
+            "required": true,
+            "type": {
+              "name": "FeatureDefinition"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          },
+          "dependentFeatures": {
+            "name": "dependentFeatures",
+            "required": true,
+            "type": {
+              "name": "FeatureDefinition[]",
+              "element": {
+                "name": "FeatureDefinition"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureDisableModalProps",
+              "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureDisableModalProps",
+                "fileName": "src/components/GymAdmin/FeatureDisableModal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "feature": {
+          "name": "feature",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "FeatureDefinition"
+          },
+          "table": {
+            "type": {
+              "summary": "FeatureDefinition"
+            }
+          }
+        },
+        "dependentFeatures": {
+          "name": "dependentFeatures",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "FeatureDefinition[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "FeatureDefinition"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "FeatureDefinition[]"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

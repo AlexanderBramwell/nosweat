@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-memberships": {
+      "id": "sections-memberships",
+      "path": "./src/components/sections/Memberships/Memberships.stories.tsx",
+      "name": "Memberships",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Memberships",
+        "exportName": "default",
+        "filePath": "src/components/sections/Memberships/Memberships.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

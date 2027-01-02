@@ -1,0 +1,100 @@
+{
+  "components": {
+    "common-emptystatepreview": {
+      "id": "common-emptystatepreview",
+      "name": "EmptyStatePreview",
+      "path": "./src/components/common/EmptyStatePreview/EmptyStatePreview.stories.tsx",
+      "import": "import Button from '../Button/Button';\nimport Card from '../Card/Card';\nimport EmptyStatePreview from './EmptyStatePreview';",
+      "stories": {
+        "common-emptystatepreview--default": {
+          "id": "common-emptystatepreview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <EmptyStatePreview\n    title=\"Memberships\"\n    description=\"This is sample content. Add your own plans to replace it.\"\n  >\n    <Card variant=\"outlined\">\n      <h3 style={{ marginTop: 0 }}>Unlimited - £69/month</h3>\n      <p style={{ color: 'var(--color-muted)' }}>Unlimited access to all classes.</p>\n    </Card>\n  </EmptyStatePreview>\n);",
+          "template": [
+            "const Default = () => (\n  <EmptyStatePreview",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Memberships\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"This is sample content. Add your own plans to replace it.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Card variant=\"outlined\">\n      <h3 style={{ marginTop: 0 }}>Unlimited - £69/month</h3>\n      <p style={{ color: 'var(--color-muted)' }}>Unlimited access to all classes.</p>\n    </Card>",
+              "space": "\n    "
+            },
+            "\n  </EmptyStatePreview>\n);"
+          ]
+        },
+        "common-emptystatepreview--with-action": {
+          "id": "common-emptystatepreview--with-action",
+          "name": "With Action",
+          "snippet": "const WithAction = () => (\n  <EmptyStatePreview\n    title=\"Memberships\"\n    description=\"This is sample content. Add your own plans to replace it.\"\n    action={<Button size=\"compact\">Add a plan</Button>}\n  >\n    <Card variant=\"outlined\">\n      <h3 style={{ marginTop: 0 }}>Unlimited - £69/month</h3>\n      <p style={{ color: 'var(--color-muted)' }}>Unlimited access to all classes.</p>\n    </Card>\n  </EmptyStatePreview>\n);",
+          "template": [
+            "const WithAction = () => (\n  <EmptyStatePreview",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Memberships\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"This is sample content. Add your own plans to replace it.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button size=\"compact\">Add a plan</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "action",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Card variant=\"outlined\">\n      <h3 style={{ marginTop: 0 }}>Unlimited - £69/month</h3>\n      <p style={{ color: 'var(--color-muted)' }}>Unlimited access to all classes.</p>\n    </Card>",
+              "space": "\n    "
+            },
+            "\n  </EmptyStatePreview>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

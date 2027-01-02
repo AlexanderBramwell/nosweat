@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sections-cta": {
+      "id": "sections-cta",
+      "name": "CTA",
+      "path": "./src/components/sections/CTA/CTA.stories.tsx",
+      "import": "import CTA from './CTA';",
+      "stories": {
+        "sections-cta--default": {
+          "id": "sections-cta--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CTA />;",
+          "template": [
+            "const Default = () => <CTA",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

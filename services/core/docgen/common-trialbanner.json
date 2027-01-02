@@ -1,0 +1,17 @@
+{
+  "components": {
+    "common-trialbanner": {
+      "id": "common-trialbanner",
+      "path": "./src/components/common/TrialBanner.stories.tsx",
+      "name": "TrialBanner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TrialBanner",
+        "exportName": "default",
+        "filePath": "src/components/common/TrialBanner.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

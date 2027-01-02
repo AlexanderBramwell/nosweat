@@ -1,0 +1,38 @@
+{
+  "components": {
+    "common-infotooltip": {
+      "id": "common-infotooltip",
+      "name": "InfoTooltip",
+      "path": "./src/components/common/InfoTooltip/InfoTooltip.stories.tsx",
+      "import": "import { InfoTooltip } from './InfoTooltip';",
+      "stories": {
+        "common-infotooltip--default": {
+          "id": "common-infotooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <InfoTooltip content=\"Balance shows how evenly your programming hits each muscle group. green is balanced, red is overused.\" />\n);",
+          "template": [
+            "const Default = () => (\n  <InfoTooltip",
+            {
+              "kind": "attr",
+              "arg": "content",
+              "text": " content=\"Balance shows how evenly your programming hits each muscle group. green is balanced, red is overused.\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "content"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

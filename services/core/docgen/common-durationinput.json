@@ -1,0 +1,296 @@
+{
+  "components": {
+    "common-durationinput": {
+      "id": "common-durationinput",
+      "path": "./src/components/common/DurationInput/DurationInput.stories.tsx",
+      "name": "DurationInput",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DurationInput",
+        "exportName": "default",
+        "filePath": "src/components/common/DurationInput/DurationInput.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'0'"
+            },
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "999"
+            },
+            "parent": {
+              "name": "DurationInputProps",
+              "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DurationInputProps",
+                "fileName": "src/components/common/DurationInput/DurationInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'0'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "999"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "components": {
+    "common-closebutton": {
+      "id": "common-closebutton",
+      "path": "./src/components/common/Modal/CloseButton.stories.tsx",
+      "name": "CloseButton",
+      "description": "Reusable close button (×) used by Modal and any panel/page that needs a dismiss action.\nRenders as a <button> when onClick is provided, or an <a> when href is provided.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CloseButton",
+        "exportName": "default",
+        "filePath": "src/components/common/Modal/CloseButton.tsx",
+        "props": {
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CloseButtonProps",
+              "fileName": "src/components/common/Modal/CloseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CloseButtonProps",
+                "fileName": "src/components/common/Modal/CloseButton.tsx"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CloseButtonProps",
+              "fileName": "src/components/common/Modal/CloseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CloseButtonProps",
+                "fileName": "src/components/common/Modal/CloseButton.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CloseButtonProps",
+              "fileName": "src/components/common/Modal/CloseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CloseButtonProps",
+                "fileName": "src/components/common/Modal/CloseButton.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CloseButtonProps",
+              "fileName": "src/components/common/Modal/CloseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CloseButtonProps",
+                "fileName": "src/components/common/Modal/CloseButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "components": {
+    "gym-admin-usermanagement": {
+      "id": "gym-admin-usermanagement",
+      "name": "UserManagement",
+      "path": "./src/components/UserManagement/UserManagement.stories.tsx",
+      "import": "import { UserManagement } from './UserManagement';",
+      "stories": {
+        "gym-admin-usermanagement--members": {
+          "id": "gym-admin-usermanagement--members",
+          "name": "Members",
+          "snippet": "const Members = () => (\n  <UserManagement title=\"Manage Members\" fixedRoleFilter=\"member\" />\n);",
+          "template": [
+            "const Members = () => (\n  <UserManagement",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Manage Members\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixedRoleFilter",
+              "text": " fixedRoleFilter=\"member\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "fixedRoleFilter"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "gym-admin-usermanagement--staff": {
+          "id": "gym-admin-usermanagement--staff",
+          "name": "Staff",
+          "snippet": "const Staff = () => (\n  <UserManagement\n    title=\"Manage Staff\"\n    fixedRoleFilter={['staff', 'coach', 'admin']}\n  />\n);",
+          "template": [
+            "const Staff = () => (\n  <UserManagement",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Manage Staff\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fixedRoleFilter",
+              "text": "\n    fixedRoleFilter={['staff', 'coach', 'admin']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "fixedRoleFilter"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

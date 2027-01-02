@@ -1,0 +1,17 @@
+{
+  "components": {
+    "gym-admin-platformbillingpanel": {
+      "id": "gym-admin-platformbillingpanel",
+      "path": "./src/components/GymAdmin/PlatformBillingPanel.stories.tsx",
+      "name": "PlatformBillingPanel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PlatformBillingPanel",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/PlatformBillingPanel.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

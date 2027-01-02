@@ -1,0 +1,30 @@
+{
+  "components": {
+    "coach-coachanalytics": {
+      "id": "coach-coachanalytics",
+      "name": "CoachAnalytics",
+      "path": "./src/components/CoachAnalytics/CoachAnalytics.stories.tsx",
+      "import": "import { CoachAnalytics } from './CoachAnalytics';",
+      "stories": {
+        "coach-coachanalytics--default": {
+          "id": "coach-coachanalytics--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CoachAnalytics />;",
+          "template": [
+            "const Default = () => <CoachAnalytics",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

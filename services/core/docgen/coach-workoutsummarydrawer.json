@@ -1,0 +1,85 @@
+{
+  "components": {
+    "coach-workoutsummarydrawer": {
+      "id": "coach-workoutsummarydrawer",
+      "path": "./src/components/WODEditor/WorkoutSummaryDrawer.stories.tsx",
+      "name": "WorkoutSummaryDrawer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WorkoutSummaryDrawer",
+        "exportName": "WorkoutSummaryDrawer",
+        "filePath": "src/components/WODEditor/WorkoutSummaryDrawer.tsx",
+        "props": {
+          "sectionMovements": {
+            "name": "sectionMovements",
+            "required": true,
+            "type": {
+              "name": "SectionMovements"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WorkoutSummaryDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutSummaryDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutSummaryDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutSummaryDrawer.tsx"
+              }
+            ]
+          },
+          "onRemoveMovement": {
+            "name": "onRemoveMovement",
+            "required": true,
+            "type": {
+              "name": "(section: keyof SectionMovements, index: number) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WorkoutSummaryDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutSummaryDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutSummaryDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutSummaryDrawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "sectionMovements": {
+          "name": "sectionMovements",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "SectionMovements"
+          },
+          "table": {
+            "type": {
+              "summary": "SectionMovements"
+            }
+          }
+        },
+        "onRemoveMovement": {
+          "name": "onRemoveMovement",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(section: keyof SectionMovements, index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(section: keyof SectionMovements, index: number) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

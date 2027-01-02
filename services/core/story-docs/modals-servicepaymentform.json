@@ -1,0 +1,80 @@
+{
+  "components": {
+    "modals-servicepaymentform": {
+      "id": "modals-servicepaymentform",
+      "name": "ServicePaymentForm",
+      "path": "./src/components/ServicePaymentForm/ServicePaymentForm.stories.tsx",
+      "import": "import { ServicePaymentForm } from './ServicePaymentForm';",
+      "stories": {
+        "modals-servicepaymentform--default": {
+          "id": "modals-servicepaymentform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ServicePaymentForm\n    clientSecret=\"pi_dummy_secret_storybook\"\n    paymentIntentId=\"pi_dummy\"\n    amount={4500}\n    onSuccess={() => {}}\n    onError={() => {}}\n    onCancel={() => {}}\n    bookingDetails={{\n      serviceId: 'svc-1',\n      coachId: 'coach-1',\n      memberId: 'user-1',\n      bookingDate: '2026-07-02',\n      startTime: '14:00',\n      endTime: '15:00',\n      notes: 'First session - focus on movement assessment.',\n      coachName: 'Sam Rivera',\n      serviceType: 'pt',\n      hourlyRate: 45,\n    }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ServicePaymentForm",
+            {
+              "kind": "attr",
+              "arg": "clientSecret",
+              "text": "\n    clientSecret=\"pi_dummy_secret_storybook\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "paymentIntentId",
+              "text": "\n    paymentIntentId=\"pi_dummy\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "amount",
+              "text": "\n    amount={4500}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSuccess",
+              "text": "\n    onSuccess={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n    onError={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bookingDetails",
+              "text": "\n    bookingDetails={{\n      serviceId: 'svc-1',\n      coachId: 'coach-1',\n      memberId: 'user-1',\n      bookingDate: '2026-07-02',\n      startTime: '14:00',\n      endTime: '15:00',\n      notes: 'First session - focus on movement assessment.',\n      coachName: 'Sam Rivera',\n      serviceType: 'pt',\n      hourlyRate: 45,\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "clientSecret",
+                "paymentIntentId",
+                "amount",
+                "onSuccess",
+                "onError",
+                "onCancel",
+                "bookingDetails"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

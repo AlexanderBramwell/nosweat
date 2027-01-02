@@ -1,0 +1,47 @@
+{
+  "components": {
+    "sections-wod": {
+      "id": "sections-wod",
+      "name": "WOD",
+      "path": "./src/components/sections/WOD/WOD.stories.tsx",
+      "import": "import WOD from './WOD';",
+      "stories": {
+        "sections-wod--default": {
+          "id": "sections-wod--default",
+          "name": "Default",
+          "snippet": "const Default = () => <WOD />;",
+          "template": [
+            "const Default = () => <WOD",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "sections-wod--with-workout": {
+          "id": "sections-wod--with-workout",
+          "name": "With Workout",
+          "snippet": "const WithWorkout = () => <WOD />;",
+          "template": [
+            "const WithWorkout = () => <WOD",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

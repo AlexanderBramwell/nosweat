@@ -1,0 +1,38 @@
+{
+  "components": {
+    "coach-charts-timedomainchart": {
+      "id": "coach-charts-timedomainchart",
+      "name": "TimeDomainChart",
+      "path": "./src/components/CoachAnalytics/Charts/TimeDomainChart.stories.tsx",
+      "import": "import { TimeDomainChart } from './TimeDomainChart';",
+      "stories": {
+        "coach-charts-timedomainchart--default": {
+          "id": "coach-charts-timedomainchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TimeDomainChart\n    data={[\n      { domain: 'Sprint', count: 4, percentage: 18 },\n      { domain: 'Short', count: 8, percentage: 36 },\n      { domain: 'Medium', count: 7, percentage: 32 },\n      { domain: 'Long', count: 3, percentage: 14 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TimeDomainChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { domain: 'Sprint', count: 4, percentage: 18 },\n      { domain: 'Short', count: 8, percentage: 36 },\n      { domain: 'Medium', count: 7, percentage: 32 },\n      { domain: 'Long', count: 3, percentage: 14 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

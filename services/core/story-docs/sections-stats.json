@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sections-stats": {
+      "id": "sections-stats",
+      "name": "Stats",
+      "path": "./src/components/sections/Stats/Stats.stories.tsx",
+      "import": "import Stats from './Stats';",
+      "stories": {
+        "sections-stats--default": {
+          "id": "sections-stats--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Stats />;",
+          "template": [
+            "const Default = () => <Stats",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

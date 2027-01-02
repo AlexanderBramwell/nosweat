@@ -1,0 +1,147 @@
+{
+  "components": {
+    "gym-admin-imageupload": {
+      "id": "gym-admin-imageupload",
+      "name": "ImageUpload",
+      "path": "./src/components/GymAdmin/ImageUpload.stories.tsx",
+      "import": "import ImageUpload from './ImageUpload';",
+      "stories": {
+        "gym-admin-imageupload--empty": {
+          "id": "gym-admin-imageupload--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Interactive\n  label=\"Logo\"\n  description=\"Use a transparent PNG, around 240px tall.\"\n  value=\"\"\n  gymId=\"gym-1\"\n  assetType=\"logo\"\n  onUpload={() => {}}\n  onRemove={() => {}}\n/>;",
+          "template": [
+            "const Empty = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Logo\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"Use a transparent PNG, around 240px tall.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "gymId",
+              "text": "\n  gymId=\"gym-1\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "assetType",
+              "text": "\n  assetType=\"logo\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUpload",
+              "text": "\n  onUpload={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n  onRemove={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "value",
+                "gymId",
+                "assetType",
+                "onUpload",
+                "onRemove"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "gym-admin-imageupload--with-image": {
+          "id": "gym-admin-imageupload--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => <Interactive\n  label=\"Hero Background\"\n  description=\"Recommended 1920x1080px.\"\n  value={'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80'}\n  gymId=\"gym-1\"\n  assetType=\"hero_image\"\n  onUpload={() => {}}\n  onRemove={() => {}}\n/>;",
+          "template": [
+            "const WithImage = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Hero Background\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"Recommended 1920x1080px.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value={'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80'}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "gymId",
+              "text": "\n  gymId=\"gym-1\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "assetType",
+              "text": "\n  assetType=\"hero_image\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onUpload",
+              "text": "\n  onUpload={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": "\n  onRemove={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "value",
+                "gymId",
+                "assetType",
+                "onUpload",
+                "onRemove"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

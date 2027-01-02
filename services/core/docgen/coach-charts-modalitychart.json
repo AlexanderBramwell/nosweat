@@ -1,0 +1,59 @@
+{
+  "components": {
+    "coach-charts-modalitychart": {
+      "id": "coach-charts-modalitychart",
+      "path": "./src/components/CoachAnalytics/Charts/ModalityChart.stories.tsx",
+      "name": "ModalityChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ModalityChart",
+        "exportName": "ModalityChart",
+        "filePath": "src/components/CoachAnalytics/Charts/ModalityChart.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "{ modality: \"Monostructural\" | \"Gymnastics\" | \"Weightlifting\"; percentage: number; count: number; }[]",
+              "element": {
+                "name": "{ modality: \"Monostructural\" | \"Gymnastics\" | \"Weightlifting\"; percentage: number; count: number; }"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ModalityChartProps",
+              "fileName": "src/components/CoachAnalytics/Charts/ModalityChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalityChartProps",
+                "fileName": "src/components/CoachAnalytics/Charts/ModalityChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "{ modality: \"Monostructural\" | \"Gymnastics\" | \"Weightlifting\"; percentage: number; count: number; }[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "{ modality: \"Monostructural\" | \"Gymnastics\" | \"Weightlifting\"; percentage: number; count: number; }"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "{ modality: \"Monostructural\" | \"Gymnastics\" | \"Weightlifting\"; percentage: number; count: number; }[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

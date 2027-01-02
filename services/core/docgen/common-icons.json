@@ -1,0 +1,14 @@
+{
+  "components": {
+    "common-icons": {
+      "id": "common-icons",
+      "path": "./src/components/common/Icons/Icons.stories.tsx",
+      "name": "Icons",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/common/Icons/Icons.stories.tsx: (16:0)\n> 16 | const meta = { title: 'Common/Icons' } satisfies Meta;\n     | ^\n\n./src/components/common/Icons/Icons.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport {\n  EditIcon, DeleteIcon, CloseIcon, ArrowUpIcon, ArrowDownIcon, ChevronUpIcon, ChevronDownIcon,\n} from './Icons';\n\nconst ICONS = [\n  ['EditIcon', EditIcon],\n  ['DeleteIcon', DeleteIcon],\n  ['CloseIcon', CloseIcon],\n  ['ArrowUpIcon', ArrowUpIcon],\n  ['ArrowDownIcon', ArrowDownIcon],\n  ['ChevronUpIcon', ChevronUpIcon],\n  ['ChevronDownIcon', ChevronDownIcon],\n] as const;\n\nconst meta = { title: 'Common/Icons' } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const AllIcons: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '1.25rem' }}>\n      {ICONS.map(([name, Icon]) => (\n        <div key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text)' }}>\n          <Icon size={28} />\n          <code style={{ fontSize: 12, color: 'var(--color-muted)' }}>{name}</code>\n        </div>\n      ))}\n    </div>\n  ),\n};\n"
+      }
+    }
+  }
+}

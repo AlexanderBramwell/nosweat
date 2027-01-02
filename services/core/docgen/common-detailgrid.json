@@ -1,0 +1,91 @@
+{
+  "components": {
+    "common-detailgrid": {
+      "id": "common-detailgrid",
+      "path": "./src/components/common/DetailGrid/DetailGrid.stories.tsx",
+      "name": "DetailGrid",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DetailGrid",
+        "exportName": "default",
+        "filePath": "src/components/common/DetailGrid/DetailGrid.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "DetailGridItem[]",
+              "element": {
+                "name": "DetailGridItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DetailGridProps",
+              "fileName": "src/components/common/DetailGrid/DetailGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DetailGridProps",
+                "fileName": "src/components/common/DetailGrid/DetailGrid.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DetailGridProps",
+              "fileName": "src/components/common/DetailGrid/DetailGrid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DetailGridProps",
+                "fileName": "src/components/common/DetailGrid/DetailGrid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "DetailGridItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DetailGridItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DetailGridItem[]"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

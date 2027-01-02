@@ -1,0 +1,88 @@
+{
+  "components": {
+    "common-configerror": {
+      "id": "common-configerror",
+      "name": "ConfigError",
+      "path": "./src/components/common/ConfigError/ConfigError.stories.tsx",
+      "import": "import ConfigError from './ConfigError';",
+      "stories": {
+        "common-configerror--missing-url-and-key": {
+          "id": "common-configerror--missing-url-and-key",
+          "name": "Missing Url And Key",
+          "snippet": "const MissingUrlAndKey = () => (\n  <ConfigError missing={['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY']} />\n);",
+          "template": [
+            "const MissingUrlAndKey = () => (\n  <ConfigError",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "common-configerror--missing-url": {
+          "id": "common-configerror--missing-url",
+          "name": "Missing Url",
+          "snippet": "const MissingUrl = () => <ConfigError missing={['VITE_SUPABASE_URL']} />;",
+          "template": [
+            "const MissingUrl = () => <ConfigError",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={['VITE_SUPABASE_URL']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-configerror--missing-anon-key": {
+          "id": "common-configerror--missing-anon-key",
+          "name": "Missing Anon Key",
+          "snippet": "const MissingAnonKey = () => (\n  <ConfigError missing={['VITE_SUPABASE_ANON_KEY']} />\n);",
+          "template": [
+            "const MissingAnonKey = () => (\n  <ConfigError",
+            {
+              "kind": "attr",
+              "arg": "missing",
+              "text": " missing={['VITE_SUPABASE_ANON_KEY']}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "missing"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

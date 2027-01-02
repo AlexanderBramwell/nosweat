@@ -1,0 +1,59 @@
+{
+  "components": {
+    "modals-servicebookingmodal": {
+      "id": "modals-servicebookingmodal",
+      "name": "ServiceBookingModal",
+      "path": "./src/components/ServiceBookingModal/ServiceBookingModal.stories.tsx",
+      "import": "import { ServiceBookingModal } from './ServiceBookingModal';\nimport { mockCoachService } from '../../../.storybook/mockData';",
+      "stories": {
+        "modals-servicebookingmodal--default": {
+          "id": "modals-servicebookingmodal--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ServiceBookingModal\n    service={mockCoachService}\n    memberId=\"user-1\"\n    onClose={() => {}}\n    onSuccess={() => {}}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ServiceBookingModal",
+            {
+              "kind": "attr",
+              "arg": "service",
+              "text": "\n    service={mockCoachService}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "memberId",
+              "text": "\n    memberId=\"user-1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSuccess",
+              "text": "\n    onSuccess={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "service",
+                "memberId",
+                "onClose",
+                "onSuccess"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

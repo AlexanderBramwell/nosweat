@@ -1,0 +1,38 @@
+{
+  "components": {
+    "common-detailgrid": {
+      "id": "common-detailgrid",
+      "name": "DetailGrid",
+      "path": "./src/components/common/DetailGrid/DetailGrid.stories.tsx",
+      "import": "import DetailGrid from './DetailGrid';",
+      "stories": {
+        "common-detailgrid--default": {
+          "id": "common-detailgrid--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DetailGrid\n    items={[\n      { label: 'Gym Name', value: 'Iron Forge Fitness', status: 'enabled' },\n      { label: 'Custom Domain', value: 'www.ironforge.fit', href: 'https://www.ironforge.fit', status: 'enabled' },\n      { label: 'Also available at', value: 'nosweat.fitness/gym/iron-forge', copyValue: 'nosweat.fitness/gym/iron-forge' },\n      { label: 'Day passes', value: 'Disabled', status: 'disabled' },\n      { label: 'Plan', value: 'Active', status: 'muted' },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DetailGrid",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n      { label: 'Gym Name', value: 'Iron Forge Fitness', status: 'enabled' },\n      { label: 'Custom Domain', value: 'www.ironforge.fit', href: 'https://www.ironforge.fit', status: 'enabled' },\n      { label: 'Also available at', value: 'nosweat.fitness/gym/iron-forge', copyValue: 'nosweat.fitness/gym/iron-forge' },\n      { label: 'Day passes', value: 'Disabled', status: 'disabled' },\n      { label: 'Plan', value: 'Active', status: 'muted' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

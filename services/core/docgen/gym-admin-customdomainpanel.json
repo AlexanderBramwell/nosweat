@@ -1,0 +1,149 @@
+{
+  "components": {
+    "gym-admin-customdomainpanel": {
+      "id": "gym-admin-customdomainpanel",
+      "path": "./src/components/GymAdmin/CustomDomainPanel.stories.tsx",
+      "name": "CustomDomainPanel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CustomDomainPanel",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/CustomDomainPanel.tsx",
+        "props": {
+          "gymName": {
+            "name": "gymName",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CustomDomainPanelProps",
+              "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CustomDomainPanelProps",
+                "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+              }
+            ]
+          },
+          "onNameChange": {
+            "name": "onNameChange",
+            "required": true,
+            "type": {
+              "name": "(name: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CustomDomainPanelProps",
+              "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CustomDomainPanelProps",
+                "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+              }
+            ]
+          },
+          "slug": {
+            "name": "slug",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CustomDomainPanelProps",
+              "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CustomDomainPanelProps",
+                "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+              }
+            ]
+          },
+          "onSlugChange": {
+            "name": "onSlugChange",
+            "required": true,
+            "type": {
+              "name": "(slug: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CustomDomainPanelProps",
+              "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CustomDomainPanelProps",
+                "fileName": "src/components/GymAdmin/CustomDomainPanel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "gymName": {
+          "name": "gymName",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onNameChange": {
+          "name": "onNameChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(name: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(name: string) => void"
+            }
+          }
+        },
+        "slug": {
+          "name": "slug",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSlugChange": {
+          "name": "onSlugChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(slug: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(slug: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

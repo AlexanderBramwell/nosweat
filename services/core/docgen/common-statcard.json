@@ -1,0 +1,246 @@
+{
+  "components": {
+    "common-statcard": {
+      "id": "common-statcard",
+      "path": "./src/components/common/StatCard/StatCard.stories.tsx",
+      "name": "StatCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatCard",
+        "exportName": "default",
+        "filePath": "src/components/common/StatCard/StatCard.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string | number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "suffix": {
+            "name": "suffix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "gradient": {
+            "name": "gradient",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"secondary\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"secondary\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'accent'"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "animate": {
+            "name": "animate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StatCardProps",
+              "fileName": "src/components/common/StatCard/StatCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatCardProps",
+                "fileName": "src/components/common/StatCard/StatCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "string | number"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number"
+            }
+          }
+        },
+        "suffix": {
+          "name": "suffix",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "gradient": {
+          "name": "gradient",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"secondary\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "secondary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"secondary\""
+            },
+            "defaultValue": {
+              "summary": "'accent'"
+            }
+          }
+        },
+        "animate": {
+          "name": "animate",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gym-admin-featuretogglepanel": {
+      "id": "gym-admin-featuretogglepanel",
+      "name": "FeatureTogglePanel",
+      "path": "./src/components/GymAdmin/FeatureTogglePanel.stories.tsx",
+      "import": "import FeatureTogglePanel from './FeatureTogglePanel';",
+      "stories": {
+        "gym-admin-featuretogglepanel--default": {
+          "id": "gym-admin-featuretogglepanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FeatureTogglePanel />;",
+          "template": [
+            "const Default = () => <FeatureTogglePanel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

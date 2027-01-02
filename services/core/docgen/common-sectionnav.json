@@ -1,0 +1,246 @@
+{
+  "components": {
+    "common-sectionnav": {
+      "id": "common-sectionnav",
+      "path": "./src/components/common/SectionNav/SectionNav.stories.tsx",
+      "name": "SectionNav",
+      "description": "A section/step navigator with a shared dotted-list look. Use the floating\nvariant for scroll pages (pair with useScrollSpy) and the inline variant for\na checklist-style panel. Theme-adaptive via --color-* tokens.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SectionNav",
+        "exportName": "default",
+        "filePath": "src/components/common/SectionNav/SectionNav.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "SectionNavItem[]",
+              "element": {
+                "name": "SectionNavItem"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          },
+          "activeId": {
+            "name": "activeId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The id of the currently active item (highlighted). Optional for the\ninline checklist variant, where items are tracked by `done` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": true,
+            "type": {
+              "name": "(id: string) => void"
+            },
+            "description": "Called when an item is chosen. The parent decides what that means\n(scroll to a section, switch a tab, jump to a setup step, etc.).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Heading shown above the list.",
+            "defaultValue": {
+              "value": "'Sections'"
+            },
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"floating\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"floating\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "'floating' (default): a fixed, sticky left-edge navigator that expands on\nhover (desktop) or slides in (mobile) - for long scroll pages.\n'inline': a static panel that sits in the page flow - for checklists.",
+            "defaultValue": {
+              "value": "'floating'"
+            },
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          },
+          "meta": {
+            "name": "meta",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Inline variant only: content shown at the right of the header (e.g. progress).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SectionNavProps",
+              "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SectionNavProps",
+                "fileName": "src/components/common/SectionNav/SectionNav.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SectionNavItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SectionNavItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SectionNavItem[]"
+            }
+          }
+        },
+        "activeId": {
+          "name": "activeId",
+          "description": "The id of the currently active item (highlighted). Optional for the\ninline checklist variant, where items are tracked by `done` instead.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Called when an item is chosen. The parent decides what that means\n(scroll to a section, switch a tab, jump to a setup step, etc.).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(id: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(id: string) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Heading shown above the list.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Sections'"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "'floating' (default): a fixed, sticky left-edge navigator that expands on\nhover (desktop) or slides in (mobile) - for long scroll pages.\n'inline': a static panel that sits in the page flow - for checklists.",
+          "type": {
+            "required": false,
+            "raw": "\"floating\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "floating",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"floating\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "'floating'"
+            }
+          }
+        },
+        "meta": {
+          "name": "meta",
+          "description": "Inline variant only: content shown at the right of the header (e.g. progress).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "components": {
+    "gym-admin-imageupload": {
+      "id": "gym-admin-imageupload",
+      "path": "./src/components/GymAdmin/ImageUpload.stories.tsx",
+      "name": "ImageUpload",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ImageUpload",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/ImageUpload.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "gymId": {
+            "name": "gymId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "assetType": {
+            "name": "assetType",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"logo\" | \"logo_dark\" | \"favicon\" | \"hero_image\" | \"about_image\" | \"og_image\" | \"gallery\"",
+              "value": [
+                {
+                  "value": "\"logo\""
+                },
+                {
+                  "value": "\"logo_dark\""
+                },
+                {
+                  "value": "\"favicon\""
+                },
+                {
+                  "value": "\"hero_image\""
+                },
+                {
+                  "value": "\"about_image\""
+                },
+                {
+                  "value": "\"og_image\""
+                },
+                {
+                  "value": "\"gallery\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "onUpload": {
+            "name": "onUpload",
+            "required": true,
+            "type": {
+              "name": "(url: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'image/*'"
+            },
+            "parent": {
+              "name": "ImageUploadProps",
+              "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ImageUploadProps",
+                "fileName": "src/components/GymAdmin/ImageUpload.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "gymId": {
+          "name": "gymId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "assetType": {
+          "name": "assetType",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"logo\" | \"logo_dark\" | \"favicon\" | \"hero_image\" | \"about_image\" | \"og_image\" | \"gallery\"",
+            "name": "enum",
+            "value": [
+              "logo",
+              "logo_dark",
+              "favicon",
+              "hero_image",
+              "about_image",
+              "og_image",
+              "gallery"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"logo\" | \"logo_dark\" | \"favicon\" | \"hero_image\" | \"about_image\" | \"og_image\" | \"gallery\""
+            }
+          }
+        },
+        "onUpload": {
+          "name": "onUpload",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(url: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(url: string) => void"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'image/*'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

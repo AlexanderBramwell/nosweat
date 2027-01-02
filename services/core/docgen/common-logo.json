@@ -1,0 +1,51 @@
+{
+  "components": {
+    "common-logo": {
+      "id": "common-logo",
+      "path": "./src/components/common/Logo.stories.tsx",
+      "name": "Logo",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Logo",
+        "exportName": "default",
+        "filePath": "src/components/common/Logo.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LogoProps",
+              "fileName": "src/components/common/Logo.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LogoProps",
+                "fileName": "src/components/common/Logo.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

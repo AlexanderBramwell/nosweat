@@ -1,0 +1,93 @@
+{
+  "components": {
+    "gym-admin-lockedsectionplaceholder": {
+      "id": "gym-admin-lockedsectionplaceholder",
+      "path": "./src/components/GymAdmin/LockedSectionPlaceholder.stories.tsx",
+      "name": "LockedSectionPlaceholder",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LockedSectionPlaceholder",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/LockedSectionPlaceholder.tsx",
+        "props": {
+          "feature": {
+            "name": "feature",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+              "value": [
+                {
+                  "value": "\"class_booking\""
+                },
+                {
+                  "value": "\"wod_programming\""
+                },
+                {
+                  "value": "\"coach_profiles\""
+                },
+                {
+                  "value": "\"day_passes\""
+                },
+                {
+                  "value": "\"trial_memberships\""
+                },
+                {
+                  "value": "\"service_booking\""
+                },
+                {
+                  "value": "\"coach_analytics\""
+                },
+                {
+                  "value": "\"member_management\""
+                },
+                {
+                  "value": "\"custom_domain\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LockedSectionPlaceholderProps",
+              "fileName": "src/components/GymAdmin/LockedSectionPlaceholder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LockedSectionPlaceholderProps",
+                "fileName": "src/components/GymAdmin/LockedSectionPlaceholder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "feature": {
+          "name": "feature",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+            "name": "enum",
+            "value": [
+              "class_booking",
+              "wod_programming",
+              "coach_profiles",
+              "day_passes",
+              "trial_memberships",
+              "service_booking",
+              "coach_analytics",
+              "member_management",
+              "custom_domain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

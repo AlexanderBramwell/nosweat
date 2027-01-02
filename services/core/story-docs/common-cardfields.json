@@ -1,0 +1,30 @@
+{
+  "components": {
+    "common-cardfields": {
+      "id": "common-cardfields",
+      "name": "CardFields",
+      "path": "./src/components/common/CardFields/CardFields.stories.tsx",
+      "import": "import CardFields from './CardFields';\nimport { Elements } from '@stripe/react-stripe-js';",
+      "stories": {
+        "common-cardfields--default": {
+          "id": "common-cardfields--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CardFields />;",
+          "template": [
+            "const Default = () => <CardFields",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

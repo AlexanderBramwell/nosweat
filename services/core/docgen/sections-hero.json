@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-hero": {
+      "id": "sections-hero",
+      "path": "./src/components/sections/Hero/Hero.stories.tsx",
+      "name": "Hero",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Hero",
+        "exportName": "default",
+        "filePath": "src/components/sections/Hero/Hero.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

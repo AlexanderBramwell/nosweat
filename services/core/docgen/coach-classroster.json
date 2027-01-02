@@ -1,0 +1,318 @@
+{
+  "components": {
+    "coach-classroster": {
+      "id": "coach-classroster",
+      "path": "./src/components/ClassRoster/ClassRosterList.stories.tsx",
+      "name": "ClassRosterList",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ClassRosterList",
+        "exportName": "ClassRosterList",
+        "filePath": "src/components/ClassRoster/ClassRosterList.tsx",
+        "props": {
+          "date": {
+            "name": "date",
+            "required": true,
+            "type": {
+              "name": "Date"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "classes": {
+            "name": "classes",
+            "required": true,
+            "type": {
+              "name": "DatedClass[]",
+              "element": {
+                "name": "DatedClass"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "entries": {
+            "name": "entries",
+            "required": true,
+            "type": {
+              "name": "RosterEntry[]",
+              "element": {
+                "name": "RosterEntry"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "status": {
+            "name": "status",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"loading\" | \"ready\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"loading\""
+                },
+                {
+                  "value": "\"ready\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "saveFailed": {
+            "name": "saveFailed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "onMark": {
+            "name": "onMark",
+            "required": false,
+            "type": {
+              "name": "(bookingId: string, attended: boolean | null) => void"
+            },
+            "description": "Leave out for a day that has not happened yet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "onPreviousDay": {
+            "name": "onPreviousDay",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          },
+          "onNextDay": {
+            "name": "onNextDay",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ClassRosterListProps",
+              "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ClassRosterListProps",
+                "fileName": "src/components/ClassRoster/ClassRosterList.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "date": {
+          "name": "date",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "classes": {
+          "name": "classes",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "DatedClass[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "DatedClass"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "DatedClass[]"
+            }
+          }
+        },
+        "entries": {
+          "name": "entries",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "RosterEntry[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "RosterEntry"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "RosterEntry[]"
+            }
+          }
+        },
+        "status": {
+          "name": "status",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"loading\" | \"ready\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "loading",
+              "ready",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"loading\" | \"ready\" | \"error\""
+            }
+          }
+        },
+        "saveFailed": {
+          "name": "saveFailed",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onMark": {
+          "name": "onMark",
+          "description": "Leave out for a day that has not happened yet.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(bookingId: string, attended: boolean | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(bookingId: string, attended: boolean | null) => void"
+            }
+          }
+        },
+        "onPreviousDay": {
+          "name": "onPreviousDay",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onNextDay": {
+          "name": "onNextDay",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

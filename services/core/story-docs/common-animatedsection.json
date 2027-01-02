@@ -1,0 +1,93 @@
+{
+  "components": {
+    "common-animatedsection": {
+      "id": "common-animatedsection",
+      "name": "AnimatedSection",
+      "path": "./src/components/common/AnimatedSection/AnimatedSection.stories.tsx",
+      "import": "import AnimatedSection from './AnimatedSection';\nimport Card from '../Card/Card';",
+      "stories": {
+        "common-animatedsection--fade-in-up": {
+          "id": "common-animatedsection--fade-in-up",
+          "name": "Fade In Up",
+          "snippet": "const FadeInUp = () => <AnimatedSection\n  animation=\"fadeInUp\"\n  delay={0}\n  stagger={false}\n>\n  <Card variant=\"raised\">\n    <h3 style={{ marginTop: 0 }}>Reveals on scroll</h3>\n    <p style={{ color: 'var(--color-muted)' }}>This block animates in when it enters the viewport.</p>\n  </Card>\n</AnimatedSection>;",
+          "template": [
+            "const FadeInUp = () => <AnimatedSection",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": "\n  animation=\"fadeInUp\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": "\n  delay={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "stagger",
+              "text": "\n  stagger={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "delay",
+                "stagger",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Card variant=\"raised\">\n    <h3 style={{ marginTop: 0 }}>Reveals on scroll</h3>\n    <p style={{ color: 'var(--color-muted)' }}>This block animates in when it enters the viewport.</p>\n  </Card>\n</AnimatedSection>;"
+          ]
+        },
+        "common-animatedsection--staggered": {
+          "id": "common-animatedsection--staggered",
+          "name": "Staggered",
+          "snippet": "const Staggered = () => <AnimatedSection animation=\"fadeInUp\" delay={0} stagger>\n  {[1, 2, 3].map((n) => (\n    <Card key={n} variant=\"raised\" style={{ marginBottom: '0.75rem' }}>Item {n}</Card>\n  ))}\n</AnimatedSection>;",
+          "template": [
+            "const Staggered = () => <AnimatedSection",
+            {
+              "kind": "attr",
+              "arg": "animation",
+              "text": " animation=\"fadeInUp\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": " delay={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "stagger",
+              "text": " stagger",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "animation",
+                "delay",
+                "stagger",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  {[1, 2, 3].map((n) => (\n    <Card key={n} variant=\"raised\" style={{ marginBottom: '0.75rem' }}>Item {n}</Card>\n  ))}\n</AnimatedSection>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

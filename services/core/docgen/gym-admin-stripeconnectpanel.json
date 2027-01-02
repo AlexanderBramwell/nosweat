@@ -1,0 +1,18 @@
+{
+  "components": {
+    "gym-admin-stripeconnectpanel": {
+      "id": "gym-admin-stripeconnectpanel",
+      "path": "./src/components/GymAdmin/StripeConnectPanel.stories.tsx",
+      "name": "StripeConnectPanel",
+      "description": "Lets a gym owner connect their own Stripe account (Stripe Connect) so member\npayments - memberships, day passes, trials and service bookings - are paid\ndirectly to them. Until this is active, those payments cannot be collected.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StripeConnectPanel",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/StripeConnectPanel.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

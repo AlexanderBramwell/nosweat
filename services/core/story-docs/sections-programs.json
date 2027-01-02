@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sections-programs": {
+      "id": "sections-programs",
+      "name": "Programs",
+      "path": "./src/components/sections/Programs/Programs.stories.tsx",
+      "import": "import Programs from './Programs';",
+      "stories": {
+        "sections-programs--default": {
+          "id": "sections-programs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Programs />;",
+          "template": [
+            "const Default = () => <Programs",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

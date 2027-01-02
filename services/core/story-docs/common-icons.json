@@ -1,0 +1,20 @@
+{
+  "components": {
+    "common-icons": {
+      "id": "common-icons",
+      "name": "Icons",
+      "path": "./src/components/common/Icons/Icons.stories.tsx",
+      "stories": {
+        "common-icons--all-icons": {
+          "id": "common-icons--all-icons",
+          "name": "All Icons",
+          "snippet": "const AllIcons = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '1.25rem' }}>\n    {ICONS.map(([name, Icon]) => (\n      <div key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text)' }}>\n        <Icon size={28} />\n        <code style={{ fontSize: 12, color: 'var(--color-muted)' }}>{name}</code>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "const AllIcons = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: '1.25rem' }}>\n    {ICONS.map(([name, Icon]) => (\n      <div key={name} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', color: 'var(--color-text)' }}>\n        <Icon size={28} />\n        <code style={{ fontSize: 12, color: 'var(--color-muted)' }}>{name}</code>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

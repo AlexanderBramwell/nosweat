@@ -1,0 +1,201 @@
+{
+  "components": {
+    "common-section": {
+      "id": "common-section",
+      "name": "Section",
+      "path": "./src/components/common/Section/Section.stories.tsx",
+      "import": "import Section from './Section';",
+      "stories": {
+        "common-section--surface": {
+          "id": "common-section--surface",
+          "name": "Surface",
+          "snippet": "const Surface = () => (\n  <Section spacing=\"normal\" background=\"surface\" fullWidth={false}>\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>\n  </Section>\n);",
+          "template": [
+            "const Surface = () => (\n  <Section",
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": " background=\"surface\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "spacing",
+                "background",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Section>\n);"
+          ]
+        },
+        "common-section--default": {
+          "id": "common-section--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Section spacing=\"normal\" background=\"default\" fullWidth={false}>\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>\n  </Section>\n);",
+          "template": [
+            "const Default = () => (\n  <Section",
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": " background=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "spacing",
+                "background",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Section>\n);"
+          ]
+        },
+        "common-section--bold": {
+          "id": "common-section--bold",
+          "name": "Bold",
+          "snippet": "const Bold = () => (\n  <Section spacing=\"normal\" background=\"bold\" fullWidth={false}>\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>\n  </Section>\n);",
+          "template": [
+            "const Bold = () => (\n  <Section",
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": " background=\"bold\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "spacing",
+                "background",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Section>\n);"
+          ]
+        },
+        "common-section--generous": {
+          "id": "common-section--generous",
+          "name": "Generous",
+          "snippet": "const Generous = () => (\n  <Section spacing=\"generous\" background=\"surface\" fullWidth={false}>\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>\n  </Section>\n);",
+          "template": [
+            "const Generous = () => (\n  <Section",
+            {
+              "kind": "attr",
+              "arg": "spacing",
+              "text": " spacing=\"generous\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "background",
+              "text": " background=\"surface\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "spacing",
+                "background",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div style={{ textAlign: 'center' }}>\n      <h2 style={{ marginTop: 0 }}>Our Programs</h2>\n      <p style={{ color: 'var(--color-muted)' }}>A vertical layout band with configurable spacing and background.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Section>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

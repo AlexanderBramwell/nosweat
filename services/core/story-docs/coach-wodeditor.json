@@ -1,0 +1,91 @@
+{
+  "components": {
+    "coach-wodeditor": {
+      "id": "coach-wodeditor",
+      "name": "WODEditorEnhanced",
+      "path": "./src/components/WODEditor/WODEditorEnhanced.stories.tsx",
+      "import": "import { WODEditorEnhanced } from './WODEditorEnhanced';",
+      "stories": {
+        "coach-wodeditor--new-workout": {
+          "id": "coach-wodeditor--new-workout",
+          "name": "New Workout",
+          "snippet": "const NewWorkout = () => (\n  <WODEditorEnhanced onSave={() => {}} onCancel={() => {}} />\n);",
+          "template": [
+            "const NewWorkout = () => (\n  <WODEditorEnhanced",
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": " onSave={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": " onCancel={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSave",
+                "onCancel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "coach-wodeditor--editing-workout": {
+          "id": "coach-wodeditor--editing-workout",
+          "name": "Editing Workout",
+          "snippet": "const EditingWorkout = () => (\n  <WODEditorEnhanced\n    onSave={() => {}}\n    onCancel={() => {}}\n    isEditing\n    initialData={{\n      date: '2026-06-29',\n      title: 'Hump Day Hero',\n      description: 'A classic couplet to test the engine and the legs.',\n      workoutType: 'fortime',\n      duration: '20 min',\n      movements: ['21-15-9 Thrusters', '21-15-9 Pull-ups'],\n      metcon: ['21-15-9: Thrusters (43/30kg)', '21-15-9: Pull-ups'],\n      status: 'published',\n    }}\n  />\n);",
+          "template": [
+            "const EditingWorkout = () => (\n  <WODEditorEnhanced",
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": "\n    onSave={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCancel",
+              "text": "\n    onCancel={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isEditing",
+              "text": "\n    isEditing",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialData",
+              "text": "\n    initialData={{\n      date: '2026-06-29',\n      title: 'Hump Day Hero',\n      description: 'A classic couplet to test the engine and the legs.',\n      workoutType: 'fortime',\n      duration: '20 min',\n      movements: ['21-15-9 Thrusters', '21-15-9 Pull-ups'],\n      metcon: ['21-15-9: Thrusters (43/30kg)', '21-15-9: Pull-ups'],\n      status: 'published',\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSave",
+                "onCancel",
+                "isEditing",
+                "initialData"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

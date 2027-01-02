@@ -1,0 +1,181 @@
+{
+  "components": {
+    "common-container": {
+      "id": "common-container",
+      "path": "./src/components/common/Container/Container.stories.tsx",
+      "name": "Container",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Container",
+        "exportName": "default",
+        "filePath": "src/components/common/Container/Container.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContainerProps",
+              "fileName": "src/components/common/Container/Container.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContainerProps",
+                "fileName": "src/components/common/Container/Container.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"contentNarrow\" | \"contentStandard\" | \"contentWide\" | \"contentFull\"",
+              "value": [
+                {
+                  "value": "\"contentNarrow\""
+                },
+                {
+                  "value": "\"contentStandard\""
+                },
+                {
+                  "value": "\"contentWide\""
+                },
+                {
+                  "value": "\"contentFull\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'contentStandard'"
+            },
+            "parent": {
+              "name": "ContainerProps",
+              "fileName": "src/components/common/Container/Container.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContainerProps",
+                "fileName": "src/components/common/Container/Container.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"main\" | \"article\" | \"section\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"main\""
+                },
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"section\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'div'"
+            },
+            "parent": {
+              "name": "ContainerProps",
+              "fileName": "src/components/common/Container/Container.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContainerProps",
+                "fileName": "src/components/common/Container/Container.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"contentNarrow\" | \"contentStandard\" | \"contentWide\" | \"contentFull\"",
+            "name": "enum",
+            "value": [
+              "contentNarrow",
+              "contentStandard",
+              "contentWide",
+              "contentFull"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"contentNarrow\" | \"contentStandard\" | \"contentWide\" | \"contentFull\""
+            },
+            "defaultValue": {
+              "summary": "'contentStandard'"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"main\" | \"article\" | \"section\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "main",
+              "article",
+              "section"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"main\" | \"article\" | \"section\""
+            },
+            "defaultValue": {
+              "summary": "'div'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

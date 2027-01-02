@@ -1,0 +1,214 @@
+{
+  "components": {
+    "common-card": {
+      "id": "common-card",
+      "path": "./src/components/common/Card/Card.stories.tsx",
+      "name": "Card",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "default",
+        "filePath": "src/components/common/Card/Card.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/common/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/common/Card/Card.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"flat\" | \"raised\" | \"outlined\"",
+              "value": [
+                {
+                  "value": "\"flat\""
+                },
+                {
+                  "value": "\"raised\""
+                },
+                {
+                  "value": "\"outlined\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'flat'"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/common/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/common/Card/Card.tsx"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"compact\" | \"normal\" | \"spacious\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"compact\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"spacious\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'normal'"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/common/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/common/Card/Card.tsx"
+              }
+            ]
+          },
+          "hoverable": {
+            "name": "hoverable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/common/Card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/common/Card/Card.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"flat\" | \"raised\" | \"outlined\"",
+            "name": "enum",
+            "value": [
+              "flat",
+              "raised",
+              "outlined"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"flat\" | \"raised\" | \"outlined\""
+            },
+            "defaultValue": {
+              "summary": "'flat'"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"compact\" | \"normal\" | \"spacious\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "compact",
+              "normal",
+              "spacious"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"compact\" | \"normal\" | \"spacious\""
+            },
+            "defaultValue": {
+              "summary": "'normal'"
+            }
+          }
+        },
+        "hoverable": {
+          "name": "hoverable",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

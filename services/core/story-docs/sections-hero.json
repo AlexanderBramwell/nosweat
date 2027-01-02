@@ -1,0 +1,30 @@
+{
+  "components": {
+    "sections-hero": {
+      "id": "sections-hero",
+      "name": "Hero",
+      "path": "./src/components/sections/Hero/Hero.stories.tsx",
+      "import": "import Hero from './Hero';",
+      "stories": {
+        "sections-hero--default": {
+          "id": "sections-hero--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Hero />;",
+          "template": [
+            "const Default = () => <Hero",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

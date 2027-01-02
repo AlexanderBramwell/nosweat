@@ -1,0 +1,17 @@
+{
+  "components": {
+    "pages-privacynotice": {
+      "id": "pages-privacynotice",
+      "path": "./src/pages/platform/PrivacyNotice.stories.tsx",
+      "name": "PrivacyNotice",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PrivacyNotice",
+        "exportName": "default",
+        "filePath": "src/pages/platform/PrivacyNotice.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

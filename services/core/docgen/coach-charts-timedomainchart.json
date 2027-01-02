@@ -1,0 +1,59 @@
+{
+  "components": {
+    "coach-charts-timedomainchart": {
+      "id": "coach-charts-timedomainchart",
+      "path": "./src/components/CoachAnalytics/Charts/TimeDomainChart.stories.tsx",
+      "name": "TimeDomainChart",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimeDomainChart",
+        "exportName": "TimeDomainChart",
+        "filePath": "src/components/CoachAnalytics/Charts/TimeDomainChart.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "TimeDomainStats[]",
+              "element": {
+                "name": "TimeDomainStats"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimeDomainChartProps",
+              "fileName": "src/components/CoachAnalytics/Charts/TimeDomainChart.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TimeDomainChartProps",
+                "fileName": "src/components/CoachAnalytics/Charts/TimeDomainChart.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "TimeDomainStats[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TimeDomainStats"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TimeDomainStats[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

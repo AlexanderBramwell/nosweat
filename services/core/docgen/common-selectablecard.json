@@ -1,0 +1,181 @@
+{
+  "components": {
+    "common-selectablecard": {
+      "id": "common-selectablecard",
+      "path": "./src/components/common/SelectableCard/SelectableCard.stories.tsx",
+      "name": "SelectableCard",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SelectableCard",
+        "exportName": "default",
+        "filePath": "src/components/common/SelectableCard/SelectableCard.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectableCardProps",
+              "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectableCardProps",
+                "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectableCardProps",
+              "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectableCardProps",
+                "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectableCardProps",
+              "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectableCardProps",
+                "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectableCardProps",
+              "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectableCardProps",
+                "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectableCardProps",
+              "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectableCardProps",
+                "fileName": "src/components/common/SelectableCard/SelectableCard.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

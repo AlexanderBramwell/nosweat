@@ -1,0 +1,235 @@
+{
+  "components": {
+    "common-select": {
+      "id": "common-select",
+      "path": "./src/components/common/Select/Select.stories.tsx",
+      "name": "Select",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/components/common/Select/Select.tsx",
+        "props": {
+          "options": {
+            "name": "options",
+            "required": true,
+            "type": {
+              "name": "SelectOption[]",
+              "element": {
+                "name": "SelectOption"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": true,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'Select...'"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/common/Select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/common/Select/Select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "options": {
+          "name": "options",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "SelectOption[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "SelectOption"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "SelectOption[]"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Select...'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "components": {
+    "common-animatedsection": {
+      "id": "common-animatedsection",
+      "path": "./src/components/common/AnimatedSection/AnimatedSection.stories.tsx",
+      "name": "AnimatedSection",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AnimatedSection",
+        "exportName": "default",
+        "filePath": "src/components/common/AnimatedSection/AnimatedSection.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AnimatedSectionProps",
+              "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnimatedSectionProps",
+                "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+              }
+            ]
+          },
+          "animation": {
+            "name": "animation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fadeInUp\" | \"fadeInScale\" | \"slideInRight\" | \"none\"",
+              "value": [
+                {
+                  "value": "\"fadeInUp\""
+                },
+                {
+                  "value": "\"fadeInScale\""
+                },
+                {
+                  "value": "\"slideInRight\""
+                },
+                {
+                  "value": "\"none\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'fadeInUp'"
+            },
+            "parent": {
+              "name": "AnimatedSectionProps",
+              "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnimatedSectionProps",
+                "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+              }
+            ]
+          },
+          "delay": {
+            "name": "delay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "AnimatedSectionProps",
+              "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnimatedSectionProps",
+                "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+              }
+            ]
+          },
+          "stagger": {
+            "name": "stagger",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AnimatedSectionProps",
+              "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnimatedSectionProps",
+                "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+              }
+            ]
+          },
+          "threshold": {
+            "name": "threshold",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "0.15"
+            },
+            "parent": {
+              "name": "AnimatedSectionProps",
+              "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AnimatedSectionProps",
+                "fileName": "src/components/common/AnimatedSection/AnimatedSection.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes"
+            ],
+            "count": 277
+          }
+        ]
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "animation": {
+          "name": "animation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"fadeInUp\" | \"fadeInScale\" | \"slideInRight\" | \"none\"",
+            "name": "enum",
+            "value": [
+              "fadeInUp",
+              "fadeInScale",
+              "slideInRight",
+              "none"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fadeInUp\" | \"fadeInScale\" | \"slideInRight\" | \"none\""
+            },
+            "defaultValue": {
+              "summary": "'fadeInUp'"
+            }
+          }
+        },
+        "delay": {
+          "name": "delay",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "stagger": {
+          "name": "stagger",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "threshold": {
+          "name": "threshold",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.15"
+            }
+          }
+        }
+      }
+    }
+  }
+}

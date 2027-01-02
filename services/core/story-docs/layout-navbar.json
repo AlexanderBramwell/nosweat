@@ -1,0 +1,64 @@
+{
+  "components": {
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "name": "Navbar",
+      "path": "./src/components/Navbar.stories.tsx",
+      "import": "import Navbar from './Navbar';",
+      "stories": {
+        "layout-navbar--logged-out": {
+          "id": "layout-navbar--logged-out",
+          "name": "Logged Out",
+          "snippet": "const LoggedOut = () => <Navbar />;",
+          "template": [
+            "const LoggedOut = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "layout-navbar--logged-in-member": {
+          "id": "layout-navbar--logged-in-member",
+          "name": "Logged In Member",
+          "snippet": "const LoggedInMember = () => <Navbar />;",
+          "template": [
+            "const LoggedInMember = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "layout-navbar--logged-in-admin": {
+          "id": "layout-navbar--logged-in-admin",
+          "name": "Logged In Admin",
+          "snippet": "const LoggedInAdmin = () => <Navbar />;",
+          "template": [
+            "const LoggedInAdmin = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

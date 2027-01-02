@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gym-admin-stripeconnectpanel": {
+      "id": "gym-admin-stripeconnectpanel",
+      "name": "StripeConnectPanel",
+      "path": "./src/components/GymAdmin/StripeConnectPanel.stories.tsx",
+      "import": "import StripeConnectPanel from './StripeConnectPanel';",
+      "stories": {
+        "gym-admin-stripeconnectpanel--default": {
+          "id": "gym-admin-stripeconnectpanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <StripeConnectPanel />;",
+          "template": [
+            "const Default = () => <StripeConnectPanel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

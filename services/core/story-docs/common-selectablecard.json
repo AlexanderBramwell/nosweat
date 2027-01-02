@@ -1,0 +1,113 @@
+{
+  "components": {
+    "common-selectablecard": {
+      "id": "common-selectablecard",
+      "name": "SelectableCard",
+      "path": "./src/components/common/SelectableCard/SelectableCard.stories.tsx",
+      "import": "import SelectableCard from './SelectableCard';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "common-selectablecard--default": {
+          "id": "common-selectablecard--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SelectableCard\n    icon={<span style={{ fontSize: '1.75rem' }}>🎫</span>}\n    title=\"I already have a domain\"\n    description=\"I own a domain and want to connect it to my gym site.\"\n    onClick={fn()}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SelectableCard",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<span style={{ fontSize: '1.75rem' }}>🎫</span>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"I already have a domain\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"I own a domain and want to connect it to my gym site.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "onClick"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "common-selectablecard--no-icon": {
+          "id": "common-selectablecard--no-icon",
+          "name": "No Icon",
+          "snippet": "const NoIcon = () => (\n  <SelectableCard\n    icon={undefined}\n    title=\"Open Gym\"\n    description=\"Drop in and train on your own schedule.\"\n    onClick={fn()}\n  />\n);",
+          "template": [
+            "const NoIcon = () => (\n  <SelectableCard",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Open Gym\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Drop in and train on your own schedule.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "onClick"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "common-selectablecard--pair": {
+          "id": "common-selectablecard--pair",
+          "name": "Pair",
+          "snippet": "const Pair = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>\n    <SelectableCard icon={<span style={{ fontSize: '1.75rem' }}>➕</span>} title=\"I need a new domain\" description=\"I don't have a domain yet and need to register one.\" onClick={fn()} />\n    <SelectableCard icon={<span style={{ fontSize: '1.75rem' }}>🔗</span>} title=\"I already have a domain\" description=\"Connect a domain you already own.\" onClick={fn()} />\n  </div>\n);",
+          "template": [
+            "const Pair = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>\n    <SelectableCard icon={<span style={{ fontSize: '1.75rem' }}>➕</span>} title=\"I need a new domain\" description=\"I don't have a domain yet and need to register one.\" onClick={fn()} />\n    <SelectableCard icon={<span style={{ fontSize: '1.75rem' }}>🔗</span>} title=\"I already have a domain\" description=\"Connect a domain you already own.\" onClick={fn()} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

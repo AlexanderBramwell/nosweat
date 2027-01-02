@@ -1,0 +1,215 @@
+{
+  "components": {
+    "common-gradienttext": {
+      "id": "common-gradienttext",
+      "path": "./src/components/common/GradientText/GradientText.stories.tsx",
+      "name": "GradientText",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GradientText",
+        "exportName": "default",
+        "filePath": "src/components/common/GradientText/GradientText.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GradientTextProps",
+              "fileName": "src/components/common/GradientText/GradientText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GradientTextProps",
+                "fileName": "src/components/common/GradientText/GradientText.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"span\" | \"p\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"span\""
+                },
+                {
+                  "value": "\"p\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'span'"
+            },
+            "parent": {
+              "name": "GradientTextProps",
+              "fileName": "src/components/common/GradientText/GradientText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GradientTextProps",
+                "fileName": "src/components/common/GradientText/GradientText.tsx"
+              }
+            ]
+          },
+          "gradient": {
+            "name": "gradient",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"accent\" | \"secondary\" | \"warm\" | \"cool\"",
+              "value": [
+                {
+                  "value": "\"accent\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"warm\""
+                },
+                {
+                  "value": "\"cool\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'accent'"
+            },
+            "parent": {
+              "name": "GradientTextProps",
+              "fileName": "src/components/common/GradientText/GradientText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GradientTextProps",
+                "fileName": "src/components/common/GradientText/GradientText.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "GradientTextProps",
+              "fileName": "src/components/common/GradientText/GradientText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GradientTextProps",
+                "fileName": "src/components/common/GradientText/GradientText.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"span\" | \"p\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "span",
+              "p"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"span\" | \"p\""
+            },
+            "defaultValue": {
+              "summary": "'span'"
+            }
+          }
+        },
+        "gradient": {
+          "name": "gradient",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"accent\" | \"secondary\" | \"warm\" | \"cool\"",
+            "name": "enum",
+            "value": [
+              "accent",
+              "secondary",
+              "warm",
+              "cool"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"accent\" | \"secondary\" | \"warm\" | \"cool\""
+            },
+            "defaultValue": {
+              "summary": "'accent'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        }
+      }
+    }
+  }
+}

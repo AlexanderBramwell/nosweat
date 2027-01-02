@@ -1,0 +1,86 @@
+{
+  "components": {
+    "common-featuregate": {
+      "id": "common-featuregate",
+      "name": "FeatureGate",
+      "path": "./src/components/common/FeatureGate/FeatureGate.stories.tsx",
+      "import": "import Card from '../Card/Card';\nimport FeatureGate from './FeatureGate';\nimport FeatureNotEnabled from './FeatureNotEnabled';",
+      "stories": {
+        "common-featuregate--enabled": {
+          "id": "common-featuregate--enabled",
+          "name": "Enabled",
+          "snippet": "const Enabled = () => (\n  <FeatureGate feature=\"class_booking\">\n    <Card variant=\"raised\">Class booking content (feature is ON)</Card>\n  </FeatureGate>\n);",
+          "template": [
+            "const Enabled = () => (\n  <FeatureGate",
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": " feature=\"class_booking\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "feature",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Card variant=\"raised\">Class booking content (feature is ON)</Card>",
+              "space": "\n    "
+            },
+            "\n  </FeatureGate>\n);"
+          ]
+        },
+        "common-featuregate--disabled-with-fallback": {
+          "id": "common-featuregate--disabled-with-fallback",
+          "name": "Disabled With Fallback",
+          "snippet": "const DisabledWithFallback = () => (\n  <FeatureGate\n    feature=\"class_booking\"\n    fallback={<FeatureNotEnabled feature=\"class_booking\" />}\n  >\n    <Card variant=\"raised\">Class booking content (feature is ON)</Card>\n  </FeatureGate>\n);",
+          "template": [
+            "const DisabledWithFallback = () => (\n  <FeatureGate",
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": "\n    feature=\"class_booking\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": "\n    fallback={<FeatureNotEnabled feature=\"class_booking\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "feature",
+                "fallback",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Card variant=\"raised\">Class booking content (feature is ON)</Card>",
+              "space": "\n    "
+            },
+            "\n  </FeatureGate>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

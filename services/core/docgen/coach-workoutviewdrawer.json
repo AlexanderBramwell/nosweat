@@ -1,0 +1,155 @@
+{
+  "components": {
+    "coach-workoutviewdrawer": {
+      "id": "coach-workoutviewdrawer",
+      "path": "./src/components/WODEditor/WorkoutViewDrawer.stories.tsx",
+      "name": "WorkoutViewDrawer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WorkoutViewDrawer",
+        "exportName": "WorkoutViewDrawer",
+        "filePath": "src/components/WODEditor/WorkoutViewDrawer.tsx",
+        "props": {
+          "workout": {
+            "name": "workout",
+            "required": true,
+            "type": {
+              "name": "WorkoutDB"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WorkoutViewDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutViewDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+              }
+            ]
+          },
+          "canEdit": {
+            "name": "canEdit",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WorkoutViewDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutViewDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+              }
+            ]
+          },
+          "onEdit": {
+            "name": "onEdit",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WorkoutViewDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutViewDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WorkoutViewDrawerProps",
+              "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WorkoutViewDrawerProps",
+                "fileName": "src/components/WODEditor/WorkoutViewDrawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "workout": {
+          "name": "workout",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "WorkoutDB"
+          },
+          "table": {
+            "type": {
+              "summary": "WorkoutDB"
+            }
+          }
+        },
+        "canEdit": {
+          "name": "canEdit",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onEdit": {
+          "name": "onEdit",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

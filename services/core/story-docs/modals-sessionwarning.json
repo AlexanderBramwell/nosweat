@@ -1,0 +1,59 @@
+{
+  "components": {
+    "modals-sessionwarning": {
+      "id": "modals-sessionwarning",
+      "name": "SessionWarning",
+      "path": "./src/components/SessionWarning/SessionWarning.stories.tsx",
+      "import": "import SessionWarning from './SessionWarning';",
+      "stories": {
+        "modals-sessionwarning--default": {
+          "id": "modals-sessionwarning--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SessionWarning\n    isOpen\n    remainingTime=\"5 minutes\"\n    onExtend={() => {}}\n    onLogout={() => {}}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SessionWarning",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "remainingTime",
+              "text": "\n    remainingTime=\"5 minutes\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onExtend",
+              "text": "\n    onExtend={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onLogout",
+              "text": "\n    onLogout={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "remainingTime",
+                "onExtend",
+                "onLogout"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

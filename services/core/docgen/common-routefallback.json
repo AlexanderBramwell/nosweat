@@ -1,0 +1,18 @@
+{
+  "components": {
+    "common-routefallback": {
+      "id": "common-routefallback",
+      "path": "./src/components/common/RouteFallback/RouteFallback.stories.tsx",
+      "name": "RouteFallback",
+      "description": "Suspense fallback shown while a lazily-loaded route chunk downloads. It is\ndeliberately minimal and theme-neutral (uses `--color-accent`) so it reads\ncorrectly in both the gym and platform contexts, and it fills the content\narea without disturbing the surrounding navbar/footer chrome.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RouteFallback",
+        "exportName": "default",
+        "filePath": "src/components/common/RouteFallback/RouteFallback.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

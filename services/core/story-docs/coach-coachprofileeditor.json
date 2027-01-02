@@ -1,0 +1,38 @@
+{
+  "components": {
+    "coach-coachprofileeditor": {
+      "id": "coach-coachprofileeditor",
+      "name": "CoachProfileEditor",
+      "path": "./src/components/CoachProfileEditor/CoachProfileEditor.stories.tsx",
+      "import": "import { CoachProfileEditor } from './CoachProfileEditor';",
+      "stories": {
+        "coach-coachprofileeditor--default": {
+          "id": "coach-coachprofileeditor--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CoachProfileEditor onSave={() => {}} />;",
+          "template": [
+            "const Default = () => <CoachProfileEditor",
+            {
+              "kind": "attr",
+              "arg": "onSave",
+              "text": " onSave={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSave"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

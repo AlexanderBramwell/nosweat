@@ -1,0 +1,201 @@
+{
+  "components": {
+    "common-card": {
+      "id": "common-card",
+      "name": "Card",
+      "path": "./src/components/common/Card/Card.stories.tsx",
+      "import": "import Card from './Card';",
+      "stories": {
+        "common-card--raised": {
+          "id": "common-card--raised",
+          "name": "Raised",
+          "snippet": "const Raised = () => (\n  <Card variant=\"raised\" padding=\"normal\" hoverable={false}>\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Raised = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"raised\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "padding",
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "common-card--flat": {
+          "id": "common-card--flat",
+          "name": "Flat",
+          "snippet": "const Flat = () => (\n  <Card variant=\"flat\" padding=\"normal\" hoverable={false}>\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Flat = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"flat\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "padding",
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "common-card--outlined": {
+          "id": "common-card--outlined",
+          "name": "Outlined",
+          "snippet": "const Outlined = () => (\n  <Card variant=\"outlined\" padding=\"normal\" hoverable={false}>\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Outlined = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outlined\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "padding",
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        },
+        "common-card--hoverable": {
+          "id": "common-card--hoverable",
+          "name": "Hoverable",
+          "snippet": "const Hoverable = () => (\n  <Card variant=\"raised\" padding=\"normal\" hoverable>\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>\n  </Card>\n);",
+          "template": [
+            "const Hoverable = () => (\n  <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"raised\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "padding",
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>Unlimited Membership</h3>\n      <p style={{ color: 'var(--color-muted)' }}>\n        Train as often as you like, every day of the week.\n      </p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </Card>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

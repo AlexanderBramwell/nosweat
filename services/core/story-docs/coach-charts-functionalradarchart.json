@@ -1,0 +1,38 @@
+{
+  "components": {
+    "coach-charts-functionalradarchart": {
+      "id": "coach-charts-functionalradarchart",
+      "name": "FunctionalRadarChart",
+      "path": "./src/components/CoachAnalytics/Charts/FunctionalRadarChart.stories.tsx",
+      "import": "import { FunctionalRadarChart } from './FunctionalRadarChart';",
+      "stories": {
+        "coach-charts-functionalradarchart--default": {
+          "id": "coach-charts-functionalradarchart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FunctionalRadarChart\n    data={[\n      { pattern: 'squat', count: 12, percentage: 22 },\n      { pattern: 'hinge', count: 9, percentage: 16 },\n      { pattern: 'push', count: 8, percentage: 15 },\n      { pattern: 'pull', count: 10, percentage: 18 },\n      { pattern: 'lunge', count: 5, percentage: 9 },\n      { pattern: 'carry', count: 3, percentage: 6 },\n      { pattern: 'core', count: 6, percentage: 11 },\n      { pattern: 'monostructural', count: 2, percentage: 3 },\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FunctionalRadarChart",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n      { pattern: 'squat', count: 12, percentage: 22 },\n      { pattern: 'hinge', count: 9, percentage: 16 },\n      { pattern: 'push', count: 8, percentage: 15 },\n      { pattern: 'pull', count: 10, percentage: 18 },\n      { pattern: 'lunge', count: 5, percentage: 9 },\n      { pattern: 'carry', count: 3, percentage: 6 },\n      { pattern: 'core', count: 6, percentage: 11 },\n      { pattern: 'monostructural', count: 2, percentage: 3 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

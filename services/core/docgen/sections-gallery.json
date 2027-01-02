@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-gallery": {
+      "id": "sections-gallery",
+      "path": "./src/components/sections/Gallery/Gallery.stories.tsx",
+      "name": "Gallery",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Gallery",
+        "exportName": "default",
+        "filePath": "src/components/sections/Gallery/Gallery.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

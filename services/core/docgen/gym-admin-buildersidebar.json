@@ -1,0 +1,209 @@
+{
+  "components": {
+    "gym-admin-buildersidebar": {
+      "id": "gym-admin-buildersidebar",
+      "path": "./src/components/BuilderSidebar/BuilderSidebar.stories.tsx",
+      "name": "BuilderSidebar",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BuilderSidebar",
+        "exportName": "default",
+        "filePath": "src/components/BuilderSidebar/BuilderSidebar.tsx",
+        "props": {
+          "onDraftChange": {
+            "name": "onDraftChange",
+            "required": false,
+            "type": {
+              "name": "(data: Partial<GymBranding> | null) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BuilderSidebarProps",
+              "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BuilderSidebarProps",
+                "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+              }
+            ]
+          },
+          "onDirtyChange": {
+            "name": "onDirtyChange",
+            "required": false,
+            "type": {
+              "name": "(dirty: boolean) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BuilderSidebarProps",
+              "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BuilderSidebarProps",
+                "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+              }
+            ]
+          },
+          "onNavigatePage": {
+            "name": "onNavigatePage",
+            "required": false,
+            "type": {
+              "name": "(path: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BuilderSidebarProps",
+              "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BuilderSidebarProps",
+                "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+              }
+            ]
+          },
+          "activePage": {
+            "name": "activePage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BuilderSidebarProps",
+              "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BuilderSidebarProps",
+                "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+              }
+            ]
+          },
+          "viewAsRole": {
+            "name": "viewAsRole",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"admin\" | \"coach\" | \"member\" | \"public\"",
+              "value": [
+                {
+                  "value": "\"admin\""
+                },
+                {
+                  "value": "\"coach\""
+                },
+                {
+                  "value": "\"member\""
+                },
+                {
+                  "value": "\"public\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'admin'"
+            },
+            "parent": {
+              "name": "BuilderSidebarProps",
+              "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BuilderSidebarProps",
+                "fileName": "src/components/BuilderSidebar/BuilderSidebar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onDraftChange": {
+          "name": "onDraftChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(data: Partial<GymBranding> | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: Partial<GymBranding> | null) => void"
+            }
+          }
+        },
+        "onDirtyChange": {
+          "name": "onDirtyChange",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(dirty: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(dirty: boolean) => void"
+            }
+          }
+        },
+        "onNavigatePage": {
+          "name": "onNavigatePage",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(path: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(path: string) => void"
+            }
+          }
+        },
+        "activePage": {
+          "name": "activePage",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "viewAsRole": {
+          "name": "viewAsRole",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"admin\" | \"coach\" | \"member\" | \"public\"",
+            "name": "enum",
+            "value": [
+              "admin",
+              "coach",
+              "member",
+              "public"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"admin\" | \"coach\" | \"member\" | \"public\""
+            },
+            "defaultValue": {
+              "summary": "'admin'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

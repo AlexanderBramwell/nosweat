@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-cta": {
+      "id": "sections-cta",
+      "path": "./src/components/sections/CTA/CTA.stories.tsx",
+      "name": "CTA",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CTA",
+        "exportName": "default",
+        "filePath": "src/components/sections/CTA/CTA.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

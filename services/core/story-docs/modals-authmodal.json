@@ -1,0 +1,130 @@
+{
+  "components": {
+    "modals-authmodal": {
+      "id": "modals-authmodal",
+      "name": "AuthModal",
+      "path": "./src/components/AuthModal/AuthModal.stories.tsx",
+      "import": "import AuthModal from './AuthModal';",
+      "stories": {
+        "modals-authmodal--login": {
+          "id": "modals-authmodal--login",
+          "name": "Login",
+          "snippet": "const Login = () => <AuthModal isOpen onClose={() => {}} initialMode=\"login\" />;",
+          "template": [
+            "const Login = () => <AuthModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialMode",
+              "text": " initialMode=\"login\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "initialMode"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "modals-authmodal--signup": {
+          "id": "modals-authmodal--signup",
+          "name": "Signup",
+          "snippet": "const Signup = () => (\n  <AuthModal isOpen onClose={() => {}} initialMode=\"signup\" />\n);",
+          "template": [
+            "const Signup = () => (\n  <AuthModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialMode",
+              "text": " initialMode=\"signup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "initialMode"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "modals-authmodal--reset-password": {
+          "id": "modals-authmodal--reset-password",
+          "name": "Reset Password",
+          "snippet": "const ResetPassword = () => (\n  <AuthModal isOpen onClose={() => {}} initialMode=\"reset\" />\n);",
+          "template": [
+            "const ResetPassword = () => (\n  <AuthModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "initialMode",
+              "text": " initialMode=\"reset\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose",
+                "initialMode"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

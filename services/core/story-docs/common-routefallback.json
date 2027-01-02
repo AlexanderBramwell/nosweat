@@ -1,0 +1,30 @@
+{
+  "components": {
+    "common-routefallback": {
+      "id": "common-routefallback",
+      "name": "RouteFallback",
+      "path": "./src/components/common/RouteFallback/RouteFallback.stories.tsx",
+      "import": "import RouteFallback from './RouteFallback';",
+      "stories": {
+        "common-routefallback--default": {
+          "id": "common-routefallback--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RouteFallback />;",
+          "template": [
+            "const Default = () => <RouteFallback",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

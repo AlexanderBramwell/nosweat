@@ -1,0 +1,47 @@
+{
+  "components": {
+    "sections-gallery": {
+      "id": "sections-gallery",
+      "name": "Gallery",
+      "path": "./src/components/sections/Gallery/Gallery.stories.tsx",
+      "import": "import Gallery from './Gallery';",
+      "stories": {
+        "sections-gallery--grid": {
+          "id": "sections-gallery--grid",
+          "name": "Grid",
+          "snippet": "const Grid = () => <Gallery />;",
+          "template": [
+            "const Grid = () => <Gallery",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "sections-gallery--carousel": {
+          "id": "sections-gallery--carousel",
+          "name": "Carousel",
+          "snippet": "const Carousel = () => <Gallery />;",
+          "template": [
+            "const Carousel = () => <Gallery",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

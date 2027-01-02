@@ -1,0 +1,20 @@
+{
+  "components": {
+    "common-illustrations": {
+      "id": "common-illustrations",
+      "name": "Illustrations",
+      "path": "./src/components/common/illustrations/Illustrations.stories.tsx",
+      "stories": {
+        "common-illustrations--gallery": {
+          "id": "common-illustrations--gallery",
+          "name": "Gallery",
+          "snippet": "const Gallery = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>\n    {ALL.map(([label, Illustration]) => (\n      <Cell key={label} label={label}>\n        <Illustration className=\"\" />\n      </Cell>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Gallery = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>\n    {ALL.map(([label, Illustration]) => (\n      <Cell key={label} label={label}>\n        <Illustration className=\"\" />\n      </Cell>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gym-admin-platformbillingpanel": {
+      "id": "gym-admin-platformbillingpanel",
+      "name": "PlatformBillingPanel",
+      "path": "./src/components/GymAdmin/PlatformBillingPanel.stories.tsx",
+      "import": "import PlatformBillingPanel from './PlatformBillingPanel';",
+      "stories": {
+        "gym-admin-platformbillingpanel--default": {
+          "id": "gym-admin-platformbillingpanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PlatformBillingPanel />;",
+          "template": [
+            "const Default = () => <PlatformBillingPanel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,149 @@
+{
+  "components": {
+    "modals-sessionwarning": {
+      "id": "modals-sessionwarning",
+      "path": "./src/components/SessionWarning/SessionWarning.stories.tsx",
+      "name": "SessionWarning",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SessionWarning",
+        "exportName": "default",
+        "filePath": "src/components/SessionWarning/SessionWarning.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SessionWarningProps",
+              "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SessionWarningProps",
+                "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+              }
+            ]
+          },
+          "remainingTime": {
+            "name": "remainingTime",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SessionWarningProps",
+              "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SessionWarningProps",
+                "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+              }
+            ]
+          },
+          "onExtend": {
+            "name": "onExtend",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SessionWarningProps",
+              "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SessionWarningProps",
+                "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+              }
+            ]
+          },
+          "onLogout": {
+            "name": "onLogout",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SessionWarningProps",
+              "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SessionWarningProps",
+                "fileName": "src/components/SessionWarning/SessionWarning.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "remainingTime": {
+          "name": "remainingTime",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onExtend": {
+          "name": "onExtend",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onLogout": {
+          "name": "onLogout",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

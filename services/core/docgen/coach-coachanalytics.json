@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coach-coachanalytics": {
+      "id": "coach-coachanalytics",
+      "path": "./src/components/CoachAnalytics/CoachAnalytics.stories.tsx",
+      "name": "CoachAnalytics",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CoachAnalytics",
+        "exportName": "CoachAnalytics",
+        "filePath": "src/components/CoachAnalytics/CoachAnalytics.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

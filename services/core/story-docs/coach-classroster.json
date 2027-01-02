@@ -1,0 +1,281 @@
+{
+  "components": {
+    "coach-classroster": {
+      "id": "coach-classroster",
+      "name": "ClassRosterList",
+      "path": "./src/components/ClassRoster/ClassRosterList.stories.tsx",
+      "import": "import { ClassRosterList } from './ClassRosterList';",
+      "stories": {
+        "coach-classroster--with-bookings": {
+          "id": "coach-classroster--with-bookings",
+          "name": "With Bookings",
+          "snippet": "const WithBookings = () => (\n  <ClassRosterList\n    date={new Date('2026-01-15T12:00:00')}\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}\n    entries={[\n      { bookingId: '1', classId: 'a', name: 'Alex Morgan', bookingType: 'membership', attended: true },\n      { bookingId: '2', classId: 'a', name: 'Jordan Blake', bookingType: 'trial', attended: false },\n      { bookingId: '3', classId: 'a', name: 'Sam Rivera', bookingType: 'day-pass', attended: null },\n    ]}\n    status=\"ready\"\n    onMark={() => {}}\n    onPreviousDay={() => {}}\n    onNextDay={() => {}}\n  />\n);",
+          "template": [
+            "const WithBookings = () => (\n  <ClassRosterList",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n    date={new Date('2026-01-15T12:00:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classes",
+              "text": "\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entries",
+              "text": "\n    entries={[\n      { bookingId: '1', classId: 'a', name: 'Alex Morgan', bookingType: 'membership', attended: true },\n      { bookingId: '2', classId: 'a', name: 'Jordan Blake', bookingType: 'trial', attended: false },\n      { bookingId: '3', classId: 'a', name: 'Sam Rivera', bookingType: 'day-pass', attended: null },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"ready\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMark",
+              "text": "\n    onMark={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreviousDay",
+              "text": "\n    onPreviousDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNextDay",
+              "text": "\n    onNextDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "classes",
+                "entries",
+                "status",
+                "onMark",
+                "onPreviousDay",
+                "onNextDay"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "coach-classroster--future-day": {
+          "id": "coach-classroster--future-day",
+          "name": "Future Day",
+          "snippet": "const FutureDay = () => (\n  <ClassRosterList\n    date={new Date('2026-01-15T12:00:00')}\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}\n    entries={[\n      { bookingId: '1', classId: 'a', name: 'Alex Morgan', bookingType: 'membership', attended: true },\n      { bookingId: '2', classId: 'a', name: 'Jordan Blake', bookingType: 'trial', attended: false },\n      { bookingId: '3', classId: 'a', name: 'Sam Rivera', bookingType: 'day-pass', attended: null },\n    ]}\n    status=\"ready\"\n    onMark={undefined}\n    onPreviousDay={() => {}}\n    onNextDay={() => {}}\n  />\n);",
+          "template": [
+            "const FutureDay = () => (\n  <ClassRosterList",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n    date={new Date('2026-01-15T12:00:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classes",
+              "text": "\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entries",
+              "text": "\n    entries={[\n      { bookingId: '1', classId: 'a', name: 'Alex Morgan', bookingType: 'membership', attended: true },\n      { bookingId: '2', classId: 'a', name: 'Jordan Blake', bookingType: 'trial', attended: false },\n      { bookingId: '3', classId: 'a', name: 'Sam Rivera', bookingType: 'day-pass', attended: null },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"ready\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMark",
+              "text": "\n    onMark={undefined}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreviousDay",
+              "text": "\n    onPreviousDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNextDay",
+              "text": "\n    onNextDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "classes",
+                "entries",
+                "status",
+                "onMark",
+                "onPreviousDay",
+                "onNextDay"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "coach-classroster--no-classes": {
+          "id": "coach-classroster--no-classes",
+          "name": "No Classes",
+          "snippet": "const NoClasses = () => (\n  <ClassRosterList\n    date={new Date('2026-01-15T12:00:00')}\n    classes={[]}\n    entries={[]}\n    status=\"ready\"\n    onMark={() => {}}\n    onPreviousDay={() => {}}\n    onNextDay={() => {}}\n  />\n);",
+          "template": [
+            "const NoClasses = () => (\n  <ClassRosterList",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n    date={new Date('2026-01-15T12:00:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classes",
+              "text": "\n    classes={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entries",
+              "text": "\n    entries={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"ready\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMark",
+              "text": "\n    onMark={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreviousDay",
+              "text": "\n    onPreviousDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNextDay",
+              "text": "\n    onNextDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "classes",
+                "entries",
+                "status",
+                "onMark",
+                "onPreviousDay",
+                "onNextDay"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "coach-classroster--load-error": {
+          "id": "coach-classroster--load-error",
+          "name": "Load Error",
+          "snippet": "const LoadError = () => (\n  <ClassRosterList\n    date={new Date('2026-01-15T12:00:00')}\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}\n    entries={[]}\n    status=\"error\"\n    onMark={() => {}}\n    onPreviousDay={() => {}}\n    onNextDay={() => {}}\n  />\n);",
+          "template": [
+            "const LoadError = () => (\n  <ClassRosterList",
+            {
+              "kind": "attr",
+              "arg": "date",
+              "text": "\n    date={new Date('2026-01-15T12:00:00')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "classes",
+              "text": "\n    classes={[\n      { classId: 'a', time: '6:00 AM', className: 'Group Training', maxCapacity: 16, classDateISO: '2026-01-15T06:00:00Z' },\n      { classId: 'b', time: '5:30 PM', className: 'Open Gym', maxCapacity: 12, classDateISO: '2026-01-15T17:30:00Z' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "entries",
+              "text": "\n    entries={[]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "status",
+              "text": "\n    status=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onMark",
+              "text": "\n    onMark={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPreviousDay",
+              "text": "\n    onPreviousDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onNextDay",
+              "text": "\n    onNextDay={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "date",
+                "classes",
+                "entries",
+                "status",
+                "onMark",
+                "onPreviousDay",
+                "onNextDay"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

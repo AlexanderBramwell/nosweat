@@ -1,0 +1,93 @@
+{
+  "components": {
+    "common-featureicon": {
+      "id": "common-featureicon",
+      "path": "./src/components/common/FeatureIcon.stories.tsx",
+      "name": "FeatureIcon",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FeatureIcon",
+        "exportName": "default",
+        "filePath": "src/components/common/FeatureIcon.tsx",
+        "props": {
+          "featureKey": {
+            "name": "featureKey",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+              "value": [
+                {
+                  "value": "\"class_booking\""
+                },
+                {
+                  "value": "\"wod_programming\""
+                },
+                {
+                  "value": "\"coach_profiles\""
+                },
+                {
+                  "value": "\"day_passes\""
+                },
+                {
+                  "value": "\"trial_memberships\""
+                },
+                {
+                  "value": "\"service_booking\""
+                },
+                {
+                  "value": "\"coach_analytics\""
+                },
+                {
+                  "value": "\"member_management\""
+                },
+                {
+                  "value": "\"custom_domain\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureIconProps",
+              "fileName": "src/components/common/FeatureIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureIconProps",
+                "fileName": "src/components/common/FeatureIcon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "featureKey": {
+          "name": "featureKey",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+            "name": "enum",
+            "value": [
+              "class_booking",
+              "wod_programming",
+              "coach_profiles",
+              "day_passes",
+              "trial_memberships",
+              "service_booking",
+              "coach_analytics",
+              "member_management",
+              "custom_domain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

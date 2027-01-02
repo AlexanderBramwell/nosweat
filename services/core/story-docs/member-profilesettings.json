@@ -1,0 +1,30 @@
+{
+  "components": {
+    "member-profilesettings": {
+      "id": "member-profilesettings",
+      "name": "ProfileSettings",
+      "path": "./src/components/ProfileSettings/ProfileSettings.stories.tsx",
+      "import": "import ProfileSettings from './ProfileSettings';",
+      "stories": {
+        "member-profilesettings--default": {
+          "id": "member-profilesettings--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ProfileSettings />;",
+          "template": [
+            "const Default = () => <ProfileSettings",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

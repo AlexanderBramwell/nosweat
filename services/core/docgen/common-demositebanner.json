@@ -1,0 +1,18 @@
+{
+  "components": {
+    "common-demositebanner": {
+      "id": "common-demositebanner",
+      "path": "./src/components/common/DemoSiteBanner/DemoSiteBanner.stories.tsx",
+      "name": "DemoSiteBanner",
+      "description": "A persistent banner shown on the demo/example gym site, making it clear this\nis a preview with example data and offering a way back to the dashboard.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DemoSiteBanner",
+        "exportName": "default",
+        "filePath": "src/components/common/DemoSiteBanner/DemoSiteBanner.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

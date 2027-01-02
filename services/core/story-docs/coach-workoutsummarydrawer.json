@@ -1,0 +1,77 @@
+{
+  "components": {
+    "coach-workoutsummarydrawer": {
+      "id": "coach-workoutsummarydrawer",
+      "name": "WorkoutSummaryDrawer",
+      "path": "./src/components/WODEditor/WorkoutSummaryDrawer.stories.tsx",
+      "import": "import { WorkoutSummaryDrawer } from './WorkoutSummaryDrawer';\nimport { mockSectionMovements } from '../../../.storybook/mockData';",
+      "stories": {
+        "coach-workoutsummarydrawer--default": {
+          "id": "coach-workoutsummarydrawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <WorkoutSummaryDrawer\n    sectionMovements={mockSectionMovements}\n    onRemoveMovement={() => {}}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <WorkoutSummaryDrawer",
+            {
+              "kind": "attr",
+              "arg": "sectionMovements",
+              "text": "\n    sectionMovements={mockSectionMovements}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemoveMovement",
+              "text": "\n    onRemoveMovement={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sectionMovements",
+                "onRemoveMovement"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "coach-workoutsummarydrawer--empty": {
+          "id": "coach-workoutsummarydrawer--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <WorkoutSummaryDrawer\n    sectionMovements={{ warmup: [], strength: [], metcon: [], cooldown: [] }}\n    onRemoveMovement={() => {}}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <WorkoutSummaryDrawer",
+            {
+              "kind": "attr",
+              "arg": "sectionMovements",
+              "text": "\n    sectionMovements={{ warmup: [], strength: [], metcon: [], cooldown: [] }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRemoveMovement",
+              "text": "\n    onRemoveMovement={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sectionMovements",
+                "onRemoveMovement"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

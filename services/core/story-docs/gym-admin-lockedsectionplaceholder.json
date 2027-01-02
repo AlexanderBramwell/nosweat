@@ -1,0 +1,38 @@
+{
+  "components": {
+    "gym-admin-lockedsectionplaceholder": {
+      "id": "gym-admin-lockedsectionplaceholder",
+      "name": "LockedSectionPlaceholder",
+      "path": "./src/components/GymAdmin/LockedSectionPlaceholder.stories.tsx",
+      "import": "import LockedSectionPlaceholder from './LockedSectionPlaceholder';",
+      "stories": {
+        "gym-admin-lockedsectionplaceholder--default": {
+          "id": "gym-admin-lockedsectionplaceholder--default",
+          "name": "Default",
+          "snippet": "const Default = () => <LockedSectionPlaceholder feature=\"wod_programming\" />;",
+          "template": [
+            "const Default = () => <LockedSectionPlaceholder",
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": " feature=\"wod_programming\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "feature"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

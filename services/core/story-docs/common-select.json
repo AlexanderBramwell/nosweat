@@ -1,0 +1,119 @@
+{
+  "components": {
+    "common-select": {
+      "id": "common-select",
+      "name": "Select",
+      "path": "./src/components/common/Select/Select.stories.tsx",
+      "import": "import { Select } from './Select';",
+      "stories": {
+        "common-select--default": {
+          "id": "common-select--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Interactive\n  options={[\n    { value: 'amrap', label: 'AMRAP' },\n    { value: 'for-time', label: 'For Time' },\n    { value: 'emom', label: 'EMOM' },\n    { value: 'strength', label: 'Strength' },\n  ]}\n  value=\"amrap\"\n  placeholder=\"Select workout type...\"\n  disabled={false}\n  onChange={() => {}}\n/>;",
+          "template": [
+            "const Default = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[\n    { value: 'amrap', label: 'AMRAP' },\n    { value: 'for-time', label: 'For Time' },\n    { value: 'emom', label: 'EMOM' },\n    { value: 'strength', label: 'Strength' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"amrap\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select workout type...\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "placeholder",
+                "disabled",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        },
+        "common-select--disabled": {
+          "id": "common-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Interactive\n  options={[\n    { value: 'amrap', label: 'AMRAP' },\n    { value: 'for-time', label: 'For Time' },\n    { value: 'emom', label: 'EMOM' },\n    { value: 'strength', label: 'Strength' },\n  ]}\n  value=\"amrap\"\n  placeholder=\"Select workout type...\"\n  disabled\n  onChange={() => {}}\n/>;",
+          "template": [
+            "const Disabled = () => <Interactive",
+            {
+              "kind": "attr",
+              "arg": "options",
+              "text": "\n  options={[\n    { value: 'amrap', label: 'AMRAP' },\n    { value: 'for-time', label: 'For Time' },\n    { value: 'emom', label: 'EMOM' },\n    { value: 'strength', label: 'Strength' },\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n  value=\"amrap\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n  placeholder=\"Select workout type...\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={() => {}}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "options",
+                "value",
+                "placeholder",
+                "disabled",
+                "onChange"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n/>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,318 @@
+{
+  "components": {
+    "common-glasscard": {
+      "id": "common-glasscard",
+      "name": "GlassCard",
+      "path": "./src/components/common/GlassCard/GlassCard.stories.tsx",
+      "import": "import GlassCard from './GlassCard';",
+      "stories": {
+        "common-glasscard--accent": {
+          "id": "common-glasscard--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => (\n  <GlassCard\n    blur=\"normal\"\n    tint=\"accent\"\n    padding=\"normal\"\n    hoverable\n    glow={false}\n  >\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>\n  </GlassCard>\n);",
+          "template": [
+            "const Accent = () => (\n  <GlassCard",
+            {
+              "kind": "attr",
+              "arg": "blur",
+              "text": "\n    blur=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tint",
+              "text": "\n    tint=\"accent\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n    padding=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": "\n    hoverable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": "\n    glow={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "blur",
+                "tint",
+                "padding",
+                "hoverable",
+                "glow",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </GlassCard>\n);"
+          ]
+        },
+        "common-glasscard--secondary": {
+          "id": "common-glasscard--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <GlassCard\n    blur=\"normal\"\n    tint=\"secondary\"\n    padding=\"normal\"\n    hoverable\n    glow={false}\n  >\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>\n  </GlassCard>\n);",
+          "template": [
+            "const Secondary = () => (\n  <GlassCard",
+            {
+              "kind": "attr",
+              "arg": "blur",
+              "text": "\n    blur=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tint",
+              "text": "\n    tint=\"secondary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n    padding=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": "\n    hoverable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": "\n    glow={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "blur",
+                "tint",
+                "padding",
+                "hoverable",
+                "glow",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </GlassCard>\n);"
+          ]
+        },
+        "common-glasscard--neutral": {
+          "id": "common-glasscard--neutral",
+          "name": "Neutral",
+          "snippet": "const Neutral = () => (\n  <GlassCard\n    blur=\"normal\"\n    tint=\"neutral\"\n    padding=\"normal\"\n    hoverable\n    glow={false}\n  >\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>\n  </GlassCard>\n);",
+          "template": [
+            "const Neutral = () => (\n  <GlassCard",
+            {
+              "kind": "attr",
+              "arg": "blur",
+              "text": "\n    blur=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tint",
+              "text": "\n    tint=\"neutral\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n    padding=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": "\n    hoverable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": "\n    glow={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "blur",
+                "tint",
+                "padding",
+                "hoverable",
+                "glow",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </GlassCard>\n);"
+          ]
+        },
+        "common-glasscard--glowing": {
+          "id": "common-glasscard--glowing",
+          "name": "Glowing",
+          "snippet": "const Glowing = () => (\n  <GlassCard blur=\"normal\" tint=\"accent\" padding=\"normal\" hoverable glow>\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>\n  </GlassCard>\n);",
+          "template": [
+            "const Glowing = () => (\n  <GlassCard",
+            {
+              "kind": "attr",
+              "arg": "blur",
+              "text": " blur=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "tint",
+              "text": " tint=\"accent\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"normal\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": " glow",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "blur",
+                "tint",
+                "padding",
+                "hoverable",
+                "glow",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </GlassCard>\n);"
+          ]
+        },
+        "common-glasscard--strong-blur": {
+          "id": "common-glasscard--strong-blur",
+          "name": "Strong Blur",
+          "snippet": "const StrongBlur = () => (\n  <GlassCard\n    blur=\"strong\"\n    tint=\"accent\"\n    padding=\"normal\"\n    hoverable\n    glow={false}\n  >\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>\n  </GlassCard>\n);",
+          "template": [
+            "const StrongBlur = () => (\n  <GlassCard",
+            {
+              "kind": "attr",
+              "arg": "blur",
+              "text": "\n    blur=\"strong\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "tint",
+              "text": "\n    tint=\"accent\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n    padding=\"normal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": "\n    hoverable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "glow",
+              "text": "\n    glow={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "blur",
+                "tint",
+                "padding",
+                "hoverable",
+                "glow",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <div>\n      <h3 style={{ marginTop: 0 }}>This Week</h3>\n      <p style={{ margin: 0, color: 'var(--color-muted)' }}>24 classes booked across the gym.</p>\n    </div>",
+              "space": "\n    "
+            },
+            "\n  </GlassCard>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

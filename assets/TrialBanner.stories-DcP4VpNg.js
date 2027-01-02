@@ -1,0 +1,18 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./react-zAC5UQ6u.js";import{c as n,l as r,n as i,t as a}from"./decorators-3R1MkZ9f.js";import{o,r as s}from"./TenantContext-CSV8cNGW.js";import{n as c,t as l}from"./supabase-BYzobnEe.js";import{t as u}from"./jsx-runtime-tLXMZmm6.js";import{c as d,r as f}from"./mockData-BeFnxeZ8.js";var p,m,h;function g(){return(g=e((()=>{p=t(),s(),n(),l(),m=u(),h=()=>{let{gym:e,refreshTenant:t}=o(),{user:n}=r(),[i,a]=p.useState(0),[s,l]=p.useState(!1),u=e&&n?.id===e.owner_id;if(p.useEffect(()=>{e&&e.trial_status===`active`&&(async()=>{let{count:t}=await c.from(`profiles`).select(`*`,{count:`exact`,head:!0}).eq(`gym_id`,e.id).eq(`role`,`member`);t!==null&&a(t)})()},[e]),!e||!e.trial_end_date||e.trial_status!==`active`&&e.trial_status!==`expired`)return null;let d=new Date,f=new Date(e.trial_end_date),h=Math.max(0,Math.ceil((f.getTime()-d.getTime())/864e5)),g=h===0||e.trial_status===`expired`,_=async()=>{if(e){l(!0);try{await c.from(`gyms`).update({trial_status:`active`,trial_start_date:new Date().toISOString(),trial_end_date:new Date(Date.now()+12096e5).toISOString()}).eq(`id`,e.id),await t()}finally{l(!1)}}},v={display:`flex`,alignItems:`center`,justifyContent:`center`,gap:`1rem`,padding:`0.5rem 1rem`,background:g?`linear-gradient(90deg, #dc2626 0%, #ef4444 100%)`:`linear-gradient(90deg, #2563eb 0%, #7c3aed 100%)`,color:`#ffffff`,fontSize:`0.875rem`,fontWeight:500,textAlign:`center`,zIndex:100,fontFamily:`'Inter', -apple-system, BlinkMacSystemFont, sans-serif`},y={color:`#ffffff`,fontWeight:700,textDecoration:`underline`,textUnderlineOffset:`2px`},b={background:`rgba(255, 255, 255, 0.2)`,border:`1px solid rgba(255, 255, 255, 0.4)`,color:`#ffffff`,padding:`0.2rem 0.6rem`,borderRadius:`6px`,fontSize:`0.75rem`,fontWeight:600,cursor:s?`wait`:`pointer`,opacity:s?.6:1,fontFamily:`inherit`};return g?m.jsxs(`div`,{style:v,children:[m.jsx(`span`,{children:`Your free trial has ended.`}),m.jsx(`a`,{href:`/subscribe`,style:y,children:`Upgrade now`}),u&&m.jsx(`button`,{style:b,onClick:_,disabled:s,children:s?`Resetting...`:`Reset trial`})]}):m.jsxs(`div`,{style:v,children:[m.jsxs(`span`,{children:[`Free trial: `,m.jsxs(`strong`,{children:[h,` day`,h===1?``:`s`,` left`]}),` `,`·`,` `,m.jsxs(`strong`,{children:[i,`/`,e.trial_member_limit]}),` members`]}),m.jsx(`a`,{href:`/subscribe`,style:y,children:`Upgrade`}),u&&m.jsx(`button`,{style:b,onClick:_,disabled:s,children:s?`Resetting...`:`Reset trial`})]})}})))()}var _,v,y,b;function x(){return(x=e((()=>{g(),a(),f(),_={title:`Common/TrialBanner`,component:h,parameters:{layout:`fullscreen`},decorators:[i]},v={parameters:{tenant:{gym:{...d,trial_status:`active`,trial_start_date:`2026-06-20`,trial_end_date:`2026-07-04`}}}},y={parameters:{tenant:{gym:{...d,trial_status:`expired`,trial_end_date:`2026-06-10`}}}},b=[`ActiveTrial`,`ExpiredTrial`],v.parameters={...v.parameters,docs:{...v.parameters?.docs,source:{originalSource:`{
+  parameters: {
+    tenant: {
+      gym: {
+        ...mockGym,
+        trial_status: 'active',
+        trial_start_date: '2026-06-20',
+        trial_end_date: '2026-07-04',
+      },
+    },
+  },
+}`,...v.parameters?.docs?.source}}},y.parameters={...y.parameters,docs:{...y.parameters?.docs,source:{originalSource:`{
+  parameters: {
+    tenant: {
+      gym: { ...mockGym, trial_status: 'expired', trial_end_date: '2026-06-10' },
+    },
+  },
+}`,...y.parameters?.docs?.source}}}})))()}x();export{v as ActiveTrial,y as ExpiredTrial,b as __namedExportsOrder,_ as default};

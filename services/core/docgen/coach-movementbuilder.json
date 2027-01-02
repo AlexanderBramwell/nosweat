@@ -1,0 +1,106 @@
+{
+  "components": {
+    "coach-movementbuilder": {
+      "id": "coach-movementbuilder",
+      "path": "./src/components/WODEditor/MovementBuilder.stories.tsx",
+      "name": "MovementBuilder",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MovementBuilder",
+        "exportName": "MovementBuilder",
+        "filePath": "src/components/WODEditor/MovementBuilder.tsx",
+        "props": {
+          "onAddMovement": {
+            "name": "onAddMovement",
+            "required": true,
+            "type": {
+              "name": "(selection: MovementSelection) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MovementBuilderProps",
+              "fileName": "src/components/WODEditor/MovementBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MovementBuilderProps",
+                "fileName": "src/components/WODEditor/MovementBuilder.tsx"
+              }
+            ]
+          },
+          "section": {
+            "name": "section",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"warmup\" | \"strength\" | \"metcon\" | \"cooldown\"",
+              "value": [
+                {
+                  "value": "\"warmup\""
+                },
+                {
+                  "value": "\"strength\""
+                },
+                {
+                  "value": "\"metcon\""
+                },
+                {
+                  "value": "\"cooldown\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MovementBuilderProps",
+              "fileName": "src/components/WODEditor/MovementBuilder.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MovementBuilderProps",
+                "fileName": "src/components/WODEditor/MovementBuilder.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onAddMovement": {
+          "name": "onAddMovement",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(selection: MovementSelection) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selection: MovementSelection) => void"
+            }
+          }
+        },
+        "section": {
+          "name": "section",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"warmup\" | \"strength\" | \"metcon\" | \"cooldown\"",
+            "name": "enum",
+            "value": [
+              "warmup",
+              "strength",
+              "metcon",
+              "cooldown"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"warmup\" | \"strength\" | \"metcon\" | \"cooldown\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

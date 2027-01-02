@@ -1,0 +1,84 @@
+{
+  "components": {
+    "common-closebutton": {
+      "id": "common-closebutton",
+      "name": "CloseButton",
+      "path": "./src/components/common/Modal/CloseButton.stories.tsx",
+      "import": "import CloseButton from './CloseButton';",
+      "stories": {
+        "common-closebutton--default": {
+          "id": "common-closebutton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <CloseButton aria-label=\"Close\" onClick={() => {}} />;",
+          "template": [
+            "const Default = () => <CloseButton",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Close\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onClick"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-closebutton--as-link": {
+          "id": "common-closebutton--as-link",
+          "name": "As Link",
+          "snippet": "const AsLink = () => (\n  <CloseButton aria-label=\"Close dialog\" onClick={undefined} href=\"#\" />\n);",
+          "template": [
+            "const AsLink = () => (\n  <CloseButton",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Close dialog\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={undefined}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"#\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onClick",
+                "href"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

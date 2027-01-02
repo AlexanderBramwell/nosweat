@@ -1,0 +1,17 @@
+{
+  "components": {
+    "gym-admin-gymsettings": {
+      "id": "gym-admin-gymsettings",
+      "path": "./src/components/GymAdmin/GymSettings.stories.tsx",
+      "name": "GymSettings",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "GymSettings",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/GymSettings.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

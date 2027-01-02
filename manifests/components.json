@@ -1,0 +1,818 @@
+{
+  "v": 1,
+  "components": {
+    "auth-authcompletionscreen": {
+      "id": "auth-authcompletionscreen",
+      "name": "AuthCompletionScreen",
+      "description": "Shared confirmation screen shown after a signup or a password-reset request:\nan icon, a title, a lead message, optional numbered next steps, a note, and a\nsingle acknowledge button.",
+      "docgen": {
+        "$ref": "../services/core/docgen/auth-authcompletionscreen.json#/components/auth-authcompletionscreen"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/auth-authcompletionscreen.json#/components/auth-authcompletionscreen"
+      }
+    },
+    "modals-authmodal": {
+      "id": "modals-authmodal",
+      "name": "AuthModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-authmodal.json#/components/modals-authmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-authmodal.json#/components/modals-authmodal"
+      }
+    },
+    "auth-passwordrequirementslist": {
+      "id": "auth-passwordrequirementslist",
+      "name": "PasswordRequirementsList",
+      "description": "Live checklist of the password rules plus the password-manager tip.",
+      "docgen": {
+        "$ref": "../services/core/docgen/auth-passwordrequirementslist.json#/components/auth-passwordrequirementslist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/auth-passwordrequirementslist.json#/components/auth-passwordrequirementslist"
+      }
+    },
+    "auth-passwordvisibilitytoggle": {
+      "id": "auth-passwordvisibilitytoggle",
+      "name": "PasswordVisibilityToggle",
+      "description": "Eye / eye-off button used to reveal or hide a password input.",
+      "docgen": {
+        "$ref": "../services/core/docgen/auth-passwordvisibilitytoggle.json#/components/auth-passwordvisibilitytoggle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/auth-passwordvisibilitytoggle.json#/components/auth-passwordvisibilitytoggle"
+      }
+    },
+    "gym-admin-buildersidebar": {
+      "id": "gym-admin-buildersidebar",
+      "name": "BuilderSidebar",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-buildersidebar.json#/components/gym-admin-buildersidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-buildersidebar.json#/components/gym-admin-buildersidebar"
+      }
+    },
+    "coach-classroster": {
+      "id": "coach-classroster",
+      "name": "ClassRosterList",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-classroster.json#/components/coach-classroster"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-classroster.json#/components/coach-classroster"
+      }
+    },
+    "coach-charts-functionalradarchart": {
+      "id": "coach-charts-functionalradarchart",
+      "name": "FunctionalRadarChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-charts-functionalradarchart.json#/components/coach-charts-functionalradarchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-charts-functionalradarchart.json#/components/coach-charts-functionalradarchart"
+      }
+    },
+    "coach-charts-heavydaytracker": {
+      "id": "coach-charts-heavydaytracker",
+      "name": "HeavyDayTracker",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-charts-heavydaytracker.json#/components/coach-charts-heavydaytracker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-charts-heavydaytracker.json#/components/coach-charts-heavydaytracker"
+      }
+    },
+    "coach-charts-modalitychart": {
+      "id": "coach-charts-modalitychart",
+      "name": "ModalityChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-charts-modalitychart.json#/components/coach-charts-modalitychart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-charts-modalitychart.json#/components/coach-charts-modalitychart"
+      }
+    },
+    "coach-charts-timedomainchart": {
+      "id": "coach-charts-timedomainchart",
+      "name": "TimeDomainChart",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-charts-timedomainchart.json#/components/coach-charts-timedomainchart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-charts-timedomainchart.json#/components/coach-charts-timedomainchart"
+      }
+    },
+    "coach-coachanalytics": {
+      "id": "coach-coachanalytics",
+      "name": "CoachAnalytics",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-coachanalytics.json#/components/coach-coachanalytics"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-coachanalytics.json#/components/coach-coachanalytics"
+      }
+    },
+    "coach-coachprofileeditor": {
+      "id": "coach-coachprofileeditor",
+      "name": "CoachProfileEditor",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-coachprofileeditor.json#/components/coach-coachprofileeditor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-coachprofileeditor.json#/components/coach-coachprofileeditor"
+      }
+    },
+    "modals-daypassmodal": {
+      "id": "modals-daypassmodal",
+      "name": "DayPassModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-daypassmodal.json#/components/modals-daypassmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-daypassmodal.json#/components/modals-daypassmodal"
+      }
+    },
+    "layout-footer": {
+      "id": "layout-footer",
+      "name": "Footer",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-footer.json#/components/layout-footer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-footer.json#/components/layout-footer"
+      }
+    },
+    "gym-admin-customdomainpanel": {
+      "id": "gym-admin-customdomainpanel",
+      "name": "CustomDomainPanel",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-customdomainpanel.json#/components/gym-admin-customdomainpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-customdomainpanel.json#/components/gym-admin-customdomainpanel"
+      }
+    },
+    "gym-admin-datamanagement": {
+      "id": "gym-admin-datamanagement",
+      "name": "DataManagement",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-datamanagement.json#/components/gym-admin-datamanagement"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-datamanagement.json#/components/gym-admin-datamanagement"
+      }
+    },
+    "gym-admin-featuredisablemodal": {
+      "id": "gym-admin-featuredisablemodal",
+      "name": "FeatureDisableModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-featuredisablemodal.json#/components/gym-admin-featuredisablemodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-featuredisablemodal.json#/components/gym-admin-featuredisablemodal"
+      }
+    },
+    "gym-admin-featuretogglepanel": {
+      "id": "gym-admin-featuretogglepanel",
+      "name": "FeatureTogglePanel",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-featuretogglepanel.json#/components/gym-admin-featuretogglepanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-featuretogglepanel.json#/components/gym-admin-featuretogglepanel"
+      }
+    },
+    "gym-admin-gymsettings": {
+      "id": "gym-admin-gymsettings",
+      "name": "GymSettings",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-gymsettings.json#/components/gym-admin-gymsettings"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-gymsettings.json#/components/gym-admin-gymsettings"
+      }
+    },
+    "gym-admin-imageupload": {
+      "id": "gym-admin-imageupload",
+      "name": "ImageUpload",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-imageupload.json#/components/gym-admin-imageupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-imageupload.json#/components/gym-admin-imageupload"
+      }
+    },
+    "gym-admin-lockedfeatureoverlay": {
+      "id": "gym-admin-lockedfeatureoverlay",
+      "name": "LockedFeatureOverlay",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-lockedfeatureoverlay.json#/components/gym-admin-lockedfeatureoverlay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-lockedfeatureoverlay.json#/components/gym-admin-lockedfeatureoverlay"
+      }
+    },
+    "gym-admin-lockedsectionplaceholder": {
+      "id": "gym-admin-lockedsectionplaceholder",
+      "name": "LockedSectionPlaceholder",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-lockedsectionplaceholder.json#/components/gym-admin-lockedsectionplaceholder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-lockedsectionplaceholder.json#/components/gym-admin-lockedsectionplaceholder"
+      }
+    },
+    "gym-admin-membershipspanel": {
+      "id": "gym-admin-membershipspanel",
+      "name": "MembershipsPanel",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-membershipspanel.json#/components/gym-admin-membershipspanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-membershipspanel.json#/components/gym-admin-membershipspanel"
+      }
+    },
+    "gym-admin-platformbillingpanel": {
+      "id": "gym-admin-platformbillingpanel",
+      "name": "PlatformBillingPanel",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-platformbillingpanel.json#/components/gym-admin-platformbillingpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-platformbillingpanel.json#/components/gym-admin-platformbillingpanel"
+      }
+    },
+    "gym-admin-stripeconnectpanel": {
+      "id": "gym-admin-stripeconnectpanel",
+      "name": "StripeConnectPanel",
+      "description": "Lets a gym owner connect their own Stripe account (Stripe Connect) so member\npayments - memberships, day passes, trials and service bookings - are paid\ndirectly to them. Until this is active, those payments cannot be collected.",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-stripeconnectpanel.json#/components/gym-admin-stripeconnectpanel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-stripeconnectpanel.json#/components/gym-admin-stripeconnectpanel"
+      }
+    },
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "name": "Navbar",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-navbar.json#/components/layout-navbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-navbar.json#/components/layout-navbar"
+      }
+    },
+    "member-profilesettings": {
+      "id": "member-profilesettings",
+      "name": "ProfileSettings",
+      "docgen": {
+        "$ref": "../services/core/docgen/member-profilesettings.json#/components/member-profilesettings"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/member-profilesettings.json#/components/member-profilesettings"
+      }
+    },
+    "modals-programmodal": {
+      "id": "modals-programmodal",
+      "name": "ProgramModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-programmodal.json#/components/modals-programmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-programmodal.json#/components/modals-programmodal"
+      }
+    },
+    "modals-servicebookingmodal": {
+      "id": "modals-servicebookingmodal",
+      "name": "ServiceBookingModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-servicebookingmodal.json#/components/modals-servicebookingmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-servicebookingmodal.json#/components/modals-servicebookingmodal"
+      }
+    },
+    "modals-servicepaymentform": {
+      "id": "modals-servicepaymentform",
+      "name": "ServicePaymentForm",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-servicepaymentform.json#/components/modals-servicepaymentform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-servicepaymentform.json#/components/modals-servicepaymentform"
+      }
+    },
+    "modals-sessionwarning": {
+      "id": "modals-sessionwarning",
+      "name": "SessionWarning",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-sessionwarning.json#/components/modals-sessionwarning"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-sessionwarning.json#/components/modals-sessionwarning"
+      }
+    },
+    "modals-stripecardsetupform": {
+      "id": "modals-stripecardsetupform",
+      "name": "StripeCardSetupForm",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-stripecardsetupform.json#/components/modals-stripecardsetupform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-stripecardsetupform.json#/components/modals-stripecardsetupform"
+      }
+    },
+    "modals-trialmodal": {
+      "id": "modals-trialmodal",
+      "name": "TrialModal",
+      "docgen": {
+        "$ref": "../services/core/docgen/modals-trialmodal.json#/components/modals-trialmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/modals-trialmodal.json#/components/modals-trialmodal"
+      }
+    },
+    "gym-admin-usermanagement": {
+      "id": "gym-admin-usermanagement",
+      "name": "UserManagement",
+      "docgen": {
+        "$ref": "../services/core/docgen/gym-admin-usermanagement.json#/components/gym-admin-usermanagement"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/gym-admin-usermanagement.json#/components/gym-admin-usermanagement"
+      }
+    },
+    "coach-movementbuilder": {
+      "id": "coach-movementbuilder",
+      "name": "MovementBuilder",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-movementbuilder.json#/components/coach-movementbuilder"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-movementbuilder.json#/components/coach-movementbuilder"
+      }
+    },
+    "coach-wodeditor": {
+      "id": "coach-wodeditor",
+      "name": "WODEditorEnhanced",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-wodeditor.json#/components/coach-wodeditor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-wodeditor.json#/components/coach-wodeditor"
+      }
+    },
+    "coach-workoutsummarydrawer": {
+      "id": "coach-workoutsummarydrawer",
+      "name": "WorkoutSummaryDrawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-workoutsummarydrawer.json#/components/coach-workoutsummarydrawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-workoutsummarydrawer.json#/components/coach-workoutsummarydrawer"
+      }
+    },
+    "coach-workoutviewdrawer": {
+      "id": "coach-workoutviewdrawer",
+      "name": "WorkoutViewDrawer",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-workoutviewdrawer.json#/components/coach-workoutviewdrawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-workoutviewdrawer.json#/components/coach-workoutviewdrawer"
+      }
+    },
+    "coach-weeklyvolume": {
+      "id": "coach-weeklyvolume",
+      "name": "WeeklyVolume",
+      "docgen": {
+        "$ref": "../services/core/docgen/coach-weeklyvolume.json#/components/coach-weeklyvolume"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/coach-weeklyvolume.json#/components/coach-weeklyvolume"
+      }
+    },
+    "common-animatedsection": {
+      "id": "common-animatedsection",
+      "name": "AnimatedSection",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-animatedsection.json#/components/common-animatedsection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-animatedsection.json#/components/common-animatedsection"
+      }
+    },
+    "common-button": {
+      "id": "common-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-button.json#/components/common-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-button.json#/components/common-button"
+      }
+    },
+    "common-card": {
+      "id": "common-card",
+      "name": "Card",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-card.json#/components/common-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-card.json#/components/common-card"
+      }
+    },
+    "common-cardfields": {
+      "id": "common-cardfields",
+      "name": "CardFields",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-cardfields.json#/components/common-cardfields"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-cardfields.json#/components/common-cardfields"
+      }
+    },
+    "common-configerror": {
+      "id": "common-configerror",
+      "name": "ConfigError",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-configerror.json#/components/common-configerror"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-configerror.json#/components/common-configerror"
+      }
+    },
+    "common-container": {
+      "id": "common-container",
+      "name": "Container",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-container.json#/components/common-container"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-container.json#/components/common-container"
+      }
+    },
+    "common-demositebanner": {
+      "id": "common-demositebanner",
+      "name": "DemoSiteBanner",
+      "description": "A persistent banner shown on the demo/example gym site, making it clear this\nis a preview with example data and offering a way back to the dashboard.",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-demositebanner.json#/components/common-demositebanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-demositebanner.json#/components/common-demositebanner"
+      }
+    },
+    "common-detailgrid": {
+      "id": "common-detailgrid",
+      "name": "DetailGrid",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-detailgrid.json#/components/common-detailgrid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-detailgrid.json#/components/common-detailgrid"
+      }
+    },
+    "common-durationinput": {
+      "id": "common-durationinput",
+      "name": "DurationInput",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-durationinput.json#/components/common-durationinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-durationinput.json#/components/common-durationinput"
+      }
+    },
+    "common-emptystatepreview": {
+      "id": "common-emptystatepreview",
+      "name": "EmptyStatePreview",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-emptystatepreview.json#/components/common-emptystatepreview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-emptystatepreview.json#/components/common-emptystatepreview"
+      }
+    },
+    "common-featuregate": {
+      "id": "common-featuregate",
+      "name": "FeatureGate",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-featuregate.json#/components/common-featuregate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-featuregate.json#/components/common-featuregate"
+      }
+    },
+    "common-featurenotenabled": {
+      "id": "common-featurenotenabled",
+      "name": "FeatureNotEnabled",
+      "description": "Friendly page-level fallback shown when a user navigates to a route\nwhose feature is disabled for their gym.",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-featurenotenabled.json#/components/common-featurenotenabled"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-featurenotenabled.json#/components/common-featurenotenabled"
+      }
+    },
+    "common-featureicon": {
+      "id": "common-featureicon",
+      "name": "FeatureIcon",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-featureicon.json#/components/common-featureicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-featureicon.json#/components/common-featureicon"
+      }
+    },
+    "common-glasscard": {
+      "id": "common-glasscard",
+      "name": "GlassCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-glasscard.json#/components/common-glasscard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-glasscard.json#/components/common-glasscard"
+      }
+    },
+    "common-glassdivider": {
+      "id": "common-glassdivider",
+      "name": "GlassDivider",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-glassdivider.json#/components/common-glassdivider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-glassdivider.json#/components/common-glassdivider"
+      }
+    },
+    "common-gradienttext": {
+      "id": "common-gradienttext",
+      "name": "GradientText",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-gradienttext.json#/components/common-gradienttext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-gradienttext.json#/components/common-gradienttext"
+      }
+    },
+    "common-icons": {
+      "id": "common-icons",
+      "name": "Icons",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-icons.json#/components/common-icons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-icons.json#/components/common-icons"
+      }
+    },
+    "common-infobox": {
+      "id": "common-infobox",
+      "name": "InfoBox",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-infobox.json#/components/common-infobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-infobox.json#/components/common-infobox"
+      }
+    },
+    "common-infotooltip": {
+      "id": "common-infotooltip",
+      "name": "InfoTooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-infotooltip.json#/components/common-infotooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-infotooltip.json#/components/common-infotooltip"
+      }
+    },
+    "common-logo": {
+      "id": "common-logo",
+      "name": "Logo",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-logo.json#/components/common-logo"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-logo.json#/components/common-logo"
+      }
+    },
+    "common-closebutton": {
+      "id": "common-closebutton",
+      "name": "CloseButton",
+      "description": "Reusable close button (×) used by Modal and any panel/page that needs a dismiss action.\nRenders as a <button> when onClick is provided, or an <a> when href is provided.",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-closebutton.json#/components/common-closebutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-closebutton.json#/components/common-closebutton"
+      }
+    },
+    "common-modal": {
+      "id": "common-modal",
+      "name": "Modal",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-modal.json#/components/common-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-modal.json#/components/common-modal"
+      }
+    },
+    "common-numberinput": {
+      "id": "common-numberinput",
+      "name": "NumberInput",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-numberinput.json#/components/common-numberinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-numberinput.json#/components/common-numberinput"
+      }
+    },
+    "common-routefallback": {
+      "id": "common-routefallback",
+      "name": "RouteFallback",
+      "description": "Suspense fallback shown while a lazily-loaded route chunk downloads. It is\ndeliberately minimal and theme-neutral (uses `--color-accent`) so it reads\ncorrectly in both the gym and platform contexts, and it fills the content\narea without disturbing the surrounding navbar/footer chrome.",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-routefallback.json#/components/common-routefallback"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-routefallback.json#/components/common-routefallback"
+      }
+    },
+    "common-section": {
+      "id": "common-section",
+      "name": "Section",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-section.json#/components/common-section"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-section.json#/components/common-section"
+      }
+    },
+    "common-sectionnav": {
+      "id": "common-sectionnav",
+      "name": "SectionNav",
+      "description": "A section/step navigator with a shared dotted-list look. Use the floating\nvariant for scroll pages (pair with useScrollSpy) and the inline variant for\na checklist-style panel. Theme-adaptive via --color-* tokens.",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-sectionnav.json#/components/common-sectionnav"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-sectionnav.json#/components/common-sectionnav"
+      }
+    },
+    "common-select": {
+      "id": "common-select",
+      "name": "Select",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-select.json#/components/common-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-select.json#/components/common-select"
+      }
+    },
+    "common-selectablecard": {
+      "id": "common-selectablecard",
+      "name": "SelectableCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-selectablecard.json#/components/common-selectablecard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-selectablecard.json#/components/common-selectablecard"
+      }
+    },
+    "common-statcard": {
+      "id": "common-statcard",
+      "name": "StatCard",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-statcard.json#/components/common-statcard"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-statcard.json#/components/common-statcard"
+      }
+    },
+    "common-statusbadge": {
+      "id": "common-statusbadge",
+      "name": "StatusBadge",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-statusbadge.json#/components/common-statusbadge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-statusbadge.json#/components/common-statusbadge"
+      }
+    },
+    "common-trialbanner": {
+      "id": "common-trialbanner",
+      "name": "TrialBanner",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-trialbanner.json#/components/common-trialbanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-trialbanner.json#/components/common-trialbanner"
+      }
+    },
+    "common-illustrations": {
+      "id": "common-illustrations",
+      "name": "Illustrations",
+      "docgen": {
+        "$ref": "../services/core/docgen/common-illustrations.json#/components/common-illustrations"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/common-illustrations.json#/components/common-illustrations"
+      }
+    },
+    "guide-illustrations": {
+      "id": "guide-illustrations",
+      "name": "Illustrations",
+      "docgen": {
+        "$ref": "../services/core/docgen/guide-illustrations.json#/components/guide-illustrations"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/guide-illustrations.json#/components/guide-illustrations"
+      }
+    },
+    "sections-cta": {
+      "id": "sections-cta",
+      "name": "CTA",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-cta.json#/components/sections-cta"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-cta.json#/components/sections-cta"
+      }
+    },
+    "sections-gallery": {
+      "id": "sections-gallery",
+      "name": "Gallery",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-gallery.json#/components/sections-gallery"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-gallery.json#/components/sections-gallery"
+      }
+    },
+    "sections-hero": {
+      "id": "sections-hero",
+      "name": "Hero",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-hero.json#/components/sections-hero"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-hero.json#/components/sections-hero"
+      }
+    },
+    "sections-memberships": {
+      "id": "sections-memberships",
+      "name": "Memberships",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-memberships.json#/components/sections-memberships"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-memberships.json#/components/sections-memberships"
+      }
+    },
+    "sections-programs": {
+      "id": "sections-programs",
+      "name": "Programs",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-programs.json#/components/sections-programs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-programs.json#/components/sections-programs"
+      }
+    },
+    "sections-stats": {
+      "id": "sections-stats",
+      "name": "Stats",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-stats.json#/components/sections-stats"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-stats.json#/components/sections-stats"
+      }
+    },
+    "sections-wod": {
+      "id": "sections-wod",
+      "name": "WOD",
+      "docgen": {
+        "$ref": "../services/core/docgen/sections-wod.json#/components/sections-wod"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/sections-wod.json#/components/sections-wod"
+      }
+    },
+    "pages-privacynotice": {
+      "id": "pages-privacynotice",
+      "name": "PrivacyNotice",
+      "docgen": {
+        "$ref": "../services/core/docgen/pages-privacynotice.json#/components/pages-privacynotice"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/pages-privacynotice.json#/components/pages-privacynotice"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

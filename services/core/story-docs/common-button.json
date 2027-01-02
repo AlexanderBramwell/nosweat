@@ -1,0 +1,350 @@
+{
+  "components": {
+    "common-button": {
+      "id": "common-button",
+      "name": "Button",
+      "path": "./src/components/common/Button/Button.stories.tsx",
+      "import": "import Button from './Button';",
+      "stories": {
+        "common-button--primary": {
+          "id": "common-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Button variant=\"primary\" size=\"default\" fullWidth={false}>\n    Book a Class\n  </Button>\n);",
+          "template": [
+            "const Primary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Book a Class",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--secondary": {
+          "id": "common-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" size=\"default\" fullWidth={false}>\n    Manage billing\n  </Button>\n);",
+          "template": [
+            "const Secondary = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Manage billing",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--outline": {
+          "id": "common-button--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => (\n  <Button variant=\"outline\" size=\"default\" fullWidth={false}>\n    View Schedule\n  </Button>\n);",
+          "template": [
+            "const Outline = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    View Schedule",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--ghost": {
+          "id": "common-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => (\n  <Button variant=\"ghost\" size=\"default\" fullWidth={false}>\n    Reset\n  </Button>\n);",
+          "template": [
+            "const Ghost = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Reset",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--prominent": {
+          "id": "common-button--prominent",
+          "name": "Prominent",
+          "snippet": "const Prominent = () => (\n  <Button variant=\"primary\" size=\"prominent\" fullWidth={false}>\n    Start Your Free Trial\n  </Button>\n);",
+          "template": [
+            "const Prominent = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"prominent\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Start Your Free Trial",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--compact": {
+          "id": "common-button--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n  <Button variant=\"primary\" size=\"compact\" fullWidth={false}>\n    Edit\n  </Button>\n);",
+          "template": [
+            "const Compact = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"compact\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Edit",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--full-width": {
+          "id": "common-button--full-width",
+          "name": "Full Width",
+          "snippet": "const FullWidth = () => (\n  <Button variant=\"primary\" size=\"default\" fullWidth>\n    Join Unlimited\n  </Button>\n);",
+          "template": [
+            "const FullWidth = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fullWidth",
+              "text": " fullWidth",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "fullWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Join Unlimited",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "common-button--all-variants": {
+          "id": "common-button--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"outline\">Outline</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n  </div>\n);",
+          "template": [
+            "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>\n    <Button variant=\"primary\">Primary</Button>\n    <Button variant=\"secondary\">Secondary</Button>\n    <Button variant=\"outline\">Outline</Button>\n    <Button variant=\"ghost\">Ghost</Button>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

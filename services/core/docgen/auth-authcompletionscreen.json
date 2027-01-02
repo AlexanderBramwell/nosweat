@@ -1,0 +1,260 @@
+{
+  "components": {
+    "auth-authcompletionscreen": {
+      "id": "auth-authcompletionscreen",
+      "path": "./src/components/AuthModal/AuthCompletionScreen.stories.tsx",
+      "name": "AuthCompletionScreen",
+      "description": "Shared confirmation screen shown after a signup or a password-reset request:\nan icon, a title, a lead message, optional numbered next steps, a note, and a\nsingle acknowledge button.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthCompletionScreen",
+        "exportName": "default",
+        "filePath": "src/components/AuthModal/AuthCompletionScreen.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The status icon shown at the top of the screen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Lead paragraph - usually includes the user's email in <strong>.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "steps": {
+            "name": "steps",
+            "required": false,
+            "type": {
+              "name": "CompletionStep[]",
+              "element": {
+                "name": "CompletionStep"
+              }
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "note": {
+            "name": "note",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "buttonLabel": {
+            "name": "buttonLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          },
+          "onAcknowledge": {
+            "name": "onAcknowledge",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthCompletionScreenProps",
+              "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthCompletionScreenProps",
+                "fileName": "src/components/AuthModal/AuthCompletionScreen.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "The status icon shown at the top of the screen.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Lead paragraph - usually includes the user's email in <strong>.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "steps": {
+          "name": "steps",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "CompletionStep[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "CompletionStep"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "CompletionStep[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "note": {
+          "name": "note",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonLabel": {
+          "name": "buttonLabel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onAcknowledge": {
+          "name": "onAcknowledge",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "gym-admin-membershipspanel": {
+      "id": "gym-admin-membershipspanel",
+      "name": "MembershipsPanel",
+      "path": "./src/components/GymAdmin/MembershipsPanel.stories.tsx",
+      "import": "import MembershipsPanel from './MembershipsPanel';",
+      "stories": {
+        "gym-admin-membershipspanel--default": {
+          "id": "gym-admin-membershipspanel--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MembershipsPanel />;",
+          "template": [
+            "const Default = () => <MembershipsPanel",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

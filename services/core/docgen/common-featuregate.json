@@ -1,0 +1,161 @@
+{
+  "components": {
+    "common-featuregate": {
+      "id": "common-featuregate",
+      "path": "./src/components/common/FeatureGate/FeatureGate.stories.tsx",
+      "name": "FeatureGate",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FeatureGate",
+        "exportName": "default",
+        "filePath": "src/components/common/FeatureGate/FeatureGate.tsx",
+        "props": {
+          "feature": {
+            "name": "feature",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+              "value": [
+                {
+                  "value": "\"class_booking\""
+                },
+                {
+                  "value": "\"wod_programming\""
+                },
+                {
+                  "value": "\"coach_profiles\""
+                },
+                {
+                  "value": "\"day_passes\""
+                },
+                {
+                  "value": "\"trial_memberships\""
+                },
+                {
+                  "value": "\"service_booking\""
+                },
+                {
+                  "value": "\"coach_analytics\""
+                },
+                {
+                  "value": "\"member_management\""
+                },
+                {
+                  "value": "\"custom_domain\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureGateProps",
+              "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureGateProps",
+                "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FeatureGateProps",
+              "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureGateProps",
+                "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to show when feature is disabled - null on public site, placeholder in builder",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "FeatureGateProps",
+              "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FeatureGateProps",
+                "fileName": "src/components/common/FeatureGate/FeatureGate.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "feature": {
+          "name": "feature",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\"",
+            "name": "enum",
+            "value": [
+              "class_booking",
+              "wod_programming",
+              "coach_profiles",
+              "day_passes",
+              "trial_memberships",
+              "service_booking",
+              "coach_analytics",
+              "member_management",
+              "custom_domain"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"class_booking\" | \"wod_programming\" | \"coach_profiles\" | \"day_passes\" | \"trial_memberships\" | \"service_booking\" | \"coach_analytics\" | \"member_management\" | \"custom_domain\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Content to show when feature is disabled - null on public site, placeholder in builder",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "coach-weeklyvolume": {
+      "id": "coach-weeklyvolume",
+      "path": "./src/components/WeeklyVolume/WeeklyVolume.stories.tsx",
+      "name": "WeeklyVolume",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "WeeklyVolume",
+        "exportName": "WeeklyVolume",
+        "filePath": "src/components/WeeklyVolume/WeeklyVolume.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

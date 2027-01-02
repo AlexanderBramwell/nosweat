@@ -1,0 +1,30 @@
+{
+  "components": {
+    "layout-footer": {
+      "id": "layout-footer",
+      "name": "Footer",
+      "path": "./src/components/Footer.stories.tsx",
+      "import": "import Footer from './Footer';",
+      "stories": {
+        "layout-footer--default": {
+          "id": "layout-footer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Footer />;",
+          "template": [
+            "const Default = () => <Footer",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,116 @@
+{
+  "components": {
+    "modals-programmodal": {
+      "id": "modals-programmodal",
+      "path": "./src/components/ProgramModal/ProgramModal.stories.tsx",
+      "name": "ProgramModal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgramModal",
+        "exportName": "default",
+        "filePath": "src/components/ProgramModal/ProgramModal.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgramModalProps",
+              "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgramModalProps",
+                "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgramModalProps",
+              "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgramModalProps",
+                "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+              }
+            ]
+          },
+          "programId": {
+            "name": "programId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgramModalProps",
+              "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgramModalProps",
+                "fileName": "src/components/ProgramModal/ProgramModal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "programId": {
+          "name": "programId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

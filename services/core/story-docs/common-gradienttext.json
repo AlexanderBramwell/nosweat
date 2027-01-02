@@ -1,0 +1,173 @@
+{
+  "components": {
+    "common-gradienttext": {
+      "id": "common-gradienttext",
+      "name": "GradientText",
+      "path": "./src/components/common/GradientText/GradientText.stories.tsx",
+      "import": "import GradientText from './GradientText';",
+      "stories": {
+        "common-gradienttext--accent": {
+          "id": "common-gradienttext--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => (\n  <GradientText as=\"h1\" gradient=\"accent\">\n    Forge Your Strength\n  </GradientText>\n);",
+          "template": [
+            "const Accent = () => (\n  <GradientText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient=\"accent\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "gradient",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Forge Your Strength",
+              "space": "\n    "
+            },
+            "\n  </GradientText>\n);"
+          ]
+        },
+        "common-gradienttext--secondary": {
+          "id": "common-gradienttext--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => (\n  <GradientText as=\"h1\" gradient=\"secondary\">\n    Forge Your Strength\n  </GradientText>\n);",
+          "template": [
+            "const Secondary = () => (\n  <GradientText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "gradient",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Forge Your Strength",
+              "space": "\n    "
+            },
+            "\n  </GradientText>\n);"
+          ]
+        },
+        "common-gradienttext--warm": {
+          "id": "common-gradienttext--warm",
+          "name": "Warm",
+          "snippet": "const Warm = () => (\n  <GradientText as=\"h1\" gradient=\"warm\">\n    Forge Your Strength\n  </GradientText>\n);",
+          "template": [
+            "const Warm = () => (\n  <GradientText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient=\"warm\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "gradient",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Forge Your Strength",
+              "space": "\n    "
+            },
+            "\n  </GradientText>\n);"
+          ]
+        },
+        "common-gradienttext--cool": {
+          "id": "common-gradienttext--cool",
+          "name": "Cool",
+          "snippet": "const Cool = () => (\n  <GradientText as=\"h1\" gradient=\"cool\">\n    Forge Your Strength\n  </GradientText>\n);",
+          "template": [
+            "const Cool = () => (\n  <GradientText",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"h1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gradient",
+              "text": " gradient=\"cool\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "gradient",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Forge Your Strength",
+              "space": "\n    "
+            },
+            "\n  </GradientText>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

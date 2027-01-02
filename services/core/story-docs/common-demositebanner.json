@@ -1,0 +1,30 @@
+{
+  "components": {
+    "common-demositebanner": {
+      "id": "common-demositebanner",
+      "name": "DemoSiteBanner",
+      "path": "./src/components/common/DemoSiteBanner/DemoSiteBanner.stories.tsx",
+      "import": "import DemoSiteBanner from './DemoSiteBanner';",
+      "stories": {
+        "common-demositebanner--default": {
+          "id": "common-demositebanner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DemoSiteBanner />;",
+          "template": [
+            "const Default = () => <DemoSiteBanner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

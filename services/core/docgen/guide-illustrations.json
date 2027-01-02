@@ -1,0 +1,14 @@
+{
+  "components": {
+    "guide-illustrations": {
+      "id": "guide-illustrations",
+      "path": "./src/components/guide/GuideIllustrations.stories.tsx",
+      "name": "Illustrations",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/guide/GuideIllustrations.stories.tsx: (4:0)\n> 4 | const meta = { title: 'Guide/Illustrations' } satisfies Meta;\n    | ^\n\n./src/components/guide/GuideIllustrations.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { ILLUSTRATIONS } from './GuideIllustrations';\n\nconst meta = { title: 'Guide/Illustrations' } satisfies Meta;\nexport default meta;\ntype Story = StoryObj<typeof meta>;\n\nexport const Gallery: Story = {\n  render: () => (\n    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>\n      {Object.entries(ILLUSTRATIONS).map(([key, Illustration]) => (\n        <figure key={key} style={{ margin: 0 }}>\n          <div style={{ background: 'var(--color-surface)', borderRadius: 'var(--border-radius)', padding: '1rem' }}>\n            <Illustration className=\"\" />\n          </div>\n          <figcaption style={{ marginTop: '0.5rem', color: 'var(--color-muted)', fontSize: 13 }}>{key}</figcaption>\n        </figure>\n      ))}\n    </div>\n  ),\n};\n"
+      }
+    }
+  }
+}

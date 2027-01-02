@@ -1,0 +1,77 @@
+{
+  "components": {
+    "modals-daypassmodal": {
+      "id": "modals-daypassmodal",
+      "name": "DayPassModal",
+      "path": "./src/components/DayPassModal/DayPassModal.stories.tsx",
+      "import": "import DayPassModal from './DayPassModal';",
+      "stories": {
+        "modals-daypassmodal--sign-in-step": {
+          "id": "modals-daypassmodal--sign-in-step",
+          "name": "Sign In Step",
+          "snippet": "const SignInStep = () => <DayPassModal isOpen onClose={() => {}} />;",
+          "template": [
+            "const SignInStep = () => <DayPassModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "modals-daypassmodal--class-selection": {
+          "id": "modals-daypassmodal--class-selection",
+          "name": "Class Selection",
+          "snippet": "const ClassSelection = () => <DayPassModal isOpen onClose={() => {}} />;",
+          "template": [
+            "const ClassSelection = () => <DayPassModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": " onClose={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onClose"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

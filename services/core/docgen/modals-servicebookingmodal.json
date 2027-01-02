@@ -1,0 +1,150 @@
+{
+  "components": {
+    "modals-servicebookingmodal": {
+      "id": "modals-servicebookingmodal",
+      "path": "./src/components/ServiceBookingModal/ServiceBookingModal.stories.tsx",
+      "name": "ServiceBookingModal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ServiceBookingModal",
+        "exportName": "ServiceBookingModal",
+        "filePath": "src/components/ServiceBookingModal/ServiceBookingModal.tsx",
+        "props": {
+          "service": {
+            "name": "service",
+            "required": true,
+            "type": {
+              "name": "CoachService"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServiceBookingModalProps",
+              "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServiceBookingModalProps",
+                "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+              }
+            ]
+          },
+          "memberId": {
+            "name": "memberId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServiceBookingModalProps",
+              "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServiceBookingModalProps",
+                "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServiceBookingModalProps",
+              "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServiceBookingModalProps",
+                "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+              }
+            ]
+          },
+          "onSuccess": {
+            "name": "onSuccess",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ServiceBookingModalProps",
+              "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ServiceBookingModalProps",
+                "fileName": "src/components/ServiceBookingModal/ServiceBookingModal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "service": {
+          "name": "service",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "CoachService"
+          },
+          "table": {
+            "type": {
+              "summary": "CoachService"
+            }
+          }
+        },
+        "memberId": {
+          "name": "memberId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onSuccess": {
+          "name": "onSuccess",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

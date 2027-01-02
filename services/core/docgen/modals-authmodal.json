@@ -1,0 +1,217 @@
+{
+  "components": {
+    "modals-authmodal": {
+      "id": "modals-authmodal",
+      "path": "./src/components/AuthModal/AuthModal.stories.tsx",
+      "name": "AuthModal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AuthModal",
+        "exportName": "default",
+        "filePath": "src/components/AuthModal/AuthModal.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthModalProps",
+              "fileName": "src/components/AuthModal/AuthModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthModalProps",
+                "fileName": "src/components/AuthModal/AuthModal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AuthModalProps",
+              "fileName": "src/components/AuthModal/AuthModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthModalProps",
+                "fileName": "src/components/AuthModal/AuthModal.tsx"
+              }
+            ]
+          },
+          "initialMode": {
+            "name": "initialMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"login\" | \"signup\" | \"reset\" | \"changePassword\"",
+              "value": [
+                {
+                  "value": "\"login\""
+                },
+                {
+                  "value": "\"signup\""
+                },
+                {
+                  "value": "\"reset\""
+                },
+                {
+                  "value": "\"changePassword\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'login'"
+            },
+            "parent": {
+              "name": "AuthModalProps",
+              "fileName": "src/components/AuthModal/AuthModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthModalProps",
+                "fileName": "src/components/AuthModal/AuthModal.tsx"
+              }
+            ]
+          },
+          "initialError": {
+            "name": "initialError",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "AuthModalProps",
+              "fileName": "src/components/AuthModal/AuthModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthModalProps",
+                "fileName": "src/components/AuthModal/AuthModal.tsx"
+              }
+            ]
+          },
+          "embedded": {
+            "name": "embedded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AuthModalProps",
+              "fileName": "src/components/AuthModal/AuthModal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AuthModalProps",
+                "fileName": "src/components/AuthModal/AuthModal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "initialMode": {
+          "name": "initialMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"login\" | \"signup\" | \"reset\" | \"changePassword\"",
+            "name": "enum",
+            "value": [
+              "login",
+              "signup",
+              "reset",
+              "changePassword"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"login\" | \"signup\" | \"reset\" | \"changePassword\""
+            },
+            "defaultValue": {
+              "summary": "'login'"
+            }
+          }
+        },
+        "initialError": {
+          "name": "initialError",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "embedded": {
+          "name": "embedded",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

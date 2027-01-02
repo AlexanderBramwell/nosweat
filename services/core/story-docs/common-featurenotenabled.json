@@ -1,0 +1,38 @@
+{
+  "components": {
+    "common-featurenotenabled": {
+      "id": "common-featurenotenabled",
+      "name": "FeatureNotEnabled",
+      "path": "./src/components/common/FeatureGate/FeatureNotEnabled.stories.tsx",
+      "import": "import FeatureNotEnabled from './FeatureNotEnabled';",
+      "stories": {
+        "common-featurenotenabled--default": {
+          "id": "common-featurenotenabled--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FeatureNotEnabled feature=\"coach_profiles\" />;",
+          "template": [
+            "const Default = () => <FeatureNotEnabled",
+            {
+              "kind": "attr",
+              "arg": "feature",
+              "text": " feature=\"coach_profiles\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "feature"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

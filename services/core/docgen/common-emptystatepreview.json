@@ -1,0 +1,149 @@
+{
+  "components": {
+    "common-emptystatepreview": {
+      "id": "common-emptystatepreview",
+      "path": "./src/components/common/EmptyStatePreview/EmptyStatePreview.stories.tsx",
+      "name": "EmptyStatePreview",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmptyStatePreview",
+        "exportName": "default",
+        "filePath": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStatePreviewProps",
+              "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStatePreviewProps",
+                "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStatePreviewProps",
+              "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStatePreviewProps",
+                "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStatePreviewProps",
+              "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStatePreviewProps",
+                "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStatePreviewProps",
+              "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStatePreviewProps",
+                "fileName": "src/components/common/EmptyStatePreview/EmptyStatePreview.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

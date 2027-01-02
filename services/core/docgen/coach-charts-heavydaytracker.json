@@ -1,0 +1,83 @@
+{
+  "components": {
+    "coach-charts-heavydaytracker": {
+      "id": "coach-charts-heavydaytracker",
+      "path": "./src/components/CoachAnalytics/Charts/HeavyDayTracker.stories.tsx",
+      "name": "HeavyDayTracker",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "HeavyDayTracker",
+        "exportName": "HeavyDayTracker",
+        "filePath": "src/components/CoachAnalytics/Charts/HeavyDayTracker.tsx",
+        "props": {
+          "count": {
+            "name": "count",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeavyDayTrackerProps",
+              "fileName": "src/components/CoachAnalytics/Charts/HeavyDayTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeavyDayTrackerProps",
+                "fileName": "src/components/CoachAnalytics/Charts/HeavyDayTracker.tsx"
+              }
+            ]
+          },
+          "periodLabel": {
+            "name": "periodLabel",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeavyDayTrackerProps",
+              "fileName": "src/components/CoachAnalytics/Charts/HeavyDayTracker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "HeavyDayTrackerProps",
+                "fileName": "src/components/CoachAnalytics/Charts/HeavyDayTracker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "count": {
+          "name": "count",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "periodLabel": {
+          "name": "periodLabel",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

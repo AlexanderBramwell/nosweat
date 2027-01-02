@@ -1,0 +1,30 @@
+{
+  "components": {
+    "pages-privacynotice": {
+      "id": "pages-privacynotice",
+      "name": "PrivacyNotice",
+      "path": "./src/pages/platform/PrivacyNotice.stories.tsx",
+      "import": "import PrivacyNotice from './PrivacyNotice';",
+      "stories": {
+        "pages-privacynotice--default": {
+          "id": "pages-privacynotice--default",
+          "name": "Default",
+          "snippet": "const Default = () => <PrivacyNotice />;",
+          "template": [
+            "const Default = () => <PrivacyNotice",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

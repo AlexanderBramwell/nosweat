@@ -1,0 +1,17 @@
+{
+  "components": {
+    "sections-stats": {
+      "id": "sections-stats",
+      "path": "./src/components/sections/Stats/Stats.stories.tsx",
+      "name": "Stats",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Stats",
+        "exportName": "default",
+        "filePath": "src/components/sections/Stats/Stats.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

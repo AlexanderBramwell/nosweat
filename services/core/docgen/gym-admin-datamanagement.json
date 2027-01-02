@@ -1,0 +1,17 @@
+{
+  "components": {
+    "gym-admin-datamanagement": {
+      "id": "gym-admin-datamanagement",
+      "path": "./src/components/GymAdmin/DataManagement.stories.tsx",
+      "name": "DataManagement",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DataManagement",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/DataManagement.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

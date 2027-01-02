@@ -1,0 +1,17 @@
+{
+  "components": {
+    "common-cardfields": {
+      "id": "common-cardfields",
+      "path": "./src/components/common/CardFields/CardFields.stories.tsx",
+      "name": "CardFields",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CardFields",
+        "exportName": "default",
+        "filePath": "src/components/common/CardFields/CardFields.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

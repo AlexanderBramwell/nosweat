@@ -1,0 +1,45 @@
+{
+  "components": {
+    "gym-admin-buildersidebar": {
+      "id": "gym-admin-buildersidebar",
+      "name": "BuilderSidebar",
+      "path": "./src/components/BuilderSidebar/BuilderSidebar.stories.tsx",
+      "import": "import BuilderSidebar from './BuilderSidebar';",
+      "stories": {
+        "gym-admin-buildersidebar--default": {
+          "id": "gym-admin-buildersidebar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <BuilderSidebar activePage=\"/\" viewAsRole=\"admin\" />;",
+          "template": [
+            "const Default = () => <BuilderSidebar",
+            {
+              "kind": "attr",
+              "arg": "activePage",
+              "text": " activePage=\"/\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "viewAsRole",
+              "text": " viewAsRole=\"admin\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "activePage",
+                "viewAsRole"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

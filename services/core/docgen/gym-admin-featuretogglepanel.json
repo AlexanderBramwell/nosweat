@@ -1,0 +1,17 @@
+{
+  "components": {
+    "gym-admin-featuretogglepanel": {
+      "id": "gym-admin-featuretogglepanel",
+      "path": "./src/components/GymAdmin/FeatureTogglePanel.stories.tsx",
+      "name": "FeatureTogglePanel",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FeatureTogglePanel",
+        "exportName": "default",
+        "filePath": "src/components/GymAdmin/FeatureTogglePanel.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

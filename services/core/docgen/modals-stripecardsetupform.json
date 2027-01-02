@@ -1,0 +1,149 @@
+{
+  "components": {
+    "modals-stripecardsetupform": {
+      "id": "modals-stripecardsetupform",
+      "path": "./src/components/StripeCardSetupForm/StripeCardSetupForm.stories.tsx",
+      "name": "StripeCardSetupForm",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StripeCardSetupForm",
+        "exportName": "default",
+        "filePath": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx",
+        "props": {
+          "userId": {
+            "name": "userId",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StripeCardSetupFormProps",
+              "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StripeCardSetupFormProps",
+                "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+              }
+            ]
+          },
+          "gymId": {
+            "name": "gymId",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StripeCardSetupFormProps",
+              "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StripeCardSetupFormProps",
+                "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+              }
+            ]
+          },
+          "onSuccess": {
+            "name": "onSuccess",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StripeCardSetupFormProps",
+              "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StripeCardSetupFormProps",
+                "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+              }
+            ]
+          },
+          "onError": {
+            "name": "onError",
+            "required": true,
+            "type": {
+              "name": "(error: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StripeCardSetupFormProps",
+              "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StripeCardSetupFormProps",
+                "fileName": "src/components/StripeCardSetupForm/StripeCardSetupForm.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "userId": {
+          "name": "userId",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "gymId": {
+          "name": "gymId",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onSuccess": {
+          "name": "onSuccess",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(error: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: string) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

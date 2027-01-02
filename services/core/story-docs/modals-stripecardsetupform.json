@@ -1,0 +1,87 @@
+{
+  "components": {
+    "modals-stripecardsetupform": {
+      "id": "modals-stripecardsetupform",
+      "name": "StripeCardSetupForm",
+      "path": "./src/components/StripeCardSetupForm/StripeCardSetupForm.stories.tsx",
+      "import": "import { Elements } from '@stripe/react-stripe-js';\nimport StripeCardSetupForm, { SetupForm } from './StripeCardSetupForm';",
+      "stories": {
+        "modals-stripecardsetupform--default": {
+          "id": "modals-stripecardsetupform--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <StripeCardSetupForm\n    userId=\"user-1\"\n    gymId=\"gym-1\"\n    onSuccess={() => {}}\n    onError={() => {}}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <StripeCardSetupForm",
+            {
+              "kind": "attr",
+              "arg": "userId",
+              "text": "\n    userId=\"user-1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gymId",
+              "text": "\n    gymId=\"gym-1\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSuccess",
+              "text": "\n    onSuccess={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n    onError={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "userId",
+                "gymId",
+                "onSuccess",
+                "onError"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "modals-stripecardsetupform--card-step": {
+          "id": "modals-stripecardsetupform--card-step",
+          "name": "Card Step",
+          "snippet": "const CardStep = () => <Elements stripe={stripePromise}>\n  <SetupForm\n    userId=\"user-1\"\n    clientSecret=\"seti_mock_secret_mock\"\n    onSuccess={() => {}}\n    onError={() => {}}\n  />\n</Elements>;",
+          "template": [
+            "const CardStep = () => <Elements stripe={stripePromise}>\n  <SetupForm",
+            {
+              "kind": "attr",
+              "arg": "userId",
+              "text": "\n    userId=\"user-1\"",
+              "space": "\n    "
+            },
+            "\n    clientSecret=\"seti_mock_secret_mock\"",
+            {
+              "kind": "attr",
+              "arg": "onSuccess",
+              "text": "\n    onSuccess={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n    onError={() => {}}",
+              "space": "\n    "
+            },
+            "\n  />\n</Elements>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

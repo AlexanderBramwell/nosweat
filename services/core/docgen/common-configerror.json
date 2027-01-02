@@ -1,0 +1,58 @@
+{
+  "components": {
+    "common-configerror": {
+      "id": "common-configerror",
+      "path": "./src/components/common/ConfigError/ConfigError.stories.tsx",
+      "name": "ConfigError",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ConfigError",
+        "exportName": "default",
+        "filePath": "src/components/common/ConfigError/ConfigError.tsx",
+        "props": {
+          "missing": {
+            "name": "missing",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfigErrorProps",
+              "fileName": "src/components/common/ConfigError/ConfigError.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfigErrorProps",
+                "fileName": "src/components/common/ConfigError/ConfigError.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "missing": {
+          "name": "missing",
+          "description": "",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

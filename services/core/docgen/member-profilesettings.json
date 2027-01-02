@@ -1,0 +1,17 @@
+{
+  "components": {
+    "member-profilesettings": {
+      "id": "member-profilesettings",
+      "path": "./src/components/ProfileSettings/ProfileSettings.stories.tsx",
+      "name": "ProfileSettings",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProfileSettings",
+        "exportName": "default",
+        "filePath": "src/components/ProfileSettings/ProfileSettings.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

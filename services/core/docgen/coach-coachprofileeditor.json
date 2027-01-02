@@ -1,0 +1,52 @@
+{
+  "components": {
+    "coach-coachprofileeditor": {
+      "id": "coach-coachprofileeditor",
+      "path": "./src/components/CoachProfileEditor/CoachProfileEditor.stories.tsx",
+      "name": "CoachProfileEditor",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CoachProfileEditor",
+        "exportName": "CoachProfileEditor",
+        "filePath": "src/components/CoachProfileEditor/CoachProfileEditor.tsx",
+        "props": {
+          "onSave": {
+            "name": "onSave",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CoachProfileEditorProps",
+              "fileName": "src/components/CoachProfileEditor/CoachProfileEditor.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CoachProfileEditorProps",
+                "fileName": "src/components/CoachProfileEditor/CoachProfileEditor.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onSave": {
+          "name": "onSave",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

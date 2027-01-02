@@ -1,0 +1,149 @@
+{
+  "components": {
+    "common-statusbadge": {
+      "id": "common-statusbadge",
+      "name": "StatusBadge",
+      "path": "./src/components/common/StatusBadge/StatusBadge.stories.tsx",
+      "import": "import StatusBadge from './StatusBadge';",
+      "stories": {
+        "common-statusbadge--success": {
+          "id": "common-statusbadge--success",
+          "name": "Success",
+          "snippet": "const Success = () => <StatusBadge label=\"Active\" variant=\"success\" />;",
+          "template": [
+            "const Success = () => <StatusBadge",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Active\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-statusbadge--warning": {
+          "id": "common-statusbadge--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <StatusBadge label=\"Pending DNS\" variant=\"warning\" />;",
+          "template": [
+            "const Warning = () => <StatusBadge",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Pending DNS\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-statusbadge--error-state": {
+          "id": "common-statusbadge--error-state",
+          "name": "Error State",
+          "snippet": "const ErrorState = () => <StatusBadge label=\"Failed\" variant=\"error\" />;",
+          "template": [
+            "const ErrorState = () => <StatusBadge",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Failed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-statusbadge--default": {
+          "id": "common-statusbadge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <StatusBadge label=\"Draft\" variant=\"default\" />;",
+          "template": [
+            "const Default = () => <StatusBadge",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Draft\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "common-statusbadge--all-variants": {
+          "id": "common-statusbadge--all-variants",
+          "name": "All Variants",
+          "snippet": "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>\n    <StatusBadge label=\"Active\" variant=\"success\" />\n    <StatusBadge label=\"Pending DNS\" variant=\"warning\" />\n    <StatusBadge label=\"Failed\" variant=\"error\" />\n    <StatusBadge label=\"Not Configured\" variant=\"default\" />\n  </div>\n);",
+          "template": [
+            "const AllVariants = () => (\n  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>\n    <StatusBadge label=\"Active\" variant=\"success\" />\n    <StatusBadge label=\"Pending DNS\" variant=\"warning\" />\n    <StatusBadge label=\"Failed\" variant=\"error\" />\n    <StatusBadge label=\"Not Configured\" variant=\"default\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

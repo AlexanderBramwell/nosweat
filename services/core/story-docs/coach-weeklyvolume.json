@@ -1,0 +1,30 @@
+{
+  "components": {
+    "coach-weeklyvolume": {
+      "id": "coach-weeklyvolume",
+      "name": "WeeklyVolume",
+      "path": "./src/components/WeeklyVolume/WeeklyVolume.stories.tsx",
+      "import": "import { WeeklyVolume } from './WeeklyVolume';",
+      "stories": {
+        "coach-weeklyvolume--default": {
+          "id": "coach-weeklyvolume--default",
+          "name": "Default",
+          "snippet": "const Default = () => <WeeklyVolume />;",
+          "template": [
+            "const Default = () => <WeeklyVolume",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,140 @@
+{
+  "components": {
+    "auth-authcompletionscreen": {
+      "id": "auth-authcompletionscreen",
+      "name": "AuthCompletionScreen",
+      "path": "./src/components/AuthModal/AuthCompletionScreen.stories.tsx",
+      "import": "import AuthCompletionScreen from './AuthCompletionScreen';",
+      "stories": {
+        "auth-authcompletionscreen--signup-success": {
+          "id": "auth-authcompletionscreen--signup-success",
+          "name": "Signup Success",
+          "snippet": "const SignupSuccess = () => (\n  <AuthCompletionScreen\n    icon={<span style={{ fontSize: '2.5rem' }}>✅</span>}\n    title=\"Account Created Successfully!\"\n    message={<>\n      We&apos;ve sent a verification email to <strong>alex@example.com</strong>\n    </>}\n    note=\"Didn't receive the email? Check your spam folder or contact us for help.\"\n    buttonLabel=\"Go to Dashboard\"\n    onAcknowledge={() => {}}\n  />\n);",
+          "template": [
+            "const SignupSuccess = () => (\n  <AuthCompletionScreen",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<span style={{ fontSize: '2.5rem' }}>✅</span>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Account Created Successfully!\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message={<>\n      We&apos;ve sent a verification email to <strong>alex@example.com</strong>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "note",
+              "text": "\n    note=\"Didn't receive the email? Check your spam folder or contact us for help.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonLabel",
+              "text": "\n    buttonLabel=\"Go to Dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAcknowledge",
+              "text": "\n    onAcknowledge={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "message",
+                "note",
+                "buttonLabel",
+                "onAcknowledge"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "auth-authcompletionscreen--password-reset-sent": {
+          "id": "auth-authcompletionscreen--password-reset-sent",
+          "name": "Password Reset Sent",
+          "snippet": "const PasswordResetSent = () => (\n  <AuthCompletionScreen\n    icon={<span style={{ fontSize: '2.5rem' }}>📧</span>}\n    title=\"Reset Email Sent!\"\n    message={<>\n      We&apos;ve sent password reset instructions to <strong>alex@example.com</strong>\n    </>}\n    note=\"Didn't receive the email? Check your spam folder or contact us for help.\"\n    buttonLabel=\"Go to Dashboard\"\n    onAcknowledge={() => {}}\n    steps={[\n      { title: 'Check your email', description: 'Look for a password reset email' },\n      { title: 'Click the reset link', description: 'Follow the secure link to create a new password' },\n      { title: 'Sign in with new password', description: 'Return here and log in' },\n    ]}\n  />\n);",
+          "template": [
+            "const PasswordResetSent = () => (\n  <AuthCompletionScreen",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<span style={{ fontSize: '2.5rem' }}>📧</span>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Reset Email Sent!\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message={<>\n      We&apos;ve sent password reset instructions to <strong>alex@example.com</strong>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "note",
+              "text": "\n    note=\"Didn't receive the email? Check your spam folder or contact us for help.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonLabel",
+              "text": "\n    buttonLabel=\"Go to Dashboard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAcknowledge",
+              "text": "\n    onAcknowledge={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n    steps={[\n      { title: 'Check your email', description: 'Look for a password reset email' },\n      { title: 'Click the reset link', description: 'Follow the secure link to create a new password' },\n      { title: 'Sign in with new password', description: 'Return here and log in' },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "message",
+                "note",
+                "buttonLabel",
+                "onAcknowledge",
+                "steps"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

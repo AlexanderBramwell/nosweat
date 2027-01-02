@@ -1,0 +1,109 @@
+{
+  "components": {
+    "coach-charts-heavydaytracker": {
+      "id": "coach-charts-heavydaytracker",
+      "name": "HeavyDayTracker",
+      "path": "./src/components/CoachAnalytics/Charts/HeavyDayTracker.stories.tsx",
+      "import": "import { HeavyDayTracker } from './HeavyDayTracker';",
+      "stories": {
+        "coach-charts-heavydaytracker--default": {
+          "id": "coach-charts-heavydaytracker--default",
+          "name": "Default",
+          "snippet": "const Default = () => <HeavyDayTracker count={3} periodLabel=\"this week\" />;",
+          "template": [
+            "const Default = () => <HeavyDayTracker",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "periodLabel",
+              "text": " periodLabel=\"this week\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "periodLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "coach-charts-heavydaytracker--target-hit": {
+          "id": "coach-charts-heavydaytracker--target-hit",
+          "name": "Target Hit",
+          "snippet": "const TargetHit = () => <HeavyDayTracker count={4} periodLabel=\"this week\" />;",
+          "template": [
+            "const TargetHit = () => <HeavyDayTracker",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "periodLabel",
+              "text": " periodLabel=\"this week\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "periodLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "coach-charts-heavydaytracker--none": {
+          "id": "coach-charts-heavydaytracker--none",
+          "name": "None",
+          "snippet": "const None = () => <HeavyDayTracker count={0} periodLabel=\"this week\" />;",
+          "template": [
+            "const None = () => <HeavyDayTracker",
+            {
+              "kind": "attr",
+              "arg": "count",
+              "text": " count={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "periodLabel",
+              "text": " periodLabel=\"this week\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "count",
+                "periodLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

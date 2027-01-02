@@ -1,0 +1,59 @@
+{
+  "components": {
+    "coach-workoutviewdrawer": {
+      "id": "coach-workoutviewdrawer",
+      "name": "WorkoutViewDrawer",
+      "path": "./src/components/WODEditor/WorkoutViewDrawer.stories.tsx",
+      "import": "import { WorkoutViewDrawer } from './WorkoutViewDrawer';\nimport { mockWorkout } from '../../../.storybook/mockData';",
+      "stories": {
+        "coach-workoutviewdrawer--read-only": {
+          "id": "coach-workoutviewdrawer--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <WorkoutViewDrawer\n    workout={mockWorkout}\n    canEdit={false}\n    onEdit={() => {}}\n    onClose={() => {}}\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <WorkoutViewDrawer",
+            {
+              "kind": "attr",
+              "arg": "workout",
+              "text": "\n    workout={mockWorkout}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "canEdit",
+              "text": "\n    canEdit={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onEdit",
+              "text": "\n    onEdit={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "workout",
+                "canEdit",
+                "onEdit",
+                "onClose"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

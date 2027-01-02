@@ -1,0 +1,142 @@
+{
+  "components": {
+    "common-statusbadge": {
+      "id": "common-statusbadge",
+      "path": "./src/components/common/StatusBadge/StatusBadge.stories.tsx",
+      "name": "StatusBadge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "StatusBadge",
+        "exportName": "default",
+        "filePath": "src/components/common/StatusBadge/StatusBadge.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBadgeProps",
+              "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBadgeProps",
+                "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"warning\" | \"success\" | \"error\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "StatusBadgeProps",
+              "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBadgeProps",
+                "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBadgeProps",
+              "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBadgeProps",
+                "fileName": "src/components/common/StatusBadge/StatusBadge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"warning\" | \"success\" | \"error\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "warning",
+              "success",
+              "error"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"warning\" | \"success\" | \"error\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

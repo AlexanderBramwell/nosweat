@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./supabase-BYzobnEe.js";async function r(e,n){let{error:r}=await t.from(`gym_features`).upsert({gym_id:e,feature_key:n,enabled:!0,enabled_at:new Date().toISOString()},{onConflict:`gym_id,feature_key`});if(r)throw r}function i(){return(i=e((()=>{n()})))()}export{i as n,r as t};

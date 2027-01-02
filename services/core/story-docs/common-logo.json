@@ -1,0 +1,38 @@
+{
+  "components": {
+    "common-logo": {
+      "id": "common-logo",
+      "name": "Logo",
+      "path": "./src/components/common/Logo.stories.tsx",
+      "import": "import Logo from './Logo';",
+      "stories": {
+        "common-logo--default": {
+          "id": "common-logo--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ color: 'var(--color-text)', fontSize: 32 }}>\n  <Logo />\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ color: 'var(--color-text)', fontSize: 32 }}>\n  <Logo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "common-logo--accent": {
+          "id": "common-logo--accent",
+          "name": "Accent",
+          "snippet": "const Accent = () => (\n  <div style={{ color: 'var(--color-accent)', fontSize: 48 }}>\n    <Logo />\n  </div>\n);",
+          "template": [
+            "const Accent = () => (\n  <div style={{ color: 'var(--color-accent)', fontSize: 48 }}>\n    <Logo />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

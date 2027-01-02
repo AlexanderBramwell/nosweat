@@ -1,0 +1,167 @@
+{
+  "components": {
+    "common-infobox": {
+      "id": "common-infobox",
+      "path": "./src/components/common/InfoBox/InfoBox.stories.tsx",
+      "name": "InfoBox",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "InfoBox",
+        "exportName": "default",
+        "filePath": "src/components/common/InfoBox/InfoBox.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoBoxProps",
+              "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoBoxProps",
+                "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoBoxProps",
+              "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoBoxProps",
+                "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"accent\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"accent\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "InfoBoxProps",
+              "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoBoxProps",
+                "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InfoBoxProps",
+              "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InfoBoxProps",
+                "fileName": "src/components/common/InfoBox/InfoBox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"accent\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "accent"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"accent\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
