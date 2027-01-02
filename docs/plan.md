@@ -89,3 +89,4 @@ Format: `YYYY-MM-DD: what changed (PR), why`
 - 2027-01-01: If a paid day pass, membership or platform subscription is not saved, the webhook reports an error and Stripe tries again. Retries never save anything twice.
 - 2027-01-02: First walk through the preview as every role. On a phone the site builder covered the owner's dashboard and could not be closed. It now starts closed on phones, with a close button on the panel.
 - 2027-01-02: Cancelling a class asks first, because one tap on "Booked ×" used to cancel it.
+- 2027-01-02: A mistyped address goes to the homepage of the gym, or of NoSweat, instead of an empty page.
