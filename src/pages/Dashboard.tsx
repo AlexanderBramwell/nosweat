@@ -328,9 +328,11 @@ const Dashboard = () => {
     }
   };
 
-  const handleCancelClass = async (classId: string) => {
+  const handleCancelClass = async (booked: { classId: string; className: string; time: string; classDateISO: string }) => {
+    const day = new Date(booked.classDateISO).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+    if (!window.confirm(`Cancel ${booked.className} at ${booked.time} on ${day}? Your place will be free for someone else.`)) return;
     try {
-      await classBookingService.cancelClassBooking(user.id, classId);
+      await classBookingService.cancelClassBooking(user.id, booked.classId);
       showSuccess('Class booking cancelled');
       await loadClassBookings();
     } catch (error) {
@@ -677,7 +679,8 @@ const Dashboard = () => {
                                             <button
                                               type="button"
                                               className={styles.selectedCount}
-                                              onClick={(e) => { e.stopPropagation(); handleCancelClass(classInfo.classId); }}
+                                              onClick={(e) => { e.stopPropagation(); handleCancelClass(classInfo); }}
+                                              aria-label={`Booked. Cancel ${classInfo.className} at ${classInfo.time}`}
                                             >
                                               Booked &times;
                                             </button>
